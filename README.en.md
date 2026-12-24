@@ -9,7 +9,13 @@
 
 ![The wallpaper gallery shows a sunset over Torres del Paine, six recent wallpapers and the selected photo’s story.](docs/gallery-en.png)
 
-GuangJi is a free, open-source wallpaper journal for Windows. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd> to save your current wallpaper. Later, find it again by searching for a place or a few words from its story.
+GuangJi is a free, open-source desktop wallpaper manager and travel journal for Windows. Save a landscape you love, mark it on your travel map and write about the day you finally saw it in person.
+
+## Save Bing wallpapers and Windows Spotlight photos
+
+On Windows 10 or Windows 11, press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd> to save your current desktop wallpaper. To add a Bing daily wallpaper without setting it as your background, open the menu next to **Save wallpaper** and import it using a direct Bing image link.
+
+Later, search your wallpaper collection by place or by a few words from a photo’s story.
 
 **Choose your language** in **Settings → General → Language**. GuangJi follows Windows by default. You can switch between English and Simplified Chinese at any time.
 
@@ -19,7 +25,7 @@ Select **＋ Wish** to save a destination. When you visit, choose **Log visit** 
 
 ![The journal shows a visit to the Arashiyama bamboo grove in Kyoto, 41 days after saving the wallpaper.](docs/journal-en.png)
 
-## Explore your map
+## Explore your travel map
 
 Open **Travel map** to filter by country or travel status. Orange pins mark places on your wish list and green pins mark places you’ve visited. Select a photo to revisit the wallpaper.
 
