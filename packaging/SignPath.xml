@@ -1,6 +1,6 @@
-﻿<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>
-    <pe-file path="WallpaperJournal.exe" product-name="光迹 · 壁纸日记" product-version="0.3.0.0" file-version="0.3.0.0" original-filename="WallpaperJournal.exe">
+    <pe-file path="WallpaperJournal.exe" product-name="光迹 · 壁纸日记" product-version="0.4.0.0" file-version="0.4.0.0" original-filename="WallpaperJournal.exe">
       <authenticode-sign />
     </pe-file>
   </zip-file>

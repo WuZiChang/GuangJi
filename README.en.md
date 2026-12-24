@@ -4,7 +4,7 @@
 <p align="center"><a href="README.md">简体中文</a>　·　English</p>
 
 <p align="center">
-  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.3.0-beta/GuangJi-v0.3.0-beta-Windows-x64-unsigned.zip"><strong>Windows ZIP ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta">v0.3.0 Beta &amp; checksum</a>
+  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.4.0-beta/GuangJi-v0.4.0-beta-Windows-x64-unsigned.zip"><strong>Windows ZIP ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.4.0-beta">v0.4.0 Beta &amp; checksum</a>
 </p>
 
 ![The wallpaper gallery shows a sunset over Torres del Paine, six recent wallpapers and the selected photo’s story.](docs/gallery-en.png)
@@ -25,6 +25,10 @@ Select **＋ Wish** to save a destination. When you visit, choose **Log visit** 
 
 ![The journal shows a visit to the Arashiyama bamboo grove in Kyoto, 41 days after saving the wallpaper.](docs/journal-en.png)
 
+### From wallpaper to reality
+
+Under **Travel wishes → Visited**, select a visit photo and choose **Share card** to pair it with the original wallpaper. Adjust the framing, rotate the photo, hide dates or edit the location and caption. Save a 1440 × 1920 PNG locally. Your journal stays unchanged and nothing is posted automatically.
+
 ## Explore your travel map
 
 Open **Travel map** to filter by country or travel status. Orange pins mark places on your wish list and green pins mark places you’ve visited. Select a photo to revisit the wallpaper.
@@ -37,7 +41,7 @@ Open **Travel map** to filter by country or travel status. Orange pins mark plac
 
 Requires **64-bit Windows** and **.NET Framework 4.8**. This portable beta is unsigned. Windows may display an unknown publisher warning.
 
-1. Download the application ZIP ending in `Windows-x64-unsigned.zip` from the [release page](https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta). Extract the entire archive to a permanent folder and run `光迹·壁纸日记.exe`.
+1. Download the application ZIP ending in `Windows-x64-unsigned.zip` from the [release page](https://github.com/WuZiChang/GuangJi/releases/tag/v0.4.0-beta). Extract the entire archive to a permanent folder and run `光迹·壁纸日记.exe`.
 2. Choose **Save wallpaper** to save the current wallpaper or use the adjacent menu to import a local image. The keyboard shortcut works while GuangJi is running.
 3. Edit the location and story in the details panel. Choose **＋ Wish** to add the place to your wish list.
 

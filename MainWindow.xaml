@@ -5,8 +5,8 @@
         Icon="AppIcon.ico"
         Width="1320"
         Height="820"
-        MinWidth="1120"
-        MinHeight="700"
+        MinWidth="840"
+        MinHeight="525"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
         ResizeMode="CanResize"
@@ -18,7 +18,7 @@
         <WindowChrome CaptionHeight="0"
                       ResizeBorderThickness="7"
                       GlassFrameThickness="0"
-                      CornerRadius="0"
+                      CornerRadius="12"
                       UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
@@ -185,7 +185,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="PrimaryBorder"
-                                CornerRadius="13"
+                                CornerRadius="10"
                                 Background="{StaticResource AccentBrush}">
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="18"
@@ -221,7 +221,7 @@
                     <ControlTemplate TargetType="RadioButton">
                         <Border x:Name="NavBorder"
                                 Background="Transparent"
-                                CornerRadius="13"
+                                CornerRadius="10"
                                 Padding="15,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -272,7 +272,7 @@
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Pill" Padding="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="17">
+                                CornerRadius="12">
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center" />
                         </Border>
@@ -305,7 +305,7 @@
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="CardBorder"
                                 Background="#FFF7EC"
-                                CornerRadius="17"
+                                CornerRadius="12"
                                 ClipToBounds="True">
                             <ContentPresenter />
                         </Border>
@@ -353,8 +353,8 @@
         </Style>
     </Window.Resources>
 
-    <Border Background="{StaticResource CreamBrush}">
-        <Grid>
+    <Border Background="{StaticResource CreamBrush}" SizeChanged="FitWorkspace">
+        <Grid x:Name="Workspace">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="222" />
                 <ColumnDefinition Width="*" />
@@ -377,7 +377,7 @@
                         </Grid.ColumnDefinitions>
                         <Border Width="40"
                                 Height="40"
-                                CornerRadius="13"
+                                CornerRadius="10"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center">
                             <Border.Background>
@@ -486,7 +486,7 @@
             <!-- Main area -->
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="64" />
+                    <RowDefinition Height="48" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
@@ -498,23 +498,41 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="1"
-                                Orientation="Horizontal"
-                                VerticalAlignment="Center"
-                                Margin="0,0,16,0">
-                        <Button Content="&#xE921;"
-                                Style="{StaticResource IconButtonStyle}"
-                                Click="MinimizeButton_Click"
-                                ToolTip="{DynamicResource UiMinimize}" />
-                        <Button x:Name="MaximizeButton"
-                                Content="&#xE922;"
-                                Style="{StaticResource IconButtonStyle}"
-                                Click="MaximizeButton_Click"
-                                ToolTip="{DynamicResource UiMaximize}" />
-                        <Button Content="&#xE8BB;"
-                                Style="{StaticResource IconButtonStyle}"
-                                Click="CloseButton_Click"
-                                ToolTip="{DynamicResource UiClose}" />
+                    <StackPanel x:Name="CaptionButtons" Grid.Column="1" Orientation="Horizontal"
+                                HorizontalAlignment="Right" VerticalAlignment="Top"
+                                WindowChrome.IsHitTestVisibleInChrome="True">
+                        <StackPanel.Resources>
+                            <Style TargetType="Button" BasedOn="{StaticResource IconButtonStyle}">
+                                <Setter Property="Width" Value="46"/>
+                                <Setter Property="Height" Value="36"/>
+                                <Setter Property="FontSize" Value="11"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#14F59E0B"/>
+                                                    <Setter Property="Foreground" Value="#D97B0E"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter Property="Background" Value="#22F59E0B"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Button x:Name="MinimizeButton" Content="&#xE921;" Click="MinimizeButton_Click"
+                                ToolTip="{DynamicResource UiMinimize}" AutomationProperties.Name="{DynamicResource UiMinimize}"/>
+                        <Button x:Name="MaximizeButton" Content="&#xE922;" Click="MaximizeButton_Click"
+                                ToolTip="{DynamicResource UiMaximize}" AutomationProperties.Name="{Binding ToolTip,RelativeSource={RelativeSource Self}}"/>
+                        <Button x:Name="CloseButton" Content="&#xE8BB;" Click="CloseButton_Click"
+                                ToolTip="{DynamicResource UiClose}" AutomationProperties.Name="{DynamicResource UiClose}"/>
                     </StackPanel>
                 </Grid>
 
@@ -522,7 +540,7 @@
                     <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/></ScrollViewer.Resources>
                     <StackPanel Margin="0,0,6,0" TextElement.Foreground="{StaticResource InkBrush}">
                         <TextBlock Text="{DynamicResource UiAbout}" FontSize="30" FontWeight="Bold" Margin="0,0,0,18"/>
-                        <Grid x:Name="AboutHero" Height="202" SizeChanged="RoundClip" Tag="20" Background="#654026">
+                        <Grid x:Name="AboutHero" Height="202" SizeChanged="RoundClip" Tag="16" Background="#654026">
                             <Border RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush x:Name="AboutPhoto" Stretch="UniformToFill" Viewbox="0,0.14,1,0.86"/></Border.Background></Border>
                             <Border><Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,.2">
@@ -534,7 +552,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <Viewbox Width="50" Height="50"><Border Width="40"
                                 Height="40"
-                                CornerRadius="13"
+                                CornerRadius="10"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center">
                             <Border.Background>
@@ -756,7 +774,7 @@
                                     Style="{StaticResource FilterPillStyle}" Background="#FBE1B5" Foreground="#804416"
                                     Margin="12,0,0,0" VerticalAlignment="Center" ToolTipService.ShowOnDisabled="True"
                                     ToolTip="{DynamicResource UiAddAllUnmarkedWallpapersToYour}"/>
-                            <Border DockPanel.Dock="Right" Background="#F3E8D9" CornerRadius="20" Padding="3" VerticalAlignment="Center">
+                            <Border DockPanel.Dock="Right" Background="#F3E8D9" CornerRadius="16" Padding="3" VerticalAlignment="Center">
 <StackPanel Orientation="Horizontal"><Button x:Name="WishTab0" Tag="0" Click="WishTabClick" Margin="0" Content="{DynamicResource UiAll}" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab1" Tag="1" Click="WishTabClick" Margin="0" Content="{DynamicResource UiWishlist}" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab2" Tag="2" Click="WishTabClick" Margin="0" Content="{DynamicResource UiVisited}" Style="{StaticResource FilterPillStyle}"/></StackPanel></Border>
 <StackPanel>
                                 <TextBlock Text="{DynamicResource UiTravelWishes}" FontSize="30" FontWeight="Bold"/>
@@ -765,7 +783,7 @@
                         </DockPanel>
                         <Grid Grid.Row="1">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                            <Border Background="#F6EBDD" CornerRadius="20" Padding="12,12"><DockPanel><StackPanel DockPanel.Dock="Top"><Border CornerRadius="12" Background="#FFFDF9" BorderThickness="1" BorderBrush="#E7DACA" Height="40" Width="230" VerticalAlignment="Center">
+                            <Border Background="#F6EBDD" CornerRadius="16" Padding="12,12"><DockPanel><StackPanel DockPanel.Dock="Top"><Border CornerRadius="12" Background="#FFFDF9" BorderThickness="1" BorderBrush="#E7DACA" Height="40" Width="230" VerticalAlignment="Center">
 <Grid Margin="11,0,5,0">
 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Foreground="#947458"/>
 <TextBlock Text="{DynamicResource UiSearchPlacesTitlesOrNotes}" VerticalAlignment="Center" Margin="24,0,0,0" Foreground="#907D6E" IsHitTestVisible="False">
@@ -779,7 +797,7 @@
                                     <ScrollViewer x:Name="WishScroll" ScrollChanged="WishScrolled" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="WishList"/></ScrollViewer>
                                 </DockPanel>
                             </Border>
-                            <Border Grid.Column="2" Background="White" CornerRadius="20" Padding="22">
+                            <Border Grid.Column="2" Background="White" CornerRadius="16" Padding="22">
                                 <Grid>
                                     <StackPanel x:Name="TravelEmpty" VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="&#xE709;" FontFamily="Segoe MDL2 Assets" FontSize="38" Foreground="#DF8722" HorizontalAlignment="Center"/>
@@ -789,6 +807,7 @@
                                     </StackPanel>
                                     <DockPanel><WrapPanel x:Name="TripActions" DockPanel.Dock="Bottom" Margin="0,14,0,0">
                                                 <Button x:Name="VisitEdit" Click="CheckIn" Background="#FFE2B2" Foreground="#7F410A" Style="{StaticResource FilterPillStyle}"/>
+                                                <Button x:Name="ShareTrip" Content="{DynamicResource UiShareCard}" Click="OpenShareCard" Style="{StaticResource FilterPillStyle}" Foreground="#884217" Background="#FCEED8" Visibility="Collapsed"/>
                                                 <Button x:Name="ViewWallpaper" Content="{DynamicResource UiWallpaper}" Click="BrowseTrips" Style="{StaticResource FilterPillStyle}"/>
                                                 <Button x:Name="TripMap" Click="ShowTripMap" Content="{DynamicResource UiOnMap}" Style="{StaticResource FilterPillStyle}"/>
 <Button x:Name="RemoveTrip" Click="RemoveTravel" Foreground="#A45439" Style="{StaticResource FilterPillStyle}"/>
@@ -800,11 +819,11 @@
                                             <Grid>
                                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition x:Name="PhotoColumn" Width="0"/></Grid.ColumnDefinitions>
                                                 <StackPanel>
-                                                    <Border x:Name="WishCover" Height="186" Tag="13" SizeChanged="RoundClip" Cursor="Hand" MouseLeftButtonUp="TripPreview"><Image x:Name="ThenPhoto" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+                                                    <Border x:Name="WishCover" Background="#F6F0E8" Height="186" Tag="12" SizeChanged="RoundClip" Cursor="Hand" MouseLeftButtonUp="TripPreview"><Image x:Name="ThenPhoto" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
                                                     <TextBlock x:Name="ThenCaption" Margin="0,8,0,0" Foreground="#886E56"/>
                                                 </StackPanel>
                                                 <StackPanel Grid.Column="1" Margin="12,0,0,0">
-                                                    <Border x:Name="VisitCover" Height="186" Tag="13" SizeChanged="RoundClip" Cursor="Hand" MouseLeftButtonUp="TripPreview"><Image x:Name="NowPhoto" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+                                                    <Border x:Name="VisitCover" Background="#F6F0E8" Height="186" Tag="12" SizeChanged="RoundClip" Cursor="Hand" MouseLeftButtonUp="TripPreview"><Image x:Name="NowPhoto" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
                                                     <TextBlock x:Name="NowCaption" Margin="0,8,0,0" Foreground="#886E56"/>
                                                 </StackPanel>
                                             </Grid>
@@ -858,14 +877,14 @@
                         </StackPanel>
                     </DockPanel>
                     <Grid Grid.Row="1" ClipToBounds="True">
-                        <Border Background="#FBF5E6" CornerRadius="20" BorderBrush="#EADAC1" BorderThickness="1" Padding="1">
-                        <Canvas x:Name="MapSurface" Tag="19" ClipToBounds="True" Background="Transparent" SizeChanged="MapResized"
+                        <Border Background="#FBF5E6" CornerRadius="16" BorderBrush="#EADAC1" BorderThickness="1" Padding="1">
+                        <Canvas x:Name="MapSurface" Tag="15" ClipToBounds="True" Background="Transparent" SizeChanged="MapResized"
                                 MouseWheel="MapWheel" MouseLeftButtonDown="MapDown" MouseLeftButtonUp="MapUp" MouseMove="MapMove">
                             <Image x:Name="World" RenderOptions.BitmapScalingMode="HighQuality" Source="{DynamicResource UiMap}" Stretch="Fill" IsHitTestVisible="False"/>
                             <Canvas x:Name="Markers"/>
                         </Canvas>
                         </Border>
-                        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14" Padding="13,8" Background="#F5FFFEFA" CornerRadius="14" IsHitTestVisible="False">
+                        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14" Padding="13,8" Background="#F5FFFEFA" CornerRadius="12" IsHitTestVisible="False">
 <StackPanel Orientation="Horizontal"><Ellipse Width="9" Height="9" Fill="#FF8C00" Margin="0,0,5,0"/><TextBlock Text="{DynamicResource UiWishlist}" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#2E8B57" Margin="12,0,5,0"/><TextBlock Text="{DynamicResource UiVisited}" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#708090" Margin="12,0,5,0"/><TextBlock Text="{DynamicResource UiUnmarked}" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#A9491D" Margin="12,0,5,0"/><TextBlock Text="{DynamicResource UiMixed}" Foreground="#544637" FontSize="11"/></StackPanel></Border>
 <Border x:Name="ZoomTools" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#FDFFFDF9" CornerRadius="15" Padding="3" Margin="16" Effect="{StaticResource SoftShadow}">
                             <StackPanel>
@@ -983,7 +1002,7 @@
                                                IsHitTestVisible="False" />
                                 </Grid>
                             </Border>
-                            <Border Height="46" CornerRadius="13" Background="{StaticResource AccentBrush}" Effect="{StaticResource SoftShadow}">
+                            <Border Height="46" CornerRadius="8" Background="{StaticResource AccentBrush}" Effect="{StaticResource SoftShadow}">
                                 <Border.Resources>
                                     <Style TargetType="Button" x:Key="RecordSegment">
                                         <Setter Property="Cursor" Value="Hand"/>
@@ -1020,7 +1039,7 @@
                         </StackPanel>
                     </Grid>
 
-                    <Border x:Name="SpotlightNotice" Grid.Row="1" Visibility="Collapsed" CornerRadius="14"
+                    <Border x:Name="SpotlightNotice" Grid.Row="1" Visibility="Collapsed" CornerRadius="12"
                             Margin="0,13,0,12" Background="#FFF0D7" Padding="16,10,8,10">
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Left" Text="&#xE706;" FontFamily="Segoe MDL2 Assets" FontSize="22"
@@ -1041,7 +1060,7 @@
                     <!-- Welcome / current wallpaper card -->
                     <Border Grid.Row="2"
                             MouseLeftButtonDown="HeroDoubleClick" x:Name="HeroFrame" Height="198"
-                            CornerRadius="20"
+                            CornerRadius="16"
                             ClipToBounds="True"
                             Effect="{StaticResource SoftShadow}">
                         <Border.Background>
@@ -1051,7 +1070,7 @@
                                 <GradientStop Color="#EC9B46" Offset="1" />
                             </LinearGradientBrush>
                         </Border.Background>
-                        <Grid SizeChanged="RoundClip" Tag="20">
+                        <Grid SizeChanged="RoundClip" Tag="16">
                             <Border x:Name="HeroPhoto" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality">
                                 <Border.Background>
                                     <ImageBrush x:Name="HeroWallpaperImage" Stretch="UniformToFill" AlignmentY="Center" Viewbox="0,0.12,1,0.88"/>
@@ -1126,7 +1145,7 @@
                                     <Border Padding="12,0" MaxWidth="340"
                                             Height="26"
                                             Background="#2AFFFFFF"
-                                            CornerRadius="13"
+                                            CornerRadius="10"
                                             HorizontalAlignment="Left">
                                         <StackPanel Orientation="Horizontal"
                                                     HorizontalAlignment="Center"
@@ -1177,7 +1196,7 @@
 
                         <Border Grid.Column="0"
                                 Background="#FFFFFE"
-                                CornerRadius="22"
+                                CornerRadius="16"
                                 Padding="18,16">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -1275,7 +1294,7 @@
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Grid Margin="5,0,5,10" Height="{Binding Tag, RelativeSource={RelativeSource AncestorType=UniformGrid}, FallbackValue=148}" SizeChanged="RoundClip" Tag="14">
+                                                <Grid Margin="5,0,5,10" Height="{Binding Tag, RelativeSource={RelativeSource AncestorType=UniformGrid}, FallbackValue=148}" SizeChanged="RoundClip" Tag="12">
                                                     <Button Tag="{Binding}" Click="RecordCard_Click" MouseDoubleClick="CardDoubleClick" Style="{StaticResource GalleryCardButtonStyle}" ToolTip="{Binding DisplayTitle}">
                                                     <Grid>
                                                         <Image Source="{Binding ImagePath, Converter={StaticResource ThumbSource}}" Stretch="UniformToFill" RenderTransformOrigin="0.5,0.5">
@@ -1298,12 +1317,12 @@
                                                         <Border x:Name="SelectionOutline"
                                                                 BorderBrush="#F59E0B"
                                                                 BorderThickness="2"
-                                                                CornerRadius="14"
+                                                                CornerRadius="12"
                                                                 Visibility="Collapsed" />
                                                         <Border x:Name="SelectionBadge"
                                                                 Width="28"
                                                                 Height="28"
-                                                                CornerRadius="14"
+                                                                CornerRadius="12"
                                                                 Background="#D9FFFFFF"
                                                                 BorderBrush="#CCFFFFFF"
                                                                 BorderThickness="1"
@@ -1321,7 +1340,7 @@
                                                         </Border>
                                                     </Grid>
                                                 </Button>
-                                                <Border x:Name="ZoomHint" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="9" CornerRadius="14" Background="#AA191513">
+                                                <Border x:Name="ZoomHint" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="9" CornerRadius="12" Background="#AA191513">
                                                     <Button Style="{StaticResource ViewerButton}" Width="28" Height="28" Content="&#xE740;" Tag="{Binding}" Click="OpenCard" ToolTip="{DynamicResource UiFullScreen}"/>
                                                 </Border>
                                                 </Grid>
@@ -1379,7 +1398,7 @@
                                             Background="#FFFFFCF7"
                                             BorderBrush="#F0D8BA"
                                             BorderThickness="1"
-                                            CornerRadius="14">
+                                            CornerRadius="12">
                                         <Border.Effect>
                                             <DropShadowEffect BlurRadius="22"
                                                               ShadowDepth="7"
@@ -1420,7 +1439,7 @@
 
                         <Border Grid.Column="2"
                                 x:Name="DetailPanel" Background="#FFFEFB" BorderBrush="#EDE3D6" BorderThickness="1"
-                                CornerRadius="20"
+                                CornerRadius="16"
                                 Padding="18,14">
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -1513,9 +1532,7 @@
                                             <Button x:Name="WishAction" Click="ToggleWish" Style="{StaticResource FilterPillStyle}" Background="#FBE6BF" Foreground="#874C18"/>
                                             <Button x:Name="CheckAction" Click="CheckIn" Style="{StaticResource FilterPillStyle}" Background="#E0F0E5" Foreground="#246950"/>
                                         </WrapPanel>
-                                        <Border Height="1"
-                                                Background="#EBD8C4"
-                                                Margin="0,12,0,16" />
+                                        <Border x:Name="StoryDivider" Height="1" Background="#EBD8C4" Margin="0,12,0,16" />
 
                                         <TextBlock Text="{DynamicResource UiStory}"
                                                    Foreground="#6A4B2F"
@@ -1535,7 +1552,7 @@
                                                    Margin="0,8,0,0"
                                                    Visibility="Collapsed" />
 
-                                        <WrapPanel Margin="0,14,0,10">
+                                        <WrapPanel x:Name="DetailLinks" Margin="0,14,0,10">
                                             <Button x:Name="LocateButton" Content="{DynamicResource UiShowOnMap}" Style="{StaticResource FilterPillStyle}" Padding="10,0" Background="#FFE1B0" Click="LocateClick"/>
                                             <Button x:Name="OpenSourceButton" Content="{DynamicResource UiOpenBing}" Style="{StaticResource FilterPillStyle}" Padding="8,0" Click="OpenSourceButton_Click"/>
                                         </WrapPanel>

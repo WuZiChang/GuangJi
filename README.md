@@ -5,7 +5,7 @@ GuangJi Wallpaper Journal</p>
 <p align="center">简体中文　·　<a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.3.0-beta/GuangJi-v0.3.0-beta-Windows-x64-unsigned.zip"><strong>下载 Windows 版 ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta">v0.3.0 Beta · 校验值</a>
+  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.4.0-beta/GuangJi-v0.4.0-beta-Windows-x64-unsigned.zip"><strong>下载 Windows 版 ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.4.0-beta">v0.4.0 Beta · 校验值</a>
 </p>
 
 ![我的壁纸：正在查看智利百内国家公园的晚霞，下方是来自六个国家的壁纸和图片故事](docs/gallery.png)
@@ -26,6 +26,10 @@ GuangJi Wallpaper Journal</p>
 
 ![旅行心愿：收藏京都岚山竹径壁纸 41 天后，写下到访日期和竹林里的见闻](docs/journal.png)
 
+### 从壁纸到现实
+
+在「旅行心愿 → 已打卡」中选中一张实拍照，点击「分享卡片」，把最初收藏的壁纸和旅行照片放在一起。可以调整取景、旋转实拍照、隐藏日期，或改写卡片上的地点和感想。保存为 1440 × 1920 的 PNG 图片，不改变原日记，也不会自动上传。
+
 ## 在旅行足迹地图上重看收藏
 
 在「足迹地图」里按国家或旅行状态筛选。橙色标记是下一站的候选地，绿色标记是已经到过的地方。点开照片，就能回看那张壁纸。
@@ -38,7 +42,7 @@ GuangJi Wallpaper Journal</p>
 
 需要 **64 位 Windows** 和 **.NET Framework 4.8**。本版免安装，尚未签名，Windows 可能提示发布者未知。
 
-1. 从[发布页](https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta)下载名称含 `Windows-x64-unsigned.zip` 的程序包，完整解压到固定目录，运行 `光迹·壁纸日记.exe`。
+1. 从[发布页](https://github.com/WuZiChang/GuangJi/releases/tag/v0.4.0-beta)下载名称含 `Windows-x64-unsigned.zip` 的程序包，完整解压到固定目录，运行 `光迹·壁纸日记.exe`。
 2. 选择「记录当前壁纸」，或用旁边的下拉菜单导入本地图片。快捷键仅在程序运行时生效，可在设置中修改。
 3. 在壁纸详情里编辑地点和故事。想把风景留到下一次旅行，就按「想去」。
 

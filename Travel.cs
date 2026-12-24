@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
@@ -218,7 +218,7 @@ namespace WallpaperJournal
         private void SizeTripPhotos()
         {
             bool pair = travelItem != null && travelItem.VisitPhotos.Length > 0;
-            double height = Math.Max(152, Math.Min(220, WishPage.ActualHeight * .30 - 25));
+            double height = Math.Max(128, Math.Min(270, WishPage.ActualHeight * .42 - 126));
             WishCover.Height = pair ? height : Math.Min(286,height + 62);
             VisitCover.Height = height;
         }
@@ -387,6 +387,7 @@ namespace WallpaperJournal
             if (travelItem == null) return;
             TripScroll.ScrollToTop();
             var trip = travelItem.Trip;
+            ShareTrip.Visibility = trip == null ? Visibility.Collapsed : Visibility.Visible;
             TripKicker.Text = trip == null ? L.T("想去") : L.T("已打卡  ·  ") + trip.Date;
             TripKicker.Foreground = trip == null ? Brushes.SaddleBrown : Brushes.DarkGreen;
             TripBadge.Background = new SolidColorBrush(trip == null ? Color.FromRgb(255,235,203) : Color.FromRgb(223,242,232));

@@ -1,6 +1,6 @@
 # Code signing policy
 
-本项目尚未获得 SignPath Foundation 签名服务。v0.3.0 Beta 是未签名的开源体验版。请核对下载页面列出的 SHA-256，不要导入陌生根证书或关闭系统防护。
+本项目尚未获得 SignPath Foundation 签名服务。v0.4.0 Beta 是未签名的开源体验版。请核对下载页面列出的 SHA-256，不要导入陌生根证书或关闭系统防护。
 
 ## 责任与审批
 

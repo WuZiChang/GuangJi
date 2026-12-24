@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -41,7 +41,7 @@ namespace WallpaperJournal
         private void SizeTiles()
         {
             double width = tiles.ActualWidth;
-            int columns = Math.Max(2, (int)(width / (width < 550 ? 158 : 190)));
+            int columns = Math.Max(2, (int)((width + 10) / 178));
             tiles.Columns = columns;
             double cap = Math.Min(172, Math.Floor(RecentItemsScroll.ActualHeight / 2) - 11);
             tiles.Tag = Math.Round(Math.Max(110, Math.Min(cap, (width / columns - 10) * .74)));
@@ -105,6 +105,13 @@ namespace WallpaperJournal
         private void GalleryResize(object sender, SizeChangedEventArgs e)
         {
             SearchFrame.Width = e.NewSize.Width < 940 ? 212 : 260;
+            bool compact = e.NewSize.Height < 730;
+            DetailPanel.Padding = compact ? new Thickness(16,10,14,9) : new Thickness(18,14,18,14);
+            DetailsContent.Margin = compact ? new Thickness(0,4,5,2) : new Thickness(0,9,7,6);
+            DetailsTitleText.Margin = new Thickness(1,compact ? 9 : 16,1,0);
+            StoryDivider.Margin = compact ? new Thickness(0,7,0,7) : new Thickness(0,12,0,16);
+            DetailsSource.Margin = new Thickness(0,compact ? 6 : 12,0,0);
+            DetailLinks.Margin = compact ? new Thickness(0,6,0,4) : new Thickness(0,14,0,10);
             LayoutDetails();
         }
 

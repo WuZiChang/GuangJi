@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -65,6 +65,9 @@
     <Compile Include="WallpaperImport.cs" />
     <Page Include="InfoEditor.xaml"><Generator>MSBuild:Compile</Generator></Page>
     <Compile Include="Travel.cs" />
+    <Compile Include="ShareCard.cs" />
+    <Page Include="ShareCard.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Resource Include="AppIcon-preview.png" />
     <Compile Include="Gallery.cs" />
     <Compile Include="Services\JournalSettings.cs" />
     <ApplicationDefinition Include="App.xaml">

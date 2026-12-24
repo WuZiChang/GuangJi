@@ -11,6 +11,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using System.Windows.Interop;
+using System.Runtime.InteropServices;
 using WallpaperJournal.Models;
 using WallpaperJournal.Services;
 
@@ -39,7 +41,14 @@ namespace WallpaperJournal
             InitializeComponent();
             PreviewKeyDown += GalleryKey;
             Closed += delegate { syncClosed = true; StopStorySync(); };
-            SizeChanged += delegate { HeroFrame.Height = Math.Max(146, Math.Min(236, ActualHeight * 0.4 - 130)); };
+            SourceInitialized += delegate {
+                HwndSource.FromHwnd(new WindowInteropHelper(this).Handle).AddHook(FitMaximized);
+            };
+            Rect area = SystemParameters.WorkArea;
+            MinWidth = Math.Min(MinWidth, area.Width);
+            MinHeight = Math.Min(MinHeight, area.Height);
+            Width = Math.Min(Width, Math.Max(MinWidth, area.Width - 64));
+            Height = Math.Min(Height, Math.Max(MinHeight, area.Height - 48));
             repository = new WallpaperRepository();
             records = new ObservableCollection<WallpaperRecord>();
             visibleRecords = new ObservableCollection<WallpaperRecord>();
@@ -119,14 +128,43 @@ namespace WallpaperJournal
 
         private void DismissStatus(object sender, RoutedEventArgs e) { StatusTimer_Tick(null, EventArgs.Empty); }
 
+        [StructLayout(LayoutKind.Sequential)]
+        private struct WindowLimits
+        {
+            public System.Drawing.Point Reserved, MaxSize, MaxPosition, MinTrack, MaxTrack;
+        }
+
+        // A borderless WindowChrome otherwise extends past the monitor and under the taskbar.
+        private IntPtr FitMaximized(IntPtr hwnd, int message, IntPtr w, IntPtr l, ref bool handled)
+        {
+            const int WM_GETMINMAXINFO = 0x24;
+            if (message != WM_GETMINMAXINFO || l == IntPtr.Zero) return IntPtr.Zero;
+            var screen = System.Windows.Forms.Screen.FromHandle(hwnd);
+            var work = screen.WorkingArea;
+            var limits = (WindowLimits)Marshal.PtrToStructure(l, typeof(WindowLimits));
+            limits.MaxPosition = new System.Drawing.Point(work.Left - screen.Bounds.Left, work.Top - screen.Bounds.Top);
+            limits.MaxSize = new System.Drawing.Point(work.Width, work.Height);
+            var source = HwndSource.FromHwnd(hwnd);
+            if (source == null || source.CompositionTarget == null) return IntPtr.Zero;
+            var dpi = source.CompositionTarget.TransformToDevice;
+            limits.MinTrack = new System.Drawing.Point(Math.Min(work.Width, (int)Math.Ceiling(MinWidth * dpi.M11)),
+                Math.Min(work.Height, (int)Math.Ceiling(MinHeight * dpi.M22)));
+            Marshal.StructureToPtr(limits, l, false);
+            handled = true;
+            return IntPtr.Zero;
+        }
+
+        private void FitWorkspace(object sender, SizeChangedEventArgs e)
+        {
+            if (Workspace == null || e.NewSize.IsEmpty) return;
+            double factor = Math.Min(1, Math.Min(e.NewSize.Width / 1120, e.NewSize.Height / 700));
+            if (factor <= 0) return;
+            Workspace.LayoutTransform = factor == 1 ? Transform.Identity : new ScaleTransform(factor, factor);
+            HeroFrame.Height = Math.Max(146, Math.Min(236, e.NewSize.Height / factor * .4 - 130));
+        }
+
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Rect workArea = SystemParameters.WorkArea;
-            Width = Math.Min(Width, workArea.Width);
-            Height = Math.Min(Height, workArea.Height);
-            Left = workArea.Left + ((workArea.Width - Width) / 2);
-            Top = workArea.Top + ((workArea.Height - Height) / 2);
-
             InitializeSettings();
             LoadRecords();
         }
@@ -170,6 +208,7 @@ namespace WallpaperJournal
 
         private void Window_StateChanged(object sender, EventArgs e)
         {
+            MaximizeButton.SetResourceReference(ToolTipProperty, WindowState == WindowState.Maximized ? "UiRestoreSize" : "UiMaximize");
             MaximizeButton.Content = WindowState == WindowState.Maximized ? "\uE923" : "\uE922";
         }
 

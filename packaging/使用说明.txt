@@ -1,4 +1,4 @@
-﻿光迹 · 壁纸日记   v0.3.0 Beta
+﻿光迹 · 壁纸日记   v0.4.0 Beta
 Windows x64  |  .NET Framework 4.8
 
 界面语言默认跟随 Windows，可在「设置 → 基本设置 → 界面语言」切换中文或英文。
@@ -23,3 +23,5 @@ Use Settings → Wallpapers → Fill missing to retry. Turning off lookup stops 
 Manual edits are preserved. Cached stories work offline and are included in backups.
 地图标注来源为 Natural Earth。图片和故事的权利归各自权利人所有。
 
+旅行心愿 → 已打卡 → 分享卡片。请先添加到访实拍照。卡片保存在本地，对外分享前请检查照片、地点、日期和文字。
+Travel wishes → Visited → Share card. Add a visit photo first. Review the images, location, dates and caption before sharing the saved PNG.
