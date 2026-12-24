@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -32,8 +32,13 @@ namespace WallpaperJournal
 
         public MainWindow()
         {
+            string language = null;
+            try { language = JournalSettings.Load().Language; }
+            catch { /* InitializeSettings reports invalid preferences. */ }
+            L.Set(language);
             InitializeComponent();
             PreviewKeyDown += GalleryKey;
+            Closed += delegate { syncClosed = true; StopStorySync(); };
             SizeChanged += delegate { HeroFrame.Height = Math.Max(146, Math.Min(236, ActualHeight * 0.4 - 130)); };
             repository = new WallpaperRepository();
             records = new ObservableCollection<WallpaperRecord>();
@@ -70,21 +75,15 @@ namespace WallpaperJournal
             CountryPopup.IsOpen = false;
             var version = typeof(MainWindow).Assembly.GetName().Version;
             AboutPhoto.ImageSource = HeroWallpaperImage.ImageSource ?? (records.Count == 0 ? null : SmallPhoto(records[0].ImagePath, 1400))
-                ?? new BitmapImage(new Uri("pack://application:,,,/Map.png")); 
-            AboutShortcut.Text = prefs == null || string.IsNullOrEmpty(prefs.Shortcut) ? "未启用" : registered ? prefs.Shortcut.Replace("+"," + ") : "快捷键不可用";
-            VersionText.Text = "版本  " + version.ToString(version.Revision != 0 ? 4 : version.Build != 0 ? 3 : 2);
-        }
-
-        private void CopyVersion(object sender, RoutedEventArgs e)
-        {
-            try { Clipboard.SetText(Title + "  " + VersionText.Text); ShowStatus("已复制应用名称和版本号"); }
-            catch (System.Runtime.InteropServices.ExternalException) { ShowStatus("剪贴板正忙，请稍后再试"); }
+                ?? (ImageSource)FindResource("UiMap");
+            AboutShortcut.Text = prefs == null || string.IsNullOrEmpty(prefs.Shortcut) ? L.T("未启用") : registered ? prefs.Shortcut.Replace("+"," + ") : L.T("快捷键不可用");
+            VersionText.Text = "v" + version.ToString(3);
         }
 
         private void AboutStorage(object sender, RoutedEventArgs e)
         {
             SettingsNav.IsChecked = true;
-            SettingQuery.Text = "存储与数据";
+            SettingQuery.Text = L.T("存储与数据");
         }
 
         private void OpenCountries(object sender, EventArgs e)
@@ -104,7 +103,7 @@ namespace WallpaperJournal
             string query = CountryQuery.Text.Trim();
             CountryPlaceholder.Visibility = CountryQuery.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
             CountryItemsControl.ItemsSource = query.Length == 0 ? (System.Collections.IEnumerable)countryOptions :
-                countryOptions.Where(c => c.Name.IndexOf(query,StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
+                countryOptions.Where(c => c.DisplayText.IndexOf(query,StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
             CountryNone.Visibility = CountryItemsControl.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             CountryScroll.ScrollToTop();
         }
@@ -189,16 +188,16 @@ namespace WallpaperJournal
             }
 
             Button button = sender as Button;
-            string previousContent = button == null ? string.Empty : Convert.ToString(button.Content);
+
 
             isCapturing = true;
             if (button != null)
             {
                 button.IsEnabled = false;
-                button.Content = "正在记录...";
+                button.Content = L.T("正在记录...");
             }
 
-            ShowStatus("正在读取当前桌面壁纸…");
+            ShowStatus(L.T("正在读取当前桌面壁纸…"));
 
             try
             {
@@ -212,8 +211,8 @@ namespace WallpaperJournal
                     records.Insert(0, result.Record);
                     ApplyRecords(result.Record);
                     ShowStatus(string.IsNullOrWhiteSpace(result.Record.Story)
-                        ? "图片已保存，可在详情中编辑地点和故事"
-                        : "已保存并补全必应图片故事", 3.6);
+                        ? L.T("图片已保存，可在详情中编辑地点和故事")
+                        : L.T("已保存并补全必应图片故事"), 3.6);
                 }
                 else
                 {
@@ -221,16 +220,16 @@ namespace WallpaperJournal
                     var existing = records.FirstOrDefault(r => r.Id == result.Record.Id);
                     if (existing != null) records[records.IndexOf(existing)] = result.Record;
                     ApplyRecords(result.Record);
-                    ShowStatus("这张壁纸已经记录过了");
+                    ShowStatus(L.T("这张壁纸已经记录过了"));
                 }
             }
             catch (FileNotFoundException)
             {
-                ShowStatus("没有找到当前壁纸文件，请等待壁纸切换完成后再试", 4.2);
+                ShowStatus(L.T("没有找到当前壁纸文件，请等待壁纸切换完成后再试"), 4.2);
             }
             catch (Exception)
             {
-                ShowStatus("记录失败，请稍后再试", 4.2);
+                ShowStatus(L.T("记录失败，请稍后再试"), 4.2);
             }
             finally
             {
@@ -239,7 +238,7 @@ namespace WallpaperJournal
                 if (button != null)
                 {
                     button.IsEnabled = true;
-                    button.Content = previousContent;
+                    button.SetResourceReference(Button.ContentProperty, "UiCaptureDesktop");
                 }
             }
         }
@@ -279,31 +278,33 @@ namespace WallpaperJournal
             catch
             {
                 ApplyRecords(null);
-                ShowStatus("读不到历史记录，你可以继续记录新壁纸", 4.2);
+                ShowStatus(L.T("读不到历史记录，你可以继续记录新壁纸"), 4.2);
             }
         }
 
         private void ApplyRecords(WallpaperRecord selectedRecord)
         {
             WallpaperCountText.Text = records.Count.ToString();
-            
+
 
             DateTime earliest = records.Select(item => item.CapturedAt)
                 .Where(date => date != DateTime.MinValue).DefaultIfEmpty().Min();
-            JournalSince.Text = records.Count == 0 ? "等你记录第一张风景"
-                : earliest == DateTime.MinValue ? "尚无记录日期"
-                : "从 " + earliest.ToString("yyyy.MM.dd") + " 开始记录";
+            JournalSince.Text = records.Count == 0 ? L.T("等你记录第一张风景")
+                : earliest == DateTime.MinValue ? L.T("尚无记录日期")
+                : L.T("从 ") + earliest.ToString("yyyy.MM.dd") + L.T(" 开始记录");
 
             RefreshCountryOptions();
             RefreshTravel();
             RefreshVisibleRecords(selectedRecord);
             if (MapNav.IsChecked == true) PopulateMap();
+            QueueStorySync();
         }
 
         private void RefreshCountryOptions()
         {
             IList<CountryCount> countries = CountryCatalog.CountCountries(records);
             LocationCountText.Text = countries.Count(c => c.Name != CountryCatalog.Unknown).ToString();
+            CountryUnit.Text = L.IsEnglish && LocationCountText.Text == "1" ? "country" : L.T("个国家");
             countryOptions.Clear();
             foreach (CountryCount country in countries)
             {
@@ -319,7 +320,7 @@ namespace WallpaperJournal
 
             if (string.IsNullOrWhiteSpace(activeCountry))
             {
-                CountryFilterButton.Content = "全部国家 ▾";
+                CountryFilterButton.Content = L.T("全部国家 ▾");
             }
             else
             {
@@ -348,7 +349,8 @@ namespace WallpaperJournal
                 }
             }
 
-            RecentSummary.Text = visibleRecords.Count + " 张壁纸  ·  " + visibleRecords.Count(item => !string.IsNullOrWhiteSpace(item.Story)) + " 篇故事";
+            int stories = visibleRecords.Count(item => !string.IsNullOrWhiteSpace(item.DisplayStory));
+            RecentSummary.Text = visibleRecords.Count + L.T(" 张壁纸  ·  ") + stories + L.Count(stories, " 篇故事", " story");
             bool hasVisibleRecords = visibleRecords.Count > 0;
             HeroFrame.Visibility = !hasVisibleRecords && query.Length > 0 ? Visibility.Collapsed : Visibility.Visible;
             DetailsToggle.Visibility = BatchSelectButton.Visibility = hasVisibleRecords ? Visibility.Visible : Visibility.Collapsed;
@@ -360,8 +362,8 @@ namespace WallpaperJournal
 
             if (!hasVisibleRecords)
             {
-                EmptyHeading.Text = query.Length == 0 ? "你的壁纸日记还是空白" : "没有匹配的壁纸";
-                EmptyCaption.Text = query.Length == 0 ? "点击右上角按钮，记录喜欢的风景。" : "换个关键词，或按 Esc 清空搜索。";
+                EmptyHeading.Text = query.Length == 0 ? L.T("你的壁纸日记还是空白") : L.T("没有匹配的壁纸");
+                EmptyCaption.Text = query.Length == 0 ? L.T("点击右上角按钮，记录喜欢的风景。") : L.T("换个关键词，或按 Esc 清空搜索。");
                 ResetHero();
                 ShowDetails(null);
                 return;
@@ -415,8 +417,8 @@ namespace WallpaperJournal
             ApplyRecords(null);
             ShowStatus(
                 string.IsNullOrWhiteSpace(country)
-                    ? "已显示全部国家"
-                    : "已显示 " + country + " 的壁纸",
+                    ? L.T("已显示全部国家")
+                    : L.T("已显示 ") + L.T(country) + L.T(" 的壁纸"),
                 2.2);
         }
 
@@ -432,7 +434,7 @@ namespace WallpaperJournal
             AllRecordsButton.Visibility = CountryFilterButton.Visibility = Visibility.Collapsed;
             isSelectionMode = true;
             RecentItemsControl.Tag = true;
-            BatchSelectButton.Content = "取消选择";
+            BatchSelectButton.Content = L.T("取消选择");
             DeleteSelectedButton.Visibility = Visibility.Visible;
             CountryFilterButton.IsEnabled = false;
             AllRecordsButton.IsEnabled = false;
@@ -444,8 +446,8 @@ namespace WallpaperJournal
         {
             int selectedCount = records.Count(item => item.IsSelected);
             DeleteSelectedButton.Content = selectedCount > 0
-                ? string.Format("删除（{0}）", selectedCount)
-                : "删除";
+                ? string.Format(L.T("删除（{0}）"), selectedCount)
+                : L.T("删除");
         }
 
         private async void DeleteSelectedButton_Click(object sender, RoutedEventArgs e)
@@ -457,13 +459,13 @@ namespace WallpaperJournal
 
             if (selected.Count == 0)
             {
-                ShowStatus("请先选择要删除的壁纸");
+                ShowStatus(L.T("请先选择要删除的壁纸"));
                 return;
             }
 
-            if (!JournalPrompt.Ask(this, "删除 " + selected.Count + " 张壁纸？",
-                "所选壁纸、关联心愿、打卡日记和实拍照片副本都会移除。原始实拍文件不受影响。",
-                "删除壁纸", true)) return;
+            if (!JournalPrompt.Ask(this, L.T("删除 ") + selected.Count + L.Count(selected.Count," 张壁纸？"," wallpaper?"),
+                L.T("所选壁纸、关联心愿、打卡日记和实拍照片副本都会移除。原始实拍文件不受影响。"),
+                L.T("删除壁纸"), true)) return;
 
             if (Busy()) return;
             isCapturing = true;
@@ -485,11 +487,11 @@ namespace WallpaperJournal
                 activeCountry = null;
                 ExitSelectionMode();
                 ApplyRecords(records.FirstOrDefault());
-                ShowStatus(string.Format("已删除 {0} 张壁纸", deletedCount), 3.2);
+                ShowStatus(string.Format(L.Count(deletedCount,"已删除 {0} 张壁纸","Deleted {0} wallpaper"), deletedCount), 3.2);
             }
             catch
             {
-                ShowStatus("删除失败，请稍后再试", 4.2);
+                ShowStatus(L.T("删除失败，请稍后再试"), 4.2);
             }
             finally
             {
@@ -508,9 +510,9 @@ namespace WallpaperJournal
             AllRecordsButton.Visibility = CountryFilterButton.Visibility = Visibility.Visible;
             isSelectionMode = false;
             RecentItemsControl.Tag = false;
-            BatchSelectButton.Content = "批量选择";
+            BatchSelectButton.Content = L.T("批量选择");
             DeleteSelectedButton.Visibility = Visibility.Collapsed;
-            DeleteSelectedButton.Content = "删除";
+            DeleteSelectedButton.Content = L.T("删除");
             CountryFilterButton.IsEnabled = true;
             AllRecordsButton.IsEnabled = true;
             UpdateFilterVisuals();
@@ -551,8 +553,8 @@ namespace WallpaperJournal
             HeroIndex.Text = string.Format("{0:00}  /  {1:00}", visibleRecords.IndexOf(record)+1, visibleRecords.Count);
             HeroTitleText.Text = record.DisplayTitle;
             HeroSubtitleText.Text = string.Format(
-                "记录于 {0}  ·  {1} ",
-                record.CapturedAt.ToString("M月d日 HH:mm"),
+                L.T("记录于 {0}  ·  {1} "),
+                record.CapturedAt.ToString(L.T("M月d日 HH:mm")),
                 record.ResolutionText);
         }
 
@@ -563,9 +565,9 @@ namespace WallpaperJournal
             HeroPhoto.Visibility = Visibility.Collapsed;
             HeroImageShade.Visibility = Visibility.Collapsed;
             HeroDecor.Visibility = Visibility.Visible;
-            HeroEyebrowText.Text = "今天的桌面";
-            HeroTitleText.Text = "收藏第一张风景";
-            HeroSubtitleText.Text = "遇到喜欢的壁纸时，点一次按钮。我们会把图片、标题和故事一起收好。";
+            HeroEyebrowText.Text = L.T("今天的桌面");
+            HeroTitleText.Text = L.T("收藏第一张风景");
+            HeroSubtitleText.Text = L.T("遇到喜欢的壁纸时，点一次按钮。我们会把图片、标题和故事一起收好。");
         }
 
         private void SelectRecord(WallpaperRecord record)
@@ -599,34 +601,34 @@ namespace WallpaperJournal
             DetailsContentScroll.Visibility = Visibility.Visible;
             DetailsContentScroll.ScrollToTop();
 
-            
+
             DetailsTitleText.Text = record.DisplayTitle;
             var location = CountryCatalog.Resolve(record);
             DetailsLocationText.Text = LocationLabel(record);
             DetailsLocationText.Visibility = location.Place == null && record.CountryOverride == null ? Visibility.Collapsed : Visibility.Visible;
             LocateButton.Visibility = location.Place == null ? Visibility.Collapsed : Visibility.Visible;
-            DetailsDateText.Text = record.CapturedAt.ToString("yyyy年M月d日 HH:mm");
+            DetailsDateText.Text = record.CapturedAt.ToString(L.T("yyyy年M月d日 HH:mm"));
             DetailsResolutionText.Text = record.ResolutionText;
 
-            DetailsStoryText.Text = string.IsNullOrWhiteSpace(record.Story)
-                ? "点击右上角的铅笔，添加地点和图片故事。"
-                : record.Story;
+            DetailsStoryText.Text = string.IsNullOrWhiteSpace(record.DisplayStory)
+                ? L.T("点击右上角的铅笔，添加地点和图片故事。")
+                : record.DisplayStory;
 
             DetailsFileInfoText.Text = string.Format(
-                "文件大小  {0}\n本地文件  {1}",
+                L.T("文件大小  {0}\n本地文件  {1}"),
                 record.FileSizeText,
                 record.LocalFileName);
             DetailsHashText.Text = "SHA-256  " + record.ShortHash + "…";
 
-            DetailsSource.Text = "图片来源  " + (string.IsNullOrWhiteSpace(record.SourceName)
-                ? (string.IsNullOrWhiteSpace(record.SourceUrl) ? "桌面壁纸" : "必应壁纸") : record.SourceName);
+            DetailsSource.Text = L.T("图片来源  ") + (string.IsNullOrWhiteSpace(record.SourceName)
+                ? (string.IsNullOrWhiteSpace(record.SourceUrl) ? L.T("桌面壁纸") : L.T("必应壁纸")) : L.Source(record.SourceName));
             DetailsCopyrightText.Text = record.Copyright ?? string.Empty;
             DetailsCopyrightText.Visibility = string.IsNullOrWhiteSpace(record.Copyright)
                 ? Visibility.Collapsed
                 : Visibility.Visible;
             BingLinkButton.Header = string.IsNullOrWhiteSpace(record.Story)
-                ? "粘贴必应链接补全"
-                : "更换必应来源";
+                ? L.T("粘贴必应链接补全")
+                : L.T("更换必应来源");
             OpenSourceButton.Visibility = string.IsNullOrWhiteSpace(record.SourceUrl)
                 ? Visibility.Collapsed
                 : Visibility.Visible;
@@ -651,10 +653,10 @@ namespace WallpaperJournal
             if (Busy()) return;
             isCapturing = true;
             var targetRecord = selectedRecord;
-            string originalContent = Convert.ToString(BingLinkButton.Header);
+
             BingLinkButton.IsEnabled = false;
-            BingLinkButton.Header = "正在提取...";
-            ShowStatus("正在读取必应图片介绍…", 4);
+            BingLinkButton.Header = L.T("正在提取...");
+            ShowStatus(L.T("正在读取必应图片介绍…"), 4);
 
             try
             {
@@ -664,22 +666,23 @@ namespace WallpaperJournal
                 if (updated)
                 {
                     ApplyRecords(selectedRecord);
-                    ShowStatus("必应标题和图片介绍已补全", 3.4);
+                    ShowStatus(L.T("必应标题和图片介绍已补全"), 3.4);
                 }
                 else
                 {
-                    ShowStatus("无法从该链接读取介绍，请稍后再试", 4.2);
+                    ShowStatus(L.T("无法从该链接读取介绍，请稍后再试"), 4.2);
                 }
             }
             catch
             {
-                ShowStatus("读取必应介绍时出错，请稍后再试", 4.2);
+                ShowStatus(L.T("读取必应介绍时出错，请稍后再试"), 4.2);
             }
             finally
             {
                 isCapturing = false;
                 BingLinkButton.IsEnabled = true;
-                BingLinkButton.Header = originalContent;
+                BingLinkButton.Header = selectedRecord == null || string.IsNullOrWhiteSpace(selectedRecord.Story)
+                    ? L.T("粘贴必应链接补全") : L.T("更换必应来源");
             }
         }
 
@@ -701,7 +704,7 @@ namespace WallpaperJournal
             }
             catch
             {
-                ShowStatus("无法打开必应页面", 3.2);
+                ShowStatus(L.T("无法打开必应页面"), 3.2);
             }
         }
 
@@ -761,8 +764,8 @@ namespace WallpaperJournal
 
         private void ShowStatus(string message, double seconds)
         {
-            if (!IsVisible && tray != null && !message.StartsWith("正在"))
-                tray.ShowBalloonTip(2500, "光迹", message, System.Windows.Forms.ToolTipIcon.Info);
+            if (!IsVisible && tray != null && !message.EndsWith("…") && !message.StartsWith("正在"))
+                tray.ShowBalloonTip(2500, L.T("光迹"), message, System.Windows.Forms.ToolTipIcon.Info);
             StatusText.Text = message;
             StatusToast.Visibility = Visibility.Visible;
             FadeIn(StatusToast);

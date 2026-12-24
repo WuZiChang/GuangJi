@@ -1,7 +1,7 @@
-﻿<Window PreviewKeyDown="PageShortcuts" x:Class="WallpaperJournal.MainWindow"
+<Window PreviewKeyDown="PageShortcuts" x:Class="WallpaperJournal.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:local="clr-namespace:WallpaperJournal" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="光迹 · 壁纸日记"
+        Title="{DynamicResource UiGuangJiWallpaperJournal}"
         Icon="AppIcon.ico"
         Width="1320"
         Height="820"
@@ -399,11 +399,11 @@
                             </Grid>
                         </Border>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
-                            <TextBlock Text="光迹"
+                            <TextBlock Text="{DynamicResource UiGuangJi}"
                                        Foreground="#FFF7E8"
                                        FontSize="21"
                                        FontWeight="Bold" />
-                            <TextBlock Text="壁纸日记"
+                            <TextBlock Text="{DynamicResource UiWallpaperJournal}"
                                        Foreground="#A99687"
                                        FontSize="11"
                                        Margin="0,2,0,0" />
@@ -411,37 +411,37 @@
                     </Grid>
 
                     <StackPanel Grid.Row="1" Margin="0,12,0,0">
-                        <TextBlock Text="我的空间"
+                        <TextBlock Text="{DynamicResource UiLibrary}"
                                    Foreground="#7F6D60"
                                    FontSize="10"
                                    FontWeight="SemiBold"
                                    Margin="16,0,0,9" />
-                        <RadioButton x:Name="GalleryNav" Content="我的壁纸"
+                        <RadioButton x:Name="GalleryNav" Content="{DynamicResource UiWallpapers}"
                                      Tag="&#xE8B9;"
                                      IsChecked="True"
                                      GroupName="Navigation"
                                      Style="{StaticResource NavRadioStyle}" />
-                        <RadioButton x:Name="WishNav" Content="旅行心愿" Checked="TravelNavigation" Unchecked="TravelNavigation"
+                        <RadioButton x:Name="WishNav" Content="{DynamicResource UiTravelWishes}" Checked="TravelNavigation" Unchecked="TravelNavigation"
                                      Tag="&#xEB51;"
                                      GroupName="Navigation"
                                      Style="{StaticResource NavRadioStyle}" />
-                        <RadioButton x:Name="MapNav" Content="足迹地图" Checked="MapNavigation" Unchecked="MapNavigation"
+                        <RadioButton x:Name="MapNav" Content="{DynamicResource UiTravelMap}" Checked="MapNavigation" Unchecked="MapNavigation"
                                      Tag="&#xE707;"
                                      GroupName="Navigation"
                                      Style="{StaticResource NavRadioStyle}" />
 
                         <Border Height="1" Background="#18FFFFFF" Margin="12,22,12,20" />
 
-                        <TextBlock Text="应用"
+                        <TextBlock Text="{DynamicResource UiApp}"
                                    Foreground="#7F6D60"
                                    FontSize="10"
                                    FontWeight="SemiBold"
                                    Margin="16,0,0,9" />
-                        <RadioButton x:Name="SettingsNav" Click="SettingsHome" Checked="SettingsNavigation" Unchecked="SettingsNavigation" Content="设置"
+                        <RadioButton x:Name="SettingsNav" Click="SettingsHome" Checked="SettingsNavigation" Unchecked="SettingsNavigation" Content="{DynamicResource UiSettings}"
                                      Tag="&#xE713;"
                                      GroupName="Navigation"
                                      Style="{StaticResource NavRadioStyle}" />
-                        <RadioButton x:Name="AboutNav" Content="关于" Checked="AboutNavigation" Unchecked="AboutNavigation"
+                        <RadioButton x:Name="AboutNav" Content="{DynamicResource UiAbout}" Checked="AboutNavigation" Unchecked="AboutNavigation"
                                      Tag="&#xE946;"
                                      GroupName="Navigation"
                                      Style="{StaticResource NavRadioStyle}" />
@@ -449,7 +449,7 @@
 
                     <Border Grid.Row="2" x:Name="JournalCard" Margin="0,0,0,20" Padding="16,13"
                             CornerRadius="16" BorderBrush="#1EFFE3BC" BorderThickness="1"
-                            ToolTip="只记录你选择留下的风景，应用不会在后台记录">
+                            ToolTip="{DynamicResource UiOnlyWallpapersYouChooseAreSaved}">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                                 <GradientStop Color="#493729" Offset="0"/>
@@ -460,15 +460,15 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE706;" FontSize="17"
                                            Foreground="#FFBE54" VerticalAlignment="Center"/>
-                                <TextBlock Text="我的光迹" Margin="8,0,0,0" Foreground="#FFE4BA" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="{DynamicResource UiMyJourney}" Margin="8,0,0,0" Foreground="#FFE4BA" FontSize="13" FontWeight="SemiBold"/>
                             </StackPanel>
                             <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,9,0,10">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock x:Name="WallpaperCountText" FontSize="23" FontWeight="SemiBold" Foreground="#FFFAF1"/>
-                                    <TextBlock Text="张壁纸" Margin="6,0,0,4" VerticalAlignment="Bottom" FontSize="12" Foreground="#E2D1BE"/>
+                                    <TextBlock Text="{DynamicResource UiSaved}" Margin="6,0,0,4" VerticalAlignment="Bottom" FontSize="12" Foreground="#E2D1BE"/>
                                     <Border Width="1" Height="16" Margin="14,0" Background="#42FFE4BE"/>
                                     <TextBlock x:Name="LocationCountText" FontSize="23" FontWeight="SemiBold" Foreground="#FFFAF1"/>
-                                    <TextBlock Text="个国家" Margin="6,0,0,4" VerticalAlignment="Bottom" FontSize="12" Foreground="#E2D1BE"/>
+                                    <TextBlock x:Name="CountryUnit" Text="{DynamicResource UiCountries}" Margin="6,0,0,4" VerticalAlignment="Bottom" FontSize="12" Foreground="#E2D1BE"/>
                                 </StackPanel>
                             </Viewbox>
                             <Border Height="1" Background="#21FFE4BE"/>
@@ -477,7 +477,7 @@
                                 <TextBlock x:Name="TravelTotals"/>
                             </DockPanel>
                             <Grid Height="4" Background="#29FFFFFF"><Border Background="#FFB448" CornerRadius="2"><Border.RenderTransform><ScaleTransform x:Name="TravelBar" ScaleX="0"/></Border.RenderTransform></Border></Grid>
-                            <TextBlock x:Name="JournalSince" Text="等你记录第一张风景" Margin="0,9,0,0" Foreground="#D6BFA7" FontSize="11.5"/>
+                            <TextBlock x:Name="JournalSince" Text="{DynamicResource UiSaveYourFirstWallpaper}" Margin="0,9,0,0" Foreground="#D6BFA7" FontSize="11.5"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -505,23 +505,23 @@
                         <Button Content="&#xE921;"
                                 Style="{StaticResource IconButtonStyle}"
                                 Click="MinimizeButton_Click"
-                                ToolTip="最小化" />
+                                ToolTip="{DynamicResource UiMinimize}" />
                         <Button x:Name="MaximizeButton"
                                 Content="&#xE922;"
                                 Style="{StaticResource IconButtonStyle}"
                                 Click="MaximizeButton_Click"
-                                ToolTip="最大化" />
+                                ToolTip="{DynamicResource UiMaximize}" />
                         <Button Content="&#xE8BB;"
                                 Style="{StaticResource IconButtonStyle}"
                                 Click="CloseButton_Click"
-                                ToolTip="关闭" />
+                                ToolTip="{DynamicResource UiClose}" />
                     </StackPanel>
                 </Grid>
 
                 <ScrollViewer x:Name="AboutPage" SizeChanged="SizeAbout" Grid.Row="1" Visibility="Collapsed" Margin="30,4,24,20" IsVisibleChanged="FadePage" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/></ScrollViewer.Resources>
                     <StackPanel Margin="0,0,6,0" TextElement.Foreground="{StaticResource InkBrush}">
-                        <TextBlock Text="关于" FontSize="30" FontWeight="Bold" Margin="0,0,0,18"/>
+                        <TextBlock Text="{DynamicResource UiAbout}" FontSize="30" FontWeight="Bold" Margin="0,0,0,18"/>
                         <Grid x:Name="AboutHero" Height="202" SizeChanged="RoundClip" Tag="20" Background="#654026">
                             <Border RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush x:Name="AboutPhoto" Stretch="UniformToFill" Viewbox="0,0.14,1,0.86"/></Border.Background></Border>
                             <Border><Border.Background>
@@ -555,100 +555,95 @@
                                       Margin="0,0,0,7" />
                             </Grid>
                         </Border></Viewbox>
-                                    <TextBlock Text="光迹" Foreground="White" FontSize="33" FontWeight="Bold" VerticalAlignment="Center" Margin="14,0,12,0"/>
-                                    <TextBlock Text="壁纸日记" FontSize="17" Foreground="#FFE5C2" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                    <TextBlock Text="{DynamicResource UiGuangJi}" Foreground="White" FontSize="33" FontWeight="Bold" VerticalAlignment="Center" Margin="14,0,12,0"/>
+                                    <TextBlock Text="{DynamicResource UiWallpaperJournal}" FontSize="17" Foreground="#FFE5C2" VerticalAlignment="Center" Margin="0,8,0,0"/>
                                 </StackPanel>
-                                <TextBlock Text="收藏桌面上的风景，记下亲自走过的地方。" Foreground="White" FontSize="15" Margin="2,16,0,16"/>
-                                <Button Click="CopyVersion" HorizontalAlignment="Left" Margin="-9,0,0,0" Style="{StaticResource ViewerButton}" Width="146" Height="32" Background="#44312820" ToolTip="复制应用名称和版本号">
-                                    <Border Background="#4AFFFFFF" Padding="13,6" CornerRadius="15"><StackPanel Orientation="Horizontal">
-                                        <TextBlock x:Name="VersionText" FontFamily="{StaticResource AppFont}" FontSize="12" Foreground="White"/>
-                                        <TextBlock Text="&#xE8C8;" Foreground="White" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                    </StackPanel></Border>
-                                </Button>
+                                <TextBlock Text="{DynamicResource UiSaveTheViewRememberTheJourney}" Foreground="White" FontSize="15" Margin="2,16,0,16"/>
+                                <TextBlock x:Name="VersionText" HorizontalAlignment="Left" Height="32" Padding="0,6,0,0" FontFamily="{StaticResource AppFont}" FontSize="13" Foreground="#FFF0DC"/>
                             </StackPanel>
                         </Grid>
                         <Border Background="White" Margin="0,18,0,0" CornerRadius="18" Padding="24,18">
                             <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="49"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                                <StackPanel><TextBlock Text="常用操作" FontSize="17" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <StackPanel><TextBlock Text="{DynamicResource UiShortcuts}" FontSize="17" FontWeight="Bold" Margin="0,0,0,8"/>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
                                             <TextBlock x:Name="AboutShortcut" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="记录当前壁纸" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiSaveWallpaper}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
                                             <TextBlock Text="Ctrl + F" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="搜索壁纸、心愿或设置" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiSearchTheCurrentPage}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
                                             <TextBlock Text="Ctrl + D" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="展开或收起壁纸详情" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiToggleWallpaperDetails}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
                                             <TextBlock Text="Ctrl + S" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="保存壁纸信息或旅行打卡" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiSaveChangesOrAVisit}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel></StackPanel>
                                 <Border Grid.Column="1" Width="1" Background="#EFE4D6"/>
-                                <Grid Grid.Column="2"><StackPanel><TextBlock Text="看图与地图" FontSize="17" FontWeight="Bold" Margin="0,0,0,8"/>
+                                <Grid Grid.Column="2"><StackPanel><TextBlock Text="{DynamicResource UiPhotosMap}" FontSize="17" FontWeight="Bold" Margin="0,0,0,8"/>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
-                                            <TextBlock Text="双击缩略图" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                            <TextBlock Text="{DynamicResource UiDoubleClick}" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="全屏预览壁纸" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiViewFullScreen}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
                                             <TextBlock Text="←   →" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="切换壁纸" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiSwitchPhotos}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
                                             <TextBlock Text="0" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="还原照片或地图视野" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiResetPhotoOrMap}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel>
                                     <DockPanel Height="40">
                                         <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
                                             <TextBlock Text="Esc" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
                                         </Border>
-                                        <TextBlock Text="退出预览或关闭地图详情" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                        <TextBlock Text="{DynamicResource UiClosePreviewOrMapDetails}" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
                                     </DockPanel></StackPanel></Grid>
                             </Grid>
                         </Border>
                         <Border Background="#F6EBDD" CornerRadius="16" Margin="0,16,0,0" Padding="22,14">
                             <DockPanel>
-                                <Button DockPanel.Dock="Right" Content="存储设置" Style="{StaticResource FilterPillStyle}" Background="White" Foreground="#804515" Click="AboutStorage" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                                <Button DockPanel.Dock="Right" Content="{DynamicResource UiStorageSettings}" Style="{StaticResource FilterPillStyle}" Background="White" Foreground="#804515" Click="AboutStorage" VerticalAlignment="Center" Margin="14,0,0,0"/>
                                 <StackPanel>
-                                    <TextBlock Text="本地资料库" FontWeight="SemiBold" FontSize="15"/>
-                                    <TextBlock Text="壁纸、日记和实拍副本保存在本机。开启必应信息补全后，记录壁纸时会联网查询。" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#705D4D" FontSize="13"/>
+                                    <TextBlock Text="{DynamicResource UiLocalLibrary}" FontWeight="SemiBold" FontSize="15"/>
+                                    <TextBlock Text="{DynamicResource UiYourPhotosAndEntriesStayOn}" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#705D4D" FontSize="13"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
-                        <TextBlock Text="地图数据来自 Natural Earth" HorizontalAlignment="Center" Margin="0,14,0,4" Foreground="#826B58" FontSize="12"/>
+                        <TextBlock Text="{DynamicResource UiMapDataFromNaturalEarth}" HorizontalAlignment="Center" Margin="0,14,0,4" Foreground="#826B58" FontSize="12"/>
                     </StackPanel>
                 </ScrollViewer>
                 <Grid IsVisibleChanged="FadePage" x:Name="SettingsView" SizeChanged="FitSettings" Grid.Row="1" Visibility="Collapsed" Margin="30,4,24,20">
 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
-<Grid Margin="0,0,10,4"><StackPanel><TextBlock Text="设置" FontSize="30" Foreground="{StaticResource InkBrush}" FontWeight="Bold"/>
-<TextBlock Text="更改会自动保存" FontSize="13" Margin="0,7,0,0" Foreground="{StaticResource MutedBrush}"/></StackPanel>
+<Grid Margin="0,0,10,4"><StackPanel><TextBlock Text="{DynamicResource UiSettings}" FontSize="30" Foreground="{StaticResource InkBrush}" FontWeight="Bold"/>
+<TextBlock Text="{DynamicResource UiChangesAreSavedAutomatically}" FontSize="13" Margin="0,7,0,0" Foreground="{StaticResource MutedBrush}"/></StackPanel>
 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Border CornerRadius="12" Background="#FFFDF9" BorderThickness="1" BorderBrush="#E7DACA" Height="40" Width="265" VerticalAlignment="Center">
 <Grid Margin="11,0,5,0">
 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Foreground="#947458"/>
-<TextBlock Text="搜索设置" VerticalAlignment="Center" Margin="24,0,0,0" Foreground="#907D6E" IsHitTestVisible="False">
+<TextBlock Text="{DynamicResource UiSearchSettings}" VerticalAlignment="Center" Margin="24,0,0,0" Foreground="#907D6E" IsHitTestVisible="False">
 <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=SettingQuery}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
 </TextBlock>
-<TextBox x:Name="SettingQuery" Margin="23,0,28,0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" TextChanged="SettingQueryChanged" KeyDown="PageSearchKey" ToolTip="搜索设置 (Ctrl+F)"/>
-<Button Content="&#xE711;" Width="26" Height="26" HorizontalAlignment="Right" Tag="{Binding ElementName=SettingQuery}" Click="ClearPageSearch" ToolTip="清空搜索">
+<TextBox x:Name="SettingQuery" Margin="23,0,28,0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" TextChanged="SettingQueryChanged" KeyDown="PageSearchKey" ToolTip="{DynamicResource UiSearchSettingsCtrlF}"/>
+<Button Content="&#xE711;" Width="26" Height="26" HorizontalAlignment="Right" Tag="{Binding ElementName=SettingQuery}" Click="ClearPageSearch" ToolTip="{DynamicResource UiClearSearch}">
 <Button.Style><Style TargetType="Button" BasedOn="{StaticResource IconButtonStyle}"><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=SettingQuery}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Button.Style>
 </Button></Grid></Border></StackPanel></Grid>
-<TextBlock Grid.Row="1" x:Name="NoSettings" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" Foreground="#806246" Text="没有匹配的设置，试试其他关键词或按 Esc 清空"/>
+<TextBlock Grid.Row="1" x:Name="NoSettings" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" Foreground="#806246" Text="{DynamicResource UiNoMatchesTryAnotherSearchOr}"/>
 <ScrollViewer x:Name="SettingsPage" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
 <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/></ScrollViewer.Resources>
 <StackPanel x:Name="SettingGroups" Margin="0,0,10,8" TextElement.Foreground="{StaticResource InkBrush}">
@@ -668,74 +663,87 @@
                 </StackPanel.Resources>
                 <StackPanel Tag="基本设置" Orientation="Horizontal" Margin="4,17,0,9">
 <TextBlock Text="&#xE713;" Foreground="#A26026" FontSize="16" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0"/>
-<TextBlock Text="基本设置" FontSize="16" FontWeight="SemiBold"/></StackPanel>
+<TextBlock Text="{DynamicResource UiGeneral}" FontSize="16" FontWeight="SemiBold"/></StackPanel>
                 <Border Background="#FFFFFE" BorderBrush="#F0E6DA" BorderThickness="1" CornerRadius="16" Padding="20,2">
                 <StackPanel>
                 <Border BorderThickness="0,0,0,0" BorderBrush="#F5EEE6" Tag="开机自动启动 登录 Windows 自启" MinHeight="64">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="开机自动启动" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint0" Text="登录 Windows 后自动打开光迹"/></StackPanel>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiStartAtLogin}" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint0" Text="{DynamicResource UiOpenGuangJiWhenYouSignIn}"/></StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="StartupOption" Click="PreferenceChanged"/></StackPanel></Grid>
+                </Border>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="语言 中文 英语" MinHeight="44">
+                    <DockPanel LastChildFill="False">
+                        <TextBlock VerticalAlignment="Center" FontSize="14" Text="{DynamicResource UiLanguage}"/>
+                        <ComboBox x:Name="LanguageOption" DockPanel.Dock="Right" SelectionChanged="PreferenceChanged"
+                                  AutomationProperties.Name="{DynamicResource UiLanguage}" VerticalAlignment="Center">
+                            <ComboBoxItem Content="{DynamicResource UiSystemDefault}"/>
+                            <ComboBoxItem Content="简体中文"/>
+                            <ComboBoxItem Content="English"/>
+                        </ComboBox>
+                    </DockPanel>
                 </Border>
                 <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="关闭窗口时 退出程序 最小化到托盘" MinHeight="50">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="关闭窗口时" FontSize="14"/></StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><ComboBox x:Name="CloseOption" SelectionChanged="PreferenceChanged"><ComboBoxItem Content="退出程序"/><ComboBoxItem Content="最小化到托盘"/></ComboBox></StackPanel></Grid>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiWhenICloseTheWindow}" FontSize="14"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><ComboBox x:Name="CloseOption" SelectionChanged="PreferenceChanged"><ComboBoxItem Content="{DynamicResource UiQuit}"/><ComboBoxItem Content="{DynamicResource UiHideInTray}"/></ComboBox></StackPanel></Grid>
                 </Border>
                 <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="记录壁纸快捷键 热键 组合键 取消快捷键" MinHeight="64">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="记录壁纸快捷键" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint1" Text="点击右侧按键后输入组合键，按 Esc 取消"/></StackPanel>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiCaptureShortcut}" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint1" Text="{DynamicResource UiClickTheShortcutAndPressA}"/></StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button x:Name="ShortcutOption" MinWidth="152" ClickMode="Release" Click="EditShortcut"
-                            ToolTip="单击后松开鼠标，再按组合键。Esc 放弃修改"/>
-                    <Button x:Name="ClearShortcutButton" Content="取消快捷键" Click="ClearShortcut"
-                            Background="#F5EEE6" Foreground="#85543B" ToolTip="清除并停用记录壁纸快捷键"/>
+                            ToolTip="{DynamicResource UiClickAndReleaseThenPressA}"/>
+                    <Button x:Name="ClearShortcutButton" Content="{DynamicResource UiClearShortcut}" Click="ClearShortcut"
+                            Background="#F5EEE6" Foreground="#85543B" ToolTip="{DynamicResource UiDisableTheCaptureShortcut}"/>
                 </StackPanel></Grid>
                 </Border>
                 <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="显示首页问候语" MinHeight="50">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="显示首页问候语" FontSize="14"/></StackPanel>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiShowAGreetingOnTheHome}" FontSize="14"/></StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="GreetingOption" Click="PreferenceChanged"/></StackPanel></Grid>
                 </Border></StackPanel></Border>
                 <StackPanel Tag="壁纸记录" Orientation="Horizontal" Margin="4,17,0,9">
 <TextBlock Text="&#xEB9F;" Foreground="#A26026" FontSize="16" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0"/>
-<TextBlock Text="壁纸记录" FontSize="16" FontWeight="SemiBold"/></StackPanel>
+<TextBlock Text="{DynamicResource UiCaptureSettings}" FontSize="16" FontWeight="SemiBold"/></StackPanel>
                 <Border Background="#FFFFFE" BorderBrush="#F0E6DA" BorderThickness="1" CornerRadius="16" Padding="20,2">
                 <StackPanel>
                 <DockPanel MinHeight="50" Tag="Windows 聚焦桌面 背景设置 恢复提醒 Spotlight" LastChildFill="False">
-                    <TextBlock Text="Windows 聚焦桌面" FontSize="14" VerticalAlignment="Center"/>
-                    <Button DockPanel.Dock="Right" x:Name="SpotlightSettingsButton" Content="背景设置" Click="OpenBackground" ToolTip="在个性化桌面背景中选择 Windows 聚焦"/>
-                    <Button DockPanel.Dock="Right" x:Name="RestoreNotice" Content="恢复提醒" Click="RestoreSpotlightNotice" Visibility="Collapsed"/>
-                    <TextBlock DockPanel.Dock="Right" x:Name="SpotlightStatus" Text="状态未知" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#806B54"/>
+                    <TextBlock Text="{DynamicResource UiWindowsSpotlight}" FontSize="14" VerticalAlignment="Center"/>
+                    <Button DockPanel.Dock="Right" x:Name="SpotlightSettingsButton" Content="{DynamicResource UiBackground}" Click="OpenBackground" ToolTip="{DynamicResource UiChooseWindowsSpotlightInBackgroundSettings}"/>
+                    <Button DockPanel.Dock="Right" x:Name="RestoreNotice" Content="{DynamicResource UiRestoreTips}" Click="RestoreSpotlightNotice" Visibility="Collapsed"/>
+                    <TextBlock DockPanel.Dock="Right" x:Name="SpotlightStatus" Text="{DynamicResource UiUnknown}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#806B54"/>
                 </DockPanel>
-                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="自动获取必应图片故事及地点 Bing 联网" MinHeight="64">
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="自动获取必应图片故事及地点 Bing 联网 历史补全 双语 bilingual stories history" MinHeight="64">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="自动获取必应图片故事及地点" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint2" Text="记录壁纸时联网查找图片信息"/></StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="EnrichOption" Click="PreferenceChanged"/></StackPanel></Grid>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiLookUpStoriesAndPlacesOn}" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint2" Text="{DynamicResource UiUseTheInternetToFindDetails}"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><TextBlock x:Name="StoryProgress" VerticalAlignment="Center" FontSize="12" Foreground="#856F5E"/>
+                    <Button x:Name="SyncStories" Click="RetryStories" Margin="10,0,16,0" Content="{DynamicResource UiFillStories}" ToolTip="{DynamicResource UiFillStoriesHint}"/>
+                    <CheckBox x:Name="EnrichOption" Click="PreferenceChanged"/></StackPanel></Grid>
                 </Border>
                 <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="重复壁纸处理 提醒 静默跳过 允许重复" MinHeight="50">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="重复壁纸处理" FontSize="14"/></StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><ComboBox x:Name="DuplicateOption" SelectionChanged="PreferenceChanged"><ComboBoxItem Content="提醒"/><ComboBoxItem Content="静默跳过"/><ComboBoxItem Content="允许重复"/></ComboBox></StackPanel></Grid>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiDuplicateWallpapers}" FontSize="14"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><ComboBox x:Name="DuplicateOption" SelectionChanged="PreferenceChanged"><ComboBoxItem Content="{DynamicResource UiNotifyMe}"/><ComboBoxItem Content="{DynamicResource UiSkipSilently}"/><ComboBoxItem Content="{DynamicResource UiAllowCopies}"/></ComboBox></StackPanel></Grid>
                 </Border></StackPanel></Border>
                 <StackPanel Tag="存储与数据" Orientation="Horizontal" Margin="4,17,0,9">
 <TextBlock Text="&#xEDA2;" Foreground="#A26026" FontSize="16" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0"/>
-<TextBlock Text="存储与数据" FontSize="16" FontWeight="SemiBold"/></StackPanel>
+<TextBlock Text="{DynamicResource UiStorageData}" FontSize="16" FontWeight="SemiBold"/></StackPanel>
                 <Border Background="#FFFFFE" BorderBrush="#F0E6DA" BorderThickness="1" CornerRadius="16" Padding="20,2">
                 <StackPanel>
                 <Border BorderThickness="0,0,0,0" BorderBrush="#F5EEE6" Tag="壁纸保存位置 打开目录 更改位置 路径 文件夹" MinHeight="65">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="壁纸保存位置" FontSize="14"/><TextBlock x:Name="FolderText" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="打开目录" Click="OpenFolder"/><Button Content="更改位置" Click="ChangeFolder"/></StackPanel></Grid>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiWallpaperFolder}" FontSize="14"/><TextBlock x:Name="FolderText" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="{DynamicResource UiOpenFolder}" Click="OpenFolder"/><Button Content="{DynamicResource UiMoveLibrary}" Click="ChangeFolder"/></StackPanel></Grid>
                 </Border>
                 <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="备份与恢复 导出备份 导入备份" MinHeight="64">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="备份与恢复" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint3" Text="将壁纸、打卡照片和记录打包为 ZIP 文件"/></StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="导出备份" Click="ExportBackup"/><Button Content="导入备份" Click="ImportBackup"/></StackPanel></Grid>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiBackupRestore}" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint3" Text="{DynamicResource UiSaveWallpapersTravelPhotosAndEntries}"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="{DynamicResource UiExportZIP}" Click="ExportBackup"/><Button Content="{DynamicResource UiImportZIP}" Click="ImportBackup"/></StackPanel></Grid>
                 </Border>
                 <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="存储空间 清理缓存 缩略图 容量" MinHeight="65">
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="存储空间" FontSize="14"/><TextBlock x:Name="UsageText" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="ClearButton" Content="清理缓存" Click="ClearCache"/></StackPanel></Grid>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="{DynamicResource UiStorageUse}" FontSize="14"/><TextBlock x:Name="UsageText" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="ClearButton" Content="{DynamicResource UiClearCache}" Click="ClearCache"/></StackPanel></Grid>
                 </Border></StackPanel></Border>
                 </StackPanel></ScrollViewer></Grid>
                 <Grid x:Name="WishPage" SizeChanged="FitWish" Grid.Row="1" Margin="30,6,30,24" Visibility="Collapsed" IsVisibleChanged="FadePage" TextElement.Foreground="#392A20">
@@ -747,12 +755,12 @@
                             <Button DockPanel.Dock="Right" x:Name="WishAllButton" Click="WishAllClick"
                                     Style="{StaticResource FilterPillStyle}" Background="#FBE1B5" Foreground="#804416"
                                     Margin="12,0,0,0" VerticalAlignment="Center" ToolTipService.ShowOnDisabled="True"
-                                    ToolTip="加入整个图库中尚未标记的壁纸，跳过已想去和已打卡的记录"/>
+                                    ToolTip="{DynamicResource UiAddAllUnmarkedWallpapersToYour}"/>
                             <Border DockPanel.Dock="Right" Background="#F3E8D9" CornerRadius="20" Padding="3" VerticalAlignment="Center">
-<StackPanel Orientation="Horizontal"><Button x:Name="WishTab0" Tag="0" Click="WishTabClick" Margin="0" Content="全部" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab1" Tag="1" Click="WishTabClick" Margin="0" Content="想去" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab2" Tag="2" Click="WishTabClick" Margin="0" Content="已打卡" Style="{StaticResource FilterPillStyle}"/></StackPanel></Border>
+<StackPanel Orientation="Horizontal"><Button x:Name="WishTab0" Tag="0" Click="WishTabClick" Margin="0" Content="{DynamicResource UiAll}" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab1" Tag="1" Click="WishTabClick" Margin="0" Content="{DynamicResource UiWishlist}" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab2" Tag="2" Click="WishTabClick" Margin="0" Content="{DynamicResource UiVisited}" Style="{StaticResource FilterPillStyle}"/></StackPanel></Border>
 <StackPanel>
-                                <TextBlock Text="旅行心愿" FontSize="30" FontWeight="Bold"/>
-                                <TextBlock Text="从屏幕里的风景，到脚下的世界。" Foreground="#826C58" FontSize="13" Margin="0,7,0,0"/>
+                                <TextBlock Text="{DynamicResource UiTravelWishes}" FontSize="30" FontWeight="Bold"/>
+                                <TextBlock Text="{DynamicResource UiFromYourDesktopToThePlaces}" Foreground="#826C58" FontSize="13" Margin="0,7,0,0"/>
                             </StackPanel>
                         </DockPanel>
                         <Grid Grid.Row="1">
@@ -760,11 +768,11 @@
                             <Border Background="#F6EBDD" CornerRadius="20" Padding="12,12"><DockPanel><StackPanel DockPanel.Dock="Top"><Border CornerRadius="12" Background="#FFFDF9" BorderThickness="1" BorderBrush="#E7DACA" Height="40" Width="230" VerticalAlignment="Center">
 <Grid Margin="11,0,5,0">
 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Foreground="#947458"/>
-<TextBlock Text="搜索地点、标题或日记" VerticalAlignment="Center" Margin="24,0,0,0" Foreground="#907D6E" IsHitTestVisible="False">
+<TextBlock Text="{DynamicResource UiSearchPlacesTitlesOrNotes}" VerticalAlignment="Center" Margin="24,0,0,0" Foreground="#907D6E" IsHitTestVisible="False">
 <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=WishQuery}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
 </TextBlock>
-<TextBox x:Name="WishQuery" Margin="23,0,28,0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" TextChanged="WishQueryChanged" KeyDown="PageSearchKey" ToolTip="搜索地点、标题或日记 (Ctrl+F)"/>
-<Button Content="&#xE711;" Width="26" Height="26" HorizontalAlignment="Right" Tag="{Binding ElementName=WishQuery}" Click="ClearPageSearch" ToolTip="清空搜索">
+<TextBox x:Name="WishQuery" Margin="23,0,28,0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" TextChanged="WishQueryChanged" KeyDown="PageSearchKey" ToolTip="{DynamicResource UiSearchPlacesTitlesOrNotesCtrl}"/>
+<Button Content="&#xE711;" Width="26" Height="26" HorizontalAlignment="Right" Tag="{Binding ElementName=WishQuery}" Click="ClearPageSearch" ToolTip="{DynamicResource UiClearSearch}">
 <Button.Style><Style TargetType="Button" BasedOn="{StaticResource IconButtonStyle}"><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=WishQuery}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Button.Style>
 </Button></Grid></Border></StackPanel>
                                 <TextBlock x:Name="WishSummary" DockPanel.Dock="Top" FontSize="13" Foreground="#815638" Margin="7,13,4,10" FontWeight="SemiBold"/>
@@ -775,14 +783,14 @@
                                 <Grid>
                                     <StackPanel x:Name="TravelEmpty" VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock Text="&#xE709;" FontFamily="Segoe MDL2 Assets" FontSize="38" Foreground="#DF8722" HorizontalAlignment="Center"/>
-                                        <TextBlock x:Name="TravelEmptyTitle" Text="下一站，想去哪里？" HorizontalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="0,18,0,8"/>
-                                        <TextBlock x:Name="TravelEmptyNote" Text="在壁纸详情里点「想去」，也可以直接记录到访。" TextWrapping="Wrap" Foreground="#846D57" TextAlignment="Center"/>
-                                        <Button x:Name="TravelEmptyAction" Content="去挑选壁纸" Click="BrowseTrips" Style="{StaticResource PrimaryButtonStyle}" Width="144" Margin="0,22,0,0"/>
+                                        <TextBlock x:Name="TravelEmptyTitle" Text="{DynamicResource UiWhereToNext}" HorizontalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="0,18,0,8"/>
+                                        <TextBlock x:Name="TravelEmptyNote" Text="{DynamicResource UiAddAWallpaperToYourWish}" TextWrapping="Wrap" Foreground="#846D57" TextAlignment="Center"/>
+                                        <Button x:Name="TravelEmptyAction" Content="{DynamicResource UiBrowseWallpapers}" Click="BrowseTrips" Style="{StaticResource PrimaryButtonStyle}" Width="144" Margin="0,22,0,0"/>
                                     </StackPanel>
                                     <DockPanel><WrapPanel x:Name="TripActions" DockPanel.Dock="Bottom" Margin="0,14,0,0">
                                                 <Button x:Name="VisitEdit" Click="CheckIn" Background="#FFE2B2" Foreground="#7F410A" Style="{StaticResource FilterPillStyle}"/>
-                                                <Button x:Name="ViewWallpaper" Content="查看壁纸" Click="BrowseTrips" Style="{StaticResource FilterPillStyle}"/>
-                                                <Button x:Name="TripMap" Click="ShowTripMap" Content="在地图查看" Style="{StaticResource FilterPillStyle}"/>
+                                                <Button x:Name="ViewWallpaper" Content="{DynamicResource UiWallpaper}" Click="BrowseTrips" Style="{StaticResource FilterPillStyle}"/>
+                                                <Button x:Name="TripMap" Click="ShowTripMap" Content="{DynamicResource UiOnMap}" Style="{StaticResource FilterPillStyle}"/>
 <Button x:Name="RemoveTrip" Click="RemoveTravel" Foreground="#A45439" Style="{StaticResource FilterPillStyle}"/>
                                             </WrapPanel><ScrollViewer x:Name="TripScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                         <StackPanel Margin="0,0,6,4">
@@ -823,9 +831,9 @@
                     <DockPanel Margin="0,0,0,18">
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                             <ComboBox x:Name="MapState" Style="{StaticResource WarmCombo}" Width="125" Margin="0,0,10,0" SelectionChanged="MapStateChanged">
-                                <ComboBoxItem Content="全部地点" IsSelected="True"/>
-                                <ComboBoxItem Content="想去" Foreground="#AD590B"/>
-                                <ComboBoxItem Content="已打卡" Foreground="#20785C"/>
+                                <ComboBoxItem Content="{DynamicResource UiAllPlaces}" IsSelected="True"/>
+                                <ComboBoxItem Content="{DynamicResource UiWishlist}" Foreground="#AD590B"/>
+                                <ComboBoxItem Content="{DynamicResource UiVisited}" Foreground="#20785C"/>
                             </ComboBox>
                             <ComboBox x:Name="MapCountry" Style="{StaticResource WarmCombo}" SelectionChanged="MapFilterChanged" Margin="0,0,14,0"/>
                             <CheckBox x:Name="MapPhotos" IsChecked="True" Click="DrawMapEvent" Cursor="Hand">
@@ -833,7 +841,7 @@
                                     <Border x:Name="Chip" CornerRadius="11" Background="#F0E8DE" Padding="13,7">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock x:Name="PhotoIcon" Text="&#xEB9F;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                                            <TextBlock Text="显示照片"/>
+                                            <TextBlock Text="{DynamicResource UiPhotos}"/>
                                         </StackPanel>
                                     </Border>
                                     <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True">
@@ -845,7 +853,7 @@
                             </CheckBox>
                         </StackPanel>
                         <StackPanel>
-                            <TextBlock Text="足迹地图" FontSize="30" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                            <TextBlock Text="{DynamicResource UiTravelMap}" FontSize="30" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
                             <TextBlock x:Name="MapSummary" Foreground="#786049" Margin="0,6,0,0"/>
                         </StackPanel>
                     </DockPanel>
@@ -853,36 +861,36 @@
                         <Border Background="#FBF5E6" CornerRadius="20" BorderBrush="#EADAC1" BorderThickness="1" Padding="1">
                         <Canvas x:Name="MapSurface" Tag="19" ClipToBounds="True" Background="Transparent" SizeChanged="MapResized"
                                 MouseWheel="MapWheel" MouseLeftButtonDown="MapDown" MouseLeftButtonUp="MapUp" MouseMove="MapMove">
-                            <Image x:Name="World" RenderOptions.BitmapScalingMode="HighQuality" Source="Map.png" Stretch="Fill" IsHitTestVisible="False"/>
+                            <Image x:Name="World" RenderOptions.BitmapScalingMode="HighQuality" Source="{DynamicResource UiMap}" Stretch="Fill" IsHitTestVisible="False"/>
                             <Canvas x:Name="Markers"/>
                         </Canvas>
                         </Border>
                         <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14" Padding="13,8" Background="#F5FFFEFA" CornerRadius="14" IsHitTestVisible="False">
-<StackPanel Orientation="Horizontal"><Ellipse Width="9" Height="9" Fill="#FF8C00" Margin="0,0,5,0"/><TextBlock Text="想去" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#2E8B57" Margin="12,0,5,0"/><TextBlock Text="已打卡" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#708090" Margin="12,0,5,0"/><TextBlock Text="未标记" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#A9491D" Margin="12,0,5,0"/><TextBlock Text="多种状态" Foreground="#544637" FontSize="11"/></StackPanel></Border>
+<StackPanel Orientation="Horizontal"><Ellipse Width="9" Height="9" Fill="#FF8C00" Margin="0,0,5,0"/><TextBlock Text="{DynamicResource UiWishlist}" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#2E8B57" Margin="12,0,5,0"/><TextBlock Text="{DynamicResource UiVisited}" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#708090" Margin="12,0,5,0"/><TextBlock Text="{DynamicResource UiUnmarked}" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#A9491D" Margin="12,0,5,0"/><TextBlock Text="{DynamicResource UiMixed}" Foreground="#544637" FontSize="11"/></StackPanel></Border>
 <Border x:Name="ZoomTools" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#FDFFFDF9" CornerRadius="15" Padding="3" Margin="16" Effect="{StaticResource SoftShadow}">
                             <StackPanel>
-                                <Button Content="&#xE710;" Tag="1.333333" Click="MapZoom" ToolTip="放大" Style="{StaticResource IconButtonStyle}"/>
+                                <Button Content="&#xE710;" Tag="1.333333" Click="MapZoom" ToolTip="{DynamicResource UiZoomIn}" Style="{StaticResource IconButtonStyle}"/>
                                 <TextBlock x:Name="MapScale" HorizontalAlignment="Center" FontSize="11" Foreground="#845832"/>
-<Button Content="&#xE738;" Tag="0.75" Click="MapZoom" ToolTip="缩小" Style="{StaticResource IconButtonStyle}"/>
+<Button Content="&#xE738;" Tag="0.75" Click="MapZoom" ToolTip="{DynamicResource UiZoomOut}" Style="{StaticResource IconButtonStyle}"/>
                                 <Border Background="#EFDFCE" Height="1" Margin="6,1"/>
-                                <Button Content="&#xE774;" Tag="0" Click="MapZoom" ToolTip="回到全球视野，保留筛选 (0)" Style="{StaticResource IconButtonStyle}"/>
+                                <Button Content="&#xE774;" Tag="0" Click="MapZoom" ToolTip="{DynamicResource UiResetMapAndKeepFilters0}" Style="{StaticResource IconButtonStyle}"/>
                             </StackPanel>
                         </Border>
                         <Border x:Name="MapDrawer" HorizontalAlignment="Right" Width="302" Margin="12" Padding="16" Background="#FFFFFCF7" CornerRadius="18" Visibility="Collapsed" BorderThickness="1" BorderBrush="#E9DCCB">
                             <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
                             <DockPanel>
                                 <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                                    <Button DockPanel.Dock="Right" Content="&#xE711;" Click="CloseDrawer" ToolTip="关闭" Style="{StaticResource IconButtonStyle}" Height="30" Width="30"/>
-                                    <TextBlock Text="壁纸详情" FontWeight="Bold" FontSize="17" VerticalAlignment="Center"/>
+                                    <Button DockPanel.Dock="Right" Content="&#xE711;" Click="CloseDrawer" ToolTip="{DynamicResource UiClose}" Style="{StaticResource IconButtonStyle}" Height="30" Width="30"/>
+                                    <TextBlock Text="{DynamicResource UiDetails}" FontWeight="Bold" FontSize="17" VerticalAlignment="Center"/>
                                 </DockPanel>
                                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" Margin="0,12,0,0">
-                                    <Button Content="全屏预览" Click="MapPreview" Width="125" Background="#FFE1B0" Foreground="#77400F" Style="{StaticResource FilterPillStyle}"/>
-                                    <Button Content="查看详情  ↗" Click="MapDetails" Width="125" Background="#F2E9DF" Style="{StaticResource FilterPillStyle}"/>
+                                    <Button Content="{DynamicResource UiFullScreen}" Click="MapPreview" Width="125" Background="#FFE1B0" Foreground="#77400F" Style="{StaticResource FilterPillStyle}"/>
+                                    <Button Content="{DynamicResource UiDetailsText124}" Click="MapDetails" Width="125" Background="#F2E9DF" Style="{StaticResource FilterPillStyle}"/>
                                 </StackPanel>
                                 <ScrollViewer x:Name="DrawerScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                     <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/></ScrollViewer.Resources>
                                     <StackPanel Margin="0,0,6,0">
-                                        <Image x:Name="DrawerImage" MouseLeftButtonUp="DrawerPreview" Cursor="Hand" ToolTip="全屏预览" Height="140" Stretch="UniformToFill" SizeChanged="RoundClip" Tag="12" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <Image x:Name="DrawerImage" MouseLeftButtonUp="DrawerPreview" Cursor="Hand" ToolTip="{DynamicResource UiFullScreen}" Height="140" Stretch="UniformToFill" SizeChanged="RoundClip" Tag="12" RenderOptions.BitmapScalingMode="HighQuality"/>
                                         <TextBlock x:Name="DrawerTitle" TextWrapping="Wrap" FontWeight="Bold" FontSize="17" Margin="0,14,0,6"/>
                                         <TextBlock x:Name="DrawerLocation" TextWrapping="Wrap" Foreground="#99531C"/>
                                         <TextBlock x:Name="DrawerDate" Foreground="#927862" Margin="0,5,0,14"/>
@@ -891,7 +899,7 @@
                                             <Button x:Name="MapCheck" Click="CheckIn" Style="{StaticResource FilterPillStyle}" Background="#E0F0E5" Foreground="#246950"/>
                                         </WrapPanel>
                                         <StackPanel x:Name="NearbyList"/>
-                                        <TextBlock Text="图片故事" FontWeight="SemiBold" Margin="0,8"/>
+                                        <TextBlock Text="{DynamicResource UiStory}" FontWeight="SemiBold" Margin="0,8"/>
                                         <TextBlock x:Name="DrawerStory" TextWrapping="Wrap" Foreground="#685342" LineHeight="23" FontSize="13"/>
                                         <TextBlock x:Name="DrawerCredit" TextWrapping="Wrap" Margin="0,10" Foreground="#947F6A" FontSize="11"/>
                                     </StackPanel>
@@ -903,8 +911,8 @@
 <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="2,0,15,0">
 <TextBlock x:Name="MapHint" Foreground="#60452F" FontWeight="SemiBold" FontSize="14"/>
 <TextBlock Text="Natural Earth" Foreground="#826B50" FontSize="10" Margin="0,4,0,0"/></StackPanel>
-<Button DockPanel.Dock="Right" x:Name="MapForward" Click="ScrollPlaces" Content="&#xE76C;" Tag="1" Style="{StaticResource IconButtonStyle}" ToolTip="下一组地点"/>
-<Button DockPanel.Dock="Left" x:Name="MapBack" Click="ScrollPlaces" Content="&#xE76B;" Tag="-1" Style="{StaticResource IconButtonStyle}" ToolTip="上一组地点"/>
+<Button DockPanel.Dock="Right" x:Name="MapForward" Click="ScrollPlaces" Content="&#xE76C;" Tag="1" Style="{StaticResource IconButtonStyle}" ToolTip="{DynamicResource UiNextPlaces}"/>
+<Button DockPanel.Dock="Left" x:Name="MapBack" Click="ScrollPlaces" Content="&#xE76B;" Tag="-1" Style="{StaticResource IconButtonStyle}" ToolTip="{DynamicResource UiPreviousPlaces}"/>
 <ScrollViewer x:Name="PlaceStrip" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="PlaceWheel" ScrollChanged="StripChanged">
 <StackPanel x:Name="MapList" Orientation="Horizontal"/>
 </ScrollViewer></DockPanel></Grid>
@@ -927,12 +935,12 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="我的壁纸"
+                            <TextBlock Text="{DynamicResource UiWallpapers}"
                                        Foreground="{StaticResource InkBrush}"
                                        FontSize="30"
                                        FontWeight="Bold" />
                             <TextBlock x:Name="GreetingText"
-                                       Text="愿今天的每一束光，都落在你喜欢的地方。"
+                                       Text="{DynamicResource UiTakeAMomentToEnjoyThe}"
                                        Foreground="{StaticResource MutedBrush}"
                                        FontSize="13"
                                        Margin="0,7,0,0" />
@@ -955,7 +963,7 @@
                                                FontSize="14"
                                                Foreground="#A58C76"
                                                VerticalAlignment="Center" />
-                                    <TextBox x:Name="SearchTextBox" Margin="0,0,25,0" ToolTip="搜索 (Ctrl+F) · Esc 清空"
+                                    <TextBox x:Name="SearchTextBox" Margin="0,0,25,0" ToolTip="{DynamicResource UiSearchCtrlFEscToClear}"
                                              Grid.Column="1"
                                              Background="Transparent"
                                              BorderThickness="0"
@@ -965,10 +973,10 @@
                                              TextChanged="SearchTextBox_TextChanged"
                                              GotKeyboardFocus="SearchTextBox_GotKeyboardFocus"
                                              LostKeyboardFocus="SearchTextBox_LostKeyboardFocus" />
-                                    <Button x:Name="ClearQuery" Click="ClearSearch" Visibility="Collapsed" Grid.Column="1" HorizontalAlignment="Right" Content="&#xE711;" Style="{StaticResource IconButtonStyle}" Width="24" Height="24" ToolTip="清空搜索"/>
+                                    <Button x:Name="ClearQuery" Click="ClearSearch" Visibility="Collapsed" Grid.Column="1" HorizontalAlignment="Right" Content="&#xE711;" Style="{StaticResource IconButtonStyle}" Width="24" Height="24" ToolTip="{DynamicResource UiClearSearch}"/>
                                     <TextBlock x:Name="SearchPlaceholder"
                                                Grid.Column="1"
-                                               Text="搜索标题、地点或故事"
+                                               Text="{DynamicResource UiSearchWallpapers}"
                                                Foreground="#A58C76"
                                                FontSize="12"
                                                VerticalAlignment="Center"
@@ -996,14 +1004,14 @@
                                     </Style>
                                 </Border.Resources>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button x:Name="CaptureDesktop" Content="＋  记录当前壁纸" Width="144" Tag="13,0,0,13" Style="{StaticResource RecordSegment}" Click="RecordButton_Click"/>
+                                    <Button x:Name="CaptureDesktop" Content="{DynamicResource UiCaptureDesktop}" Width="144" Tag="13,0,0,13" Style="{StaticResource RecordSegment}" Click="RecordButton_Click"/>
                                     <Border Width="1" Height="21" Background="#92FFFFFF"/>
-                                    <Button x:Name="ImportMenu" Width="38" Tag="0,13,13,0" Style="{StaticResource RecordSegment}" Click="MoreClick" ToolTip="导入壁纸">
+                                    <Button x:Name="ImportMenu" Width="38" Tag="0,13,13,0" Style="{StaticResource RecordSegment}" Click="MoreClick" ToolTip="{DynamicResource UiImportWallpaper}">
                                         <Path Data="M 0,0 L 5,5 L 10,0" Stroke="White" StrokeThickness="1.8"/>
                                         <Button.ContextMenu>
                                             <ContextMenu Style="{StaticResource WallpaperMenu}" Placement="Bottom" HorizontalOffset="-155">
-                                                <MenuItem Header="从本地导入图片" Tag="&#xEB9F;" Click="PickWallpaperFiles"/>
-                                                <MenuItem Header="从必应链接导入" Tag="&#xE71B;" Click="ImportBingLink"/>
+                                                <MenuItem Header="{DynamicResource UiImportLocalImages}" Tag="&#xEB9F;" Click="PickWallpaperFiles"/>
+                                                <MenuItem Header="{DynamicResource UiImportFromBing}" Tag="&#xE71B;" Click="ImportBingLink"/>
                                             </ContextMenu>
                                         </Button.ContextMenu>
                                     </Button>
@@ -1018,14 +1026,14 @@
                             <TextBlock DockPanel.Dock="Left" Text="&#xE706;" FontFamily="Segoe MDL2 Assets" FontSize="22"
                                        Foreground="#BA650E" VerticalAlignment="Center" Margin="0,0,13,0"/>
                             <Button DockPanel.Dock="Right" Style="{StaticResource IconButtonStyle}" Width="32" Height="32"
-                                    Content="&#xE711;" ToolTip="本次不再显示" Click="DismissSpotlight"/>
-                            <Button DockPanel.Dock="Right" Content="不再提醒" Click="DisableSpotlightNotice"
+                                    Content="&#xE711;" ToolTip="{DynamicResource UiDismissForNow}" Click="DismissSpotlight"/>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource UiDonTRemindMe}" Click="DisableSpotlightNotice"
                                     Style="{StaticResource FilterPillStyle}" Margin="3,0" Foreground="#795737"/>
-                            <Button DockPanel.Dock="Right" Content="前往开启 Windows 聚焦" Click="OpenBackground"
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource UiSetUpSpotlight}" Click="OpenBackground"
                                     Style="{StaticResource FilterPillStyle}" Margin="8,0,0,0" Background="#FFDB9C" Foreground="#733A10"/>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="让每天的桌面都有新的风景" FontSize="14" FontWeight="SemiBold" Foreground="#59361B"/>
-                                <TextBlock Text="在桌面背景中选择「Windows 聚焦」，记录时可获取匹配的故事和地点。"
+                                <TextBlock Text="{DynamicResource UiANewViewEveryDay}" FontSize="14" FontWeight="SemiBold" Foreground="#59361B"/>
+                                <TextBlock Text="{DynamicResource UiChooseWindowsSpotlightAsYourBackground}"
                                            FontSize="12" Foreground="#7C5937" Margin="0,3,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </DockPanel>
@@ -1085,7 +1093,7 @@
                             <Button x:Name="PreviewAction" Panel.ZIndex="5" Click="PreviewPhoto"
                                     HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,12,0"
                                     Width="44" Height="44" Cursor="Hand" Visibility="Collapsed" FocusVisualStyle="{x:Null}"
-                                    AutomationProperties.Name="全屏预览" ToolTip="全屏预览" ToolTipService.InitialShowDelay="320">
+                                    AutomationProperties.Name="{DynamicResource UiFullScreen}" ToolTip="{DynamicResource UiFullScreen}" ToolTipService.InitialShowDelay="320">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Grid Background="Transparent">
@@ -1125,20 +1133,20 @@
                                                     VerticalAlignment="Center">
                                             <TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" Foreground="White" VerticalAlignment="Center"/>
                                             <TextBlock x:Name="HeroEyebrowText" TextTrimming="CharacterEllipsis" MaxWidth="288" VerticalAlignment="Center"
-                                                       Text="今天的桌面"
+                                                       Text="{DynamicResource UiTodaySDesktop}"
                                                        Foreground="#FFF8EA"
                                                        FontSize="12"
                                                        Margin="7,0,0,0" />
                                         </StackPanel>
                                     </Border>
                                     <TextBlock x:Name="HeroTitleText" TextTrimming="CharacterEllipsis"
-                                               Text="还没有记录今天的风景"
+                                               Text="{DynamicResource UiNoWallpaperSavedToday}"
                                                Foreground="White"
                                                FontSize="25"
                                                FontWeight="Bold"
                                                Margin="0,14,0,0" />
                                     <TextBlock x:Name="HeroSubtitleText" MaxHeight="42" TextTrimming="CharacterEllipsis"
-                                               Text="遇到喜欢的壁纸时，点一次按钮。我们会把图片、标题和故事一起收好。"
+                                               Text="{DynamicResource UiWhenAViewCatchesYourEye}"
                                                Foreground="#FFF2DD"
                                                FontSize="12.5"
                                                LineHeight="21"
@@ -1150,9 +1158,9 @@
                                 <Border x:Name="HeroPager" Grid.Column="1" Background="#A0191614" CornerRadius="18"
                                         HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="Collapsed">
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Style="{StaticResource ViewerButton}" Content="&#xE76B;" ToolTip="上一张 (←)" Click="StepHero" Tag="-1"/>
+                                        <Button Style="{StaticResource ViewerButton}" Content="&#xE76B;" ToolTip="{DynamicResource UiPrevious}" Click="StepHero" Tag="-1"/>
                                         <TextBlock x:Name="HeroIndex" FontFamily="Segoe UI" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="4,0"/>
-                                        <Button Style="{StaticResource ViewerButton}" Content="&#xE76C;" ToolTip="下一张 (→)" Click="StepHero" Tag="1"/>
+                                        <Button Style="{StaticResource ViewerButton}" Content="&#xE76C;" ToolTip="{DynamicResource UiNext}" Click="StepHero" Tag="1"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
@@ -1183,11 +1191,11 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock TextTrimming="CharacterEllipsis" Text="最近记录"
+                                        <TextBlock TextTrimming="CharacterEllipsis" Text="{DynamicResource UiRecent}"
                                                    Foreground="{StaticResource InkBrush}"
                                                    FontSize="18"
                                                    FontWeight="Bold" />
-                                        <TextBlock x:Name="RecentSummary" TextTrimming="CharacterEllipsis" Text="按记录时间排列"
+                                        <TextBlock x:Name="RecentSummary" TextTrimming="CharacterEllipsis" Text="{DynamicResource UiByDateSaved}"
                                                    Foreground="#A18F80"
                                                    FontSize="10.5"
                                                    Margin="0,4,0,0" />
@@ -1196,20 +1204,20 @@
                                                 Orientation="Horizontal"
                                                 VerticalAlignment="Center">
                                         <Button x:Name="AllRecordsButton" Padding="12,0"
-                                                Content="全部"
+                                                Content="{DynamicResource UiAll}"
                                                 Style="{StaticResource FilterPillStyle}"
                                                 Click="AllRecordsButton_Click" />
                                         <Button x:Name="CountryFilterButton" Padding="10,0"
-                                                Content="全部国家 ▾"
+                                                Content="{DynamicResource UiCountryFilter}"
                                                 Style="{StaticResource FilterPillStyle}"
                                                 Click="CountryFilterButton_Click" />
                                         <Button x:Name="BatchSelectButton" Padding="10,0" Margin="0"
-                                                Content="批量选择"
+                                                Content="{DynamicResource UiSelect}"
                                                 Style="{StaticResource FilterPillStyle}"
                                                 Click="BatchSelectButton_Click" />
-                                        <Button Padding="10,0" Margin="4,0,0,0" x:Name="DetailsToggle" Style="{StaticResource FilterPillStyle}" ToolTip="收起详情 (Ctrl+D)" Content="收起详情" Click="ToggleDetails"/>
+                                        <Button Padding="10,0" Margin="4,0,0,0" x:Name="DetailsToggle" Style="{StaticResource FilterPillStyle}" ToolTip="{DynamicResource UiHideDetailsCtrlD}" Content="{DynamicResource UiHideDetails}" Click="ToggleDetails"/>
                                         <Button x:Name="DeleteSelectedButton"
-                                                Content="删除"
+                                                Content="{DynamicResource UiDelete}"
                                                 Style="{StaticResource FilterPillStyle}"
                                                 Background="#FADCD3"
                                                 Foreground="#B94D2A"
@@ -1240,12 +1248,12 @@
                                                   VerticalAlignment="Center"
                                                   Margin="7,5,5,5" />
                                         </Grid>
-                                        <TextBlock x:Name="EmptyHeading" Text="你的壁纸日记还是空白"
+                                        <TextBlock x:Name="EmptyHeading" Text="{DynamicResource UiYourJournalIsEmpty}"
                                                    Foreground="#4A3B30"
                                                    FontSize="17"
                                                    FontWeight="SemiBold"
                                                    HorizontalAlignment="Center" />
-                                        <TextBlock x:Name="EmptyCaption" Text="当桌面出现喜欢的风景时，点击右上角按钮记录它。"
+                                        <TextBlock x:Name="EmptyCaption" Text="{DynamicResource UiUseTheButtonAboveToSave}"
                                                    Foreground="#9B8877"
                                                    FontSize="11.5"
                                                    HorizontalAlignment="Center"
@@ -1286,7 +1294,7 @@
                                                             <TextBlock Text="{Binding DisplayDate}" FontSize="10.5" Foreground="#FFF3DC" Margin="0,3,0,0"/>
                                                         </StackPanel>
                                                         
-                                                        <Border x:Name="TravelBadge" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="9" Padding="9,4" CornerRadius="10" Background="#E3237057" Visibility="Collapsed"><TextBlock Text="已打卡" Foreground="White" FontSize="11"/></Border>
+                                                        <Border x:Name="TravelBadge" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="9" Padding="9,4" CornerRadius="10" Background="#E3237057" Visibility="Collapsed"><TextBlock Text="{DynamicResource UiVisited}" Foreground="White" FontSize="11"/></Border>
                                                         <Border x:Name="SelectionOutline"
                                                                 BorderBrush="#F59E0B"
                                                                 BorderThickness="2"
@@ -1314,7 +1322,7 @@
                                                     </Grid>
                                                 </Button>
                                                 <Border x:Name="ZoomHint" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="9" CornerRadius="14" Background="#AA191513">
-                                                    <Button Style="{StaticResource ViewerButton}" Width="28" Height="28" Content="&#xE740;" Tag="{Binding}" Click="OpenCard" ToolTip="全屏预览"/>
+                                                    <Button Style="{StaticResource ViewerButton}" Width="28" Height="28" Content="&#xE740;" Tag="{Binding}" Click="OpenCard" ToolTip="{DynamicResource UiFullScreen}"/>
                                                 </Border>
                                                 </Grid>
                                                 <DataTemplate.Triggers>
@@ -1329,7 +1337,7 @@
                                                             <DoubleAnimation Storyboard.TargetName="PhotoScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.18"/>
                                                         </Storyboard></BeginStoryboard></Trigger.ExitActions>
                                                     </Trigger>
-                                                    <DataTrigger Binding="{Binding TravelState}" Value="已打卡"><Setter TargetName="TravelBadge" Property="Visibility" Value="Visible"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding HasVisit}" Value="True"><Setter TargetName="TravelBadge" Property="Visibility" Value="Visible"/></DataTrigger>
                                                     <DataTrigger Binding="{Binding IsCurrent}" Value="True">
                                                         <Setter TargetName="SelectionOutline" Property="Visibility" Value="Visible"/>
                                                     </DataTrigger>
@@ -1381,11 +1389,11 @@
                                         </Border.Effect>
                                         <StackPanel>
                                             <Grid Margin="2,2,2,6">
-                                                    <TextBox x:Name="CountryQuery" Style="{StaticResource DialogField}" TextChanged="FilterCountries" PreviewKeyDown="CountryKey" ToolTip="输入国家名称，按 Enter 选择第一项"/>
-                                                    <TextBlock x:Name="CountryPlaceholder" Foreground="#997F65" Margin="12,0,0,0" VerticalAlignment="Center" Text="搜索国家或地区" IsHitTestVisible="False"/>
+                                                    <TextBox x:Name="CountryQuery" Style="{StaticResource DialogField}" TextChanged="FilterCountries" PreviewKeyDown="CountryKey" ToolTip="{DynamicResource UiTypeACountryAndPressEnter}"/>
+                                                    <TextBlock x:Name="CountryPlaceholder" Foreground="#997F65" Margin="12,0,0,0" VerticalAlignment="Center" Text="{DynamicResource UiSearchCountries}" IsHitTestVisible="False"/>
                                                 </Grid>
-                                                <TextBlock x:Name="CountryNone" Text="没有匹配的国家或地区" Margin="10,8" Foreground="#86532F" Visibility="Collapsed"/>
-                                                <Button Content="全部国家"
+                                                <TextBlock x:Name="CountryNone" Text="{DynamicResource UiNoMatchingCountries}" Margin="10,8" Foreground="#86532F" Visibility="Collapsed"/>
+                                                <Button Content="{DynamicResource UiAllCountries}"
                                                     Style="{StaticResource CountryMenuItemButtonStyle}"
                                                     Click="AllCountriesButton_Click" />
                                             <Border Height="1"
@@ -1420,18 +1428,18 @@
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
                                 <Grid>
-                                    <TextBlock VerticalAlignment="Center" Text="壁纸详情"
+                                    <TextBlock VerticalAlignment="Center" Text="{DynamicResource UiDetails}"
                                                Foreground="{StaticResource InkBrush}"
                                                FontSize="18"
                                                FontWeight="Bold" />
                                     <StackPanel x:Name="DetailsActions" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="Collapsed">
-                                        <Button x:Name="EditInfo" Content="&#xE70F;" Style="{StaticResource IconButtonStyle}" Width="32" Height="32" ToolTip="编辑壁纸信息" Click="EditWallpaper"/>
-                                        <Button Content="&#xE712;" Style="{StaticResource IconButtonStyle}" Width="32" Height="32" ToolTip="更多" Click="MoreClick">
+                                        <Button x:Name="EditInfo" Content="&#xE70F;" Style="{StaticResource IconButtonStyle}" Width="32" Height="32" ToolTip="{DynamicResource UiEditWallpaper}" Click="EditWallpaper"/>
+                                        <Button Content="&#xE712;" Style="{StaticResource IconButtonStyle}" Width="32" Height="32" ToolTip="{DynamicResource UiMore}" Click="MoreClick">
                                             <Button.ContextMenu>
                                                 <ContextMenu Style="{StaticResource WallpaperMenu}" Placement="Bottom" HorizontalOffset="-161">
-                                                    <MenuItem Header="编辑壁纸信息" Tag="&#xE70F;" Click="EditWallpaper"/>
-                                                    <MenuItem Header="全屏预览" Tag="&#xE740;" Click="PreviewPhoto"/>
-                                                    <MenuItem x:Name="BingLinkButton" Header="更换必应来源" Tag="&#xE71B;" Click="BingLinkButton_Click"/>
+                                                    <MenuItem Header="{DynamicResource UiEditWallpaper}" Tag="&#xE70F;" Click="EditWallpaper"/>
+                                                    <MenuItem Header="{DynamicResource UiFullScreen}" Tag="&#xE740;" Click="PreviewPhoto"/>
+                                                    <MenuItem x:Name="BingLinkButton" Header="{DynamicResource UiChangeBingSource}" Tag="&#xE71B;" Click="BingLinkButton_Click"/>
                                                 </ContextMenu>
                                             </Button.ContextMenu>
                                         </Button>
@@ -1453,13 +1461,13 @@
                                                    HorizontalAlignment="Center"
                                                    VerticalAlignment="Center" />
                                     </Border>
-                                    <TextBlock Text="选择一张壁纸"
+                                    <TextBlock Text="{DynamicResource UiSelectAWallpaper}"
                                                Foreground="#5A4636"
                                                FontSize="15"
                                                FontWeight="SemiBold"
                                                HorizontalAlignment="Center"
                                                Margin="0,18,0,0" />
-                                    <TextBlock Text="这里会显示标题、地点、版权，以及来自必应的完整图片故事。"
+                                    <TextBlock Text="{DynamicResource UiViewItsTitleLocationPhotoCredit}"
                                                Foreground="#9D8978"
                                                FontSize="11"
                                                LineHeight="19"
@@ -1509,7 +1517,7 @@
                                                 Background="#EBD8C4"
                                                 Margin="0,12,0,16" />
 
-                                        <TextBlock Text="图片故事"
+                                        <TextBlock Text="{DynamicResource UiStory}"
                                                    Foreground="#6A4B2F"
                                                    FontSize="11"
                                                    FontWeight="SemiBold" />
@@ -1528,10 +1536,10 @@
                                                    Visibility="Collapsed" />
 
                                         <WrapPanel Margin="0,14,0,10">
-                                            <Button x:Name="LocateButton" Content="查看地图位置" Style="{StaticResource FilterPillStyle}" Padding="10,0" Background="#FFE1B0" Click="LocateClick"/>
-                                            <Button x:Name="OpenSourceButton" Content="打开必应页面 ↗" Style="{StaticResource FilterPillStyle}" Padding="8,0" Click="OpenSourceButton_Click"/>
+                                            <Button x:Name="LocateButton" Content="{DynamicResource UiShowOnMap}" Style="{StaticResource FilterPillStyle}" Padding="10,0" Background="#FFE1B0" Click="LocateClick"/>
+                                            <Button x:Name="OpenSourceButton" Content="{DynamicResource UiOpenBing}" Style="{StaticResource FilterPillStyle}" Padding="8,0" Click="OpenSourceButton_Click"/>
                                         </WrapPanel>
-                                        <Expander x:Name="FileInfoPanel" Header="本地文件信息" Foreground="#805A38" FontSize="12"><StackPanel>
+                                        <Expander x:Name="FileInfoPanel" Header="{DynamicResource UiLocalFile}" Foreground="#805A38" FontSize="12"><StackPanel>
                                         <TextBlock x:Name="DetailsFileInfoText"
                                                    Foreground="#8E7763"
                                                    FontSize="10.5"
@@ -1557,7 +1565,7 @@
                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,32,32"
                     Padding="16,10,9,10" Background="#F52C2119" CornerRadius="15" MaxWidth="490" Effect="{StaticResource SoftShadow}">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Style="{StaticResource ViewerButton}" Content="&#xE711;" ToolTip="关闭提示" Width="28" Height="28" Margin="12,0,0,0" Click="DismissStatus"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource ViewerButton}" Content="&#xE711;" ToolTip="{DynamicResource UiDismiss}" Width="28" Height="28" Margin="12,0,0,0" Click="DismissStatus"/>
                     <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Foreground="#FFC04B" FontSize="16" Margin="0,0,11,0" VerticalAlignment="Center"/>
                     <TextBlock x:Name="StatusText" Foreground="#FFF8ED" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center" MaxHeight="180"/>
                 </DockPanel>

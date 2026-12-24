@@ -1,5 +1,8 @@
-﻿光迹 · 壁纸日记   0.2.0 Beta
+﻿光迹 · 壁纸日记   v0.3.0 Beta
 Windows x64  |  .NET Framework 4.8
+
+界面语言默认跟随 Windows，可在「设置 → 基本设置 → 界面语言」切换中文或英文。
+Change language in Settings → General → Language. Choose System default, 简体中文 or English.
 
 完整解压到固定目录，打开「光迹·壁纸日记.exe」。首次记录前请阅读 PRIVACY.md，签名状态见发布页及 CODE_SIGNING.md。
 在「我的壁纸」中选择「记录当前壁纸」，或点击旁边的下拉按钮导入本地图片。
@@ -11,6 +14,12 @@ Windows x64  |  .NET Framework 4.8
 备份可能包含照片、路径和日记，请妥善保管。删除程序不会清除资料库。
 若选择关闭时最小化到托盘，请从托盘菜单退出。
 
-默认开启必应故事和地点补全，可能联网访问必应。可在记录前到设置关闭。
+默认开启必应故事和地点补全。启动后会按必应来源补全新旧壁纸的双语介绍。
+「设置 → 壁纸记录 → 补全历史」可重试。编辑过的记录和缺少可验证来源的图片会跳过。
+切换语言优先读取缓存。关闭自动获取可停止后台请求。旧版未保存双语缓存，升级前请备份。
+
+Bing lookup is on by default. It checks new and saved Spotlight entries for Chinese and English stories.
+Use Settings → Wallpapers → Fill missing to retry. Turning off lookup stops background requests.
+Manual edits are preserved. Cached stories work offline and are included in backups.
 地图标注来源为 Natural Earth。图片和故事的权利归各自权利人所有。
 

@@ -4,40 +4,42 @@
 <p align="center"><a href="README.md">简体中文</a>　·　English</p>
 
 <p align="center">
-  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.2.0-beta/GuangJi-v0.2.0-beta-Windows-x64-unsigned.zip"><strong>Windows ZIP ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta">v0.2.0 Beta &amp; checksum</a>
+  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.3.0-beta/GuangJi-v0.3.0-beta-Windows-x64-unsigned.zip"><strong>Windows ZIP ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta">v0.3.0 Beta &amp; checksum</a>
 </p>
 
-![The wallpaper gallery shows a sunset over Torres del Paine, six recent wallpapers and the selected photo’s story.](docs/gallery.png)
+![The wallpaper gallery shows a sunset over Torres del Paine, six recent wallpapers and the selected photo’s story.](docs/gallery-en.png)
 
 GuangJi is a free, open-source wallpaper journal for Windows. Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd> to save your current wallpaper. Later, find it again by searching for a place or a few words from its story.
 
-**The app currently uses Simplified Chinese.** This guide includes the Chinese labels you’ll see on screen.
+**Choose your language** in **Settings → General → Language**. GuangJi follows Windows by default. You can switch between English and Simplified Chinese at any time.
 
 ## From a wish list to a travel journal
 
-Select **想去** to save a destination. When you visit, choose **我来过这里** to add a date, a travel companion and a memory. GuangJi counts the days between saving the wallpaper and visiting the place.
+Select **＋ Wish** to save a destination. When you visit, choose **Log visit** to add a date, a travel companion and a memory. GuangJi counts the days between saving the wallpaper and visiting the place.
 
-![The journal shows a visit to the Arashiyama bamboo grove in Kyoto, 41 days after saving the wallpaper.](docs/journal.png)
+![The journal shows a visit to the Arashiyama bamboo grove in Kyoto, 41 days after saving the wallpaper.](docs/journal-en.png)
 
 ## Explore your map
 
-Open **足迹地图** to filter by country or travel status. Orange pins mark places on your wish list and green pins mark places you’ve visited. Select a photo to revisit the wallpaper.
+Open **Travel map** to filter by country or travel status. Orange pins mark places on your wish list and green pins mark places you’ve visited. Select a photo to revisit the wallpaper.
 
-![A world map with photo pins for six wallpapers across South America, Europe, Asia and Oceania.](docs/places.png)
+![A world map with photo pins for six wallpapers across South America, Europe, Asia and Oceania.](docs/places-en.png)
 
-<sub>Captured in GuangJi v0.2.0 Beta using sample wallpapers, manually placed pins and fictional journal entries.</sub>
+<sub>Captured in GuangJi v0.3.0 Beta using sample wallpapers, manually placed pins and fictional journal entries.</sub>
 
 ## Quick start
 
 Requires **64-bit Windows** and **.NET Framework 4.8**. This portable beta is unsigned. Windows may display an unknown publisher warning.
 
-1. Download the application ZIP ending in `Windows-x64-unsigned.zip` from the [release page](https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta). Extract the entire archive to a permanent folder and run `光迹·壁纸日记.exe`.
-2. Choose **记录当前壁纸** to save the current wallpaper or use the adjacent menu to import a local image. The keyboard shortcut works while GuangJi is running.
-3. Edit the location and story in the details panel. Choose **想去** to add the place to your wish list.
+1. Download the application ZIP ending in `Windows-x64-unsigned.zip` from the [release page](https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta). Extract the entire archive to a permanent folder and run `光迹·壁纸日记.exe`.
+2. Choose **Save wallpaper** to save the current wallpaper or use the adjacent menu to import a local image. The keyboard shortcut works while GuangJi is running.
+3. Edit the location and story in the details panel. Choose **＋ Wish** to add the place to your wish list.
 
-**Offline use.** Automatic Bing story and location lookup is on by default. Before saving your first wallpaper, go to **设置 → 壁纸记录** and turn off **自动获取必应图片故事及地点**. Avoid online imports if you want to stay offline.
+**Bilingual stories.** GuangJi caches Chinese and English stories when Bing can verify the same image in both languages. To retry older entries, choose **Settings → Wallpapers → Fill missing**. Your edits stay intact. If no match is available, the original story stays visible.
 
-**Backups and updates.** Your library defaults to `%LOCALAPPDATA%\GuangJiWallpaperJournal`. Export a backup under **设置 → 存储与数据** and quit the previous version before upgrading. Backups may contain private photos, file paths and journal entries.
+**Offline use.** Automatic Bing story and location lookup is on by default. Before saving your first wallpaper, go to **Settings → Wallpapers** and turn off **Look up stories and places on Bing**. Avoid online imports if you want to stay offline.
+
+**Backups and updates.** Your library defaults to `%LOCALAPPDATA%\GuangJiWallpaperJournal`. Export a backup under **Settings → Storage & data** and quit the previous version before upgrading. Backups may contain private photos, file paths and journal entries.
 
 ## Code signing policy
 

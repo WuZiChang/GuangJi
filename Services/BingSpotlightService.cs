@@ -59,6 +59,8 @@ namespace WallpaperJournal.Services
                 record.Story = cachedMetadata.Description;
                 record.Copyright = cachedMetadata.Copyright;
                 record.SourceUrl = cachedUrl;
+                record.Bilingual = null;
+                record.BingPhotoId = null;
                 return true;
             }
 
@@ -82,7 +84,7 @@ namespace WallpaperJournal.Services
 
             if (record == null || string.IsNullOrWhiteSpace(sourceUrl))
             {
-                LastError = "链接为空。";
+                LastError = L.T("链接为空。");
                 return false;
             }
 
@@ -91,7 +93,7 @@ namespace WallpaperJournal.Services
                 string normalizedUrl = NormalizeSpotlightUrl(sourceUrl);
                 if (!IsValidSpotlightUrl(normalizedUrl))
                 {
-                    LastError = "不是有效的必应 Spotlight 链接。";
+                    LastError = L.T("不是有效的必应 Spotlight 链接。");
                     return false;
                 }
 
@@ -112,7 +114,7 @@ namespace WallpaperJournal.Services
                 if (string.IsNullOrWhiteSpace(metadata.Title) &&
                     string.IsNullOrWhiteSpace(metadata.Description))
                 {
-                    LastError = "页面中没有找到标题或介绍。";
+                    LastError = L.T("页面中没有找到标题或介绍。");
                     return false;
                 }
 
@@ -121,6 +123,10 @@ namespace WallpaperJournal.Services
                 record.Story = metadata.Description;
                 record.Copyright = metadata.Copyright;
                 record.SourceUrl = canonicalUrl;
+                record.Bilingual = null;
+                record.BingPhotoId = null;
+                try { record.BingPhotoId = BingStories.ImageId(MainWindow.FindBingImage(new Uri(canonicalUrl), html)); }
+                catch (InvalidDataException) { /* Some pages only offer text. */ }
                 return true;
             }
             catch (Exception exception)
@@ -397,7 +403,12 @@ namespace WallpaperJournal.Services
 
         internal static string DownloadPage(string url)
         {
-            HttpClientHandler handler = new HttpClientHandler();
+            return DownloadLocalized(url, "zh-CN,zh;q=0.9,en;q=0.7", System.Threading.CancellationToken.None);
+        }
+
+        internal static string DownloadLocalized(string url, string language, System.Threading.CancellationToken token)
+        {
+            HttpClientHandler handler = new HttpClientHandler { UseCookies = false };
             handler.MaxAutomaticRedirections = 4;
             handler.AutomaticDecompression =
                 DecompressionMethods.GZip | DecompressionMethods.Deflate;
@@ -411,12 +422,12 @@ namespace WallpaperJournal.Services
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36");
                 client.DefaultRequestHeaders.TryAddWithoutValidation(
                     "Accept-Language",
-                    "zh-CN,zh;q=0.9,en;q=0.7");
-
-                return client
-                    .GetStringAsync(url)
-                    .GetAwaiter()
-                    .GetResult();
+                    language);
+                using (var response = client.GetAsync(url, token).GetAwaiter().GetResult())
+                {
+                    response.EnsureSuccessStatusCode();
+                    return response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+                }
             }
         }
 

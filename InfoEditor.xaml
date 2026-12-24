@@ -1,5 +1,5 @@
 ﻿<Window x:Class="WallpaperJournal.InfoEditor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStyle="None" PreviewKeyDown="InfoKey" Title="编辑壁纸信息" Width="644" Height="710" MinWidth="520" MinHeight="440"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStyle="None" PreviewKeyDown="InfoKey" Title="{DynamicResource UiEditWallpaper}" Width="644" Height="710" MinWidth="520" MinHeight="440"
  WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="13" Background="#FFF9F1" Foreground="#392A20" ShowInTaskbar="False">
     <WindowChrome.WindowChrome><WindowChrome CaptionHeight="0" ResizeBorderThickness="5" GlassFrameThickness="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
     <Window.Resources>
@@ -39,48 +39,48 @@
                 <GradientStop Color="#EC21160D" Offset="0"/><GradientStop Color="#4516120F" Offset="1"/>
             </LinearGradientBrush></Border.Background></Border>
             <StackPanel VerticalAlignment="Center" Margin="24,0,60,0">
-                <TextBlock Text="编辑壁纸信息" Foreground="White" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Text="{DynamicResource UiEditWallpaper}" Foreground="White" FontSize="24" FontWeight="Bold"/>
                 <TextBlock x:Name="FileLabel" Margin="0,7,0,0" TextTrimming="CharacterEllipsis" Foreground="#FFF2DE"/>
             </StackPanel>
             <Button Style="{StaticResource DialogClose}" Margin="14"/>
         </Grid>
         <DockPanel DockPanel.Dock="Bottom" Margin="24,12">
-            <Button DockPanel.Dock="Right" x:Name="SaveInfoButton" Content="保存修改" Click="SaveInfo" Width="116" Style="{StaticResource DialogSave}" ToolTip="保存修改 (Ctrl+S)" Margin="10,0,0,0"/>
-            <Button DockPanel.Dock="Right" Content="取消" IsCancel="True"/>
+            <Button DockPanel.Dock="Right" x:Name="SaveInfoButton" Content="{DynamicResource UiSave}" Click="SaveInfo" Width="116" Style="{StaticResource DialogSave}" ToolTip="{DynamicResource UiSaveChangesCtrlS}" Margin="10,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="{DynamicResource UiCancel}" IsCancel="True"/>
             <TextBlock x:Name="Hint" TextWrapping="Wrap" Foreground="#9C491A" VerticalAlignment="Center" Margin="0,0,8,0"/>
         </DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel Margin="24,4,24,10">
-                <TextBlock Style="{StaticResource Label}" Text="壁纸标题"/>
+                <TextBlock Style="{StaticResource Label}" Text="{DynamicResource UiTitle}"/>
                 <TextBox x:Name="TitleInput" TextChanged="TitleChanged"/>
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-                    <StackPanel Margin="0,0,7,0"><TextBlock Style="{StaticResource Label}" Text="国家 / 地区"/>
+                    <StackPanel Margin="0,0,7,0"><TextBlock Style="{StaticResource Label}" Text="{DynamicResource UiCountryRegion}"/>
                         <ComboBox x:Name="Nation" SelectionChanged="NationChanged" LostKeyboardFocus="NationLeft"/></StackPanel>
-                    <StackPanel Grid.Column="1" Margin="7,0,0,0"><TextBlock Style="{StaticResource Label}" Text="城市"/>
+                    <StackPanel Grid.Column="1" Margin="7,0,0,0"><TextBlock Style="{StaticResource Label}" Text="{DynamicResource UiCity}"/>
                         <ComboBox x:Name="City"/></StackPanel>
                 </Grid>
-                <TextBlock Style="{StaticResource Label}" Text="具体地点"/>
+                <TextBlock Style="{StaticResource Label}" Text="{DynamicResource UiPlace}"/>
                 <TextBox x:Name="Site"/>
                 <DockPanel Margin="0,10,0,0">
-                    <Button DockPanel.Dock="Right" Width="98" Content="清除标记" x:Name="ClearPin" Click="ClearPosition"/>
-                    <Button DockPanel.Dock="Left" Width="154" x:Name="MapSwitch" Content="在地图上选择位置" Click="ToggleMap"/>
+                    <Button DockPanel.Dock="Right" Width="98" Content="{DynamicResource UiClearPin}" x:Name="ClearPin" Click="ClearPosition"/>
+                    <Button DockPanel.Dock="Left" Width="154" x:Name="MapSwitch" Content="{DynamicResource UiChooseOnMap}" Click="ToggleMap"/>
                     <TextBlock x:Name="PinLabel" Foreground="#875635" VerticalAlignment="Center" Margin="10,0" TextWrapping="Wrap"/>
                 </DockPanel>
                 <StackPanel x:Name="MapBox" Visibility="Collapsed" Margin="0,10,0,0">
                     <Viewbox Stretch="Uniform">
                         <Canvas Width="1200" Height="530" MouseLeftButtonDown="PinPoint" Cursor="Cross">
-                            <Canvas.Background><ImageBrush ImageSource="Map.png" Stretch="Fill"/></Canvas.Background>
+                            <Canvas.Background><ImageBrush ImageSource="{DynamicResource UiMap}" Stretch="Fill"/></Canvas.Background>
                             <Ellipse x:Name="Dot" Width="26" Height="26" Stroke="White" StrokeThickness="4" Fill="#B54C17" IsHitTestVisible="False" Visibility="Collapsed"/>
                         </Canvas>
                     </Viewbox>
-                    <TextBlock Text="点击地图放置标记。手动标记优先，国家和城市需单独填写。" Foreground="#85694F" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    <TextBlock Text="{DynamicResource UiClickToDropAPinPins}" Foreground="#85694F" Margin="0,6,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
-                <TextBlock Style="{StaticResource Label}" Text="图片故事"/>
+                <TextBlock Style="{StaticResource Label}" Text="{DynamicResource UiStory}"/>
                 <TextBox x:Name="Story" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Height="108"/>
                 <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
-                    <StackPanel Margin="0,0,7,0"><TextBlock Style="{StaticResource Label}" Text="图片来源"/>
+                    <StackPanel Margin="0,0,7,0"><TextBlock Style="{StaticResource Label}" Text="{DynamicResource UiSource}"/>
                         <ComboBox x:Name="SourceInput"/></StackPanel>
-                    <StackPanel Grid.Column="1" Margin="7,0,0,0"><TextBlock Style="{StaticResource Label}" Text="摄影师 / 版权"/>
+                    <StackPanel Grid.Column="1" Margin="7,0,0,0"><TextBlock Style="{StaticResource Label}" Text="{DynamicResource UiPhotoCredit}"/>
                         <TextBox x:Name="Credit"/></StackPanel>
                 </Grid>
             </StackPanel>

@@ -72,7 +72,8 @@ namespace WallpaperJournal.Models
 
         [DataMember(EmitDefaultValue=false)] public bool Wanted { get; set; }
         [DataMember(EmitDefaultValue=false)] public Visit Trip { get; set; }
-        public string TravelState { get { return Trip != null ? "已打卡" : Wanted ? "想去" : "已记录"; } }
+        public bool HasVisit { get { return Trip != null; } }
+        public string TravelState { get { return Trip != null ? L.T("已打卡") : Wanted ? L.T("想去") : L.T("已记录"); } }
         public string[] VisitPhotos { get { return Trip == null || Trip.Photos == null ? new string[0] : Trip.Photos; } }
 
         [DataMember(EmitDefaultValue=false)] public string SourceName { get; set; }
@@ -82,6 +83,28 @@ namespace WallpaperJournal.Models
         [DataMember(EmitDefaultValue=false)] public double? PinX { get; set; }
         [DataMember(EmitDefaultValue=false)] public double? PinY { get; set; }
         [DataMember(EmitDefaultValue=false)] public bool Edited { get; set; }
+
+        // Original fields remain the source for location detection and legacy readers.
+        [DataMember(EmitDefaultValue=false)] public Services.BingStories Bilingual { get; set; }
+        [DataMember(EmitDefaultValue=false)] public string BingPhotoId { get; set; }
+        [DataMember(EmitDefaultValue=false)] public bool CustomTitle { get; set; }
+        [DataMember(EmitDefaultValue=false)] public bool CustomStory { get; set; }
+        [IgnoreDataMember] public bool HasBilingual {
+            get { return Bilingual != null && Bilingual.Complete(Services.BingStories.IdFrom(SourceUrl))
+                && (string.IsNullOrEmpty(BingPhotoId) || BingPhotoId == Bilingual.PhotoId); }
+        }
+        [IgnoreDataMember] public string DisplayStory {
+            get { return HasBilingual && !CustomStory
+                ? (L.IsEnglish ? Bilingual.EnglishStory : Bilingual.ChineseStory) : Story; }
+        }
+
+        internal void NotifyStory()
+        {
+            var handler = PropertyChanged;
+            if (handler == null) return;
+            handler(this, new PropertyChangedEventArgs("DisplayTitle"));
+            handler(this, new PropertyChangedEventArgs("DisplayStory"));
+        }
 
         private bool current;
         [IgnoreDataMember]
@@ -124,7 +147,8 @@ namespace WallpaperJournal.Models
         {
             get
             {
-                return string.IsNullOrWhiteSpace(Title) ? "未命名壁纸" : Title;
+                if (HasBilingual && !CustomTitle) return L.IsEnglish ? Bilingual.EnglishTitle : Bilingual.ChineseTitle;
+                return string.IsNullOrWhiteSpace(Title) ? L.T("未命名壁纸") : Title;
             }
         }
 
@@ -144,7 +168,7 @@ namespace WallpaperJournal.Models
             {
                 return Width > 0 && Height > 0
                     ? string.Format("{0} × {1}", Width, Height)
-                    : "分辨率未知";
+                    : L.T("分辨率未知");
             }
         }
 
@@ -173,7 +197,7 @@ namespace WallpaperJournal.Models
             get
             {
                 return string.IsNullOrWhiteSpace(Sha256) || Sha256.Length < 12
-                    ? "未知"
+                    ? L.T("未知")
                     : Sha256.Substring(0, 12).ToUpperInvariant();
             }
         }

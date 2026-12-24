@@ -1,10 +1,10 @@
 ﻿<Window x:Class="WallpaperJournal.VisitEditor"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- PreviewKeyDown="VisitKey" Title="旅行打卡" Width="600" Height="676" MinWidth="460" MinHeight="420"
+ PreviewKeyDown="VisitKey" Title="{DynamicResource UiVisit}" Width="600" Height="676" MinWidth="460" MinHeight="420"
  WindowStyle="None" ResizeMode="CanResize" WindowStartupLocation="CenterOwner"
  FontFamily="Microsoft YaHei UI" Background="#FFF9F1" Foreground="#392A20"
- ShowInTaskbar="False" UseLayoutRounding="True" FontSize="13" Language="zh-CN">
+ ShowInTaskbar="False" UseLayoutRounding="True" FontSize="13" Language="{DynamicResource UiLocale}">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="0" ResizeBorderThickness="5" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
@@ -70,19 +70,19 @@
                 <StackPanel VerticalAlignment="Center" Margin="26,0,62,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" Foreground="#FFC471" VerticalAlignment="Center"/>
-                        <TextBlock Text="旅行打卡" Foreground="#FFDCAB" FontSize="12" Margin="7,0,0,0"/>
+                        <TextBlock Text="{DynamicResource UiVisit}" Foreground="#FFDCAB" FontSize="12" Margin="7,0,0,0"/>
                     </StackPanel>
-                    <TextBlock x:Name="Heading" Text="我来过这里" FontSize="25" FontWeight="Bold" Margin="0,6,0,5" Foreground="White"/>
+                    <TextBlock x:Name="Heading" Text="{DynamicResource UiLogVisit}" FontSize="25" FontWeight="Bold" Margin="0,6,0,5" Foreground="White"/>
                     <TextBlock x:Name="Subject" TextTrimming="CharacterEllipsis" Foreground="#FFF3DF"/>
                 </StackPanel>
                 <Button Style="{StaticResource Action}" Content="&#xE711;" FontFamily="Segoe MDL2 Assets" IsCancel="True"
                         Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14"
-                        Background="#801D1612" Foreground="White" ToolTip="关闭（Esc）"/>
+                        Background="#801D1612" Foreground="White" ToolTip="{DynamicResource UiCloseEscText167}"/>
             </Grid>
             <Border DockPanel.Dock="Bottom" BorderBrush="#EFDFCE" BorderThickness="0,1,0,0" Padding="24,14">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" x:Name="SaveVisit" Content="保存打卡" Click="Accept" Style="{StaticResource DialogSave}" ToolTip="保存 (Ctrl+S)" FontWeight="SemiBold" Width="124"/>
-                    <Button DockPanel.Dock="Right" Content="取消" IsCancel="True" Style="{StaticResource Action}" Margin="0,0,10,0" Width="78"/>
+                    <Button DockPanel.Dock="Right" x:Name="SaveVisit" Content="{DynamicResource UiSaveVisit}" Click="Accept" Style="{StaticResource DialogSave}" ToolTip="{DynamicResource UiSaveCtrlS}" FontWeight="SemiBold" Width="124"/>
+                    <Button DockPanel.Dock="Right" Content="{DynamicResource UiCancel}" IsCancel="True" Style="{StaticResource Action}" Margin="0,0,10,0" Width="78"/>
                     <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
                         <TextBlock x:Name="VisitError" TextWrapping="Wrap" Foreground="#A23D23" Visibility="Collapsed"/>
                         <TextBlock x:Name="PhotoCount" Foreground="#846C56" FontSize="12"/>
@@ -91,17 +91,17 @@
             </Border>
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="24,18,24,14">
-                    <TextBlock Text="实际打卡地点" Style="{StaticResource Label}"/>
+                    <TextBlock Text="{DynamicResource UiPlaceVisited}" Style="{StaticResource Label}"/>
                     <Border Style="{StaticResource Field}">
                         <Grid>
                             <TextBox x:Name="PlaceInput" TextChanged="VisitChanged" MaxLength="160" Style="{StaticResource Input}"/>
-                            <TextBlock Style="{StaticResource Hint}" DataContext="{Binding ElementName=PlaceInput}" Text="填写你到访的地点"/>
+                            <TextBlock Style="{StaticResource Hint}" DataContext="{Binding ElementName=PlaceInput}" Text="{DynamicResource UiWhereDidYouGo}"/>
                         </Grid>
                     </Border>
                     <Grid Margin="0,15,0,0">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="到访日期" Style="{StaticResource Label}"/>
+                            <TextBlock Text="{DynamicResource UiVisitDate}" Style="{StaticResource Label}"/>
                             <Border Style="{StaticResource Field}">
                                 <DatePicker x:Name="DayInput" SelectedDateChanged="VisitChanged" FontSize="14" Foreground="#392A20">
                                     <DatePicker.CalendarStyle><Style TargetType="Calendar">
@@ -113,7 +113,7 @@
                                             <Grid x:Name="PART_Root">
                                                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="38"/></Grid.ColumnDefinitions>
                                                 <DatePickerTextBox x:Name="PART_TextBox" Background="Transparent" BorderThickness="0" Padding="0" Margin="10,0,0,0" VerticalContentAlignment="Center" FontSize="14"/>
-                                                <Button x:Name="PART_Button" Grid.Column="1" Style="{StaticResource Action}" Background="Transparent" Content="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#A15C20" ToolTip="选择日期"/>
+                                                <Button x:Name="PART_Button" Grid.Column="1" Style="{StaticResource Action}" Background="Transparent" Content="&#xE787;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#A15C20" ToolTip="{DynamicResource UiPickADate}"/>
                                                 <Popup x:Name="PART_Popup" PopupAnimation="Fade" Placement="Bottom" StaysOpen="False" AllowsTransparency="True"/>
                                             </Grid>
                                         </ControlTemplate>
@@ -122,30 +122,30 @@
                             </Border>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="16,0,0,0">
-                            <TextBlock Style="{StaticResource Label}">同行人<Run Foreground="#96816E" FontWeight="Normal">（选填）</Run></TextBlock>
+                            <TextBlock Style="{StaticResource Label}"><Run Text="{DynamicResource UiCompanions}"/><Run Foreground="#96816E" FontWeight="Normal" Text="{DynamicResource UiOptional}"/></TextBlock>
                             <Border Style="{StaticResource Field}">
                                 <Grid>
                                     <TextBox x:Name="CompanyInput" MaxLength="160" Style="{StaticResource Input}"/>
-                                    <TextBlock Style="{StaticResource Hint}" DataContext="{Binding ElementName=CompanyInput}" Text="和谁一起到达？"/>
+                                    <TextBlock Style="{StaticResource Hint}" DataContext="{Binding ElementName=CompanyInput}" Text="{DynamicResource UiWhoCameWithYou}"/>
                                 </Grid>
                             </Border>
                         </StackPanel>
                     </Grid>
-                    <DockPanel><TextBlock DockPanel.Dock="Right" Margin="0,15,0,7" Foreground="#866E59" Text="{Binding Text.Length,ElementName=StoryInput,StringFormat={}{0} 字}"/>
-                    <TextBlock Margin="1,15,0,7" Style="{StaticResource Label}">旅行感想<Run Foreground="#96816E" FontWeight="Normal">（选填）</Run></TextBlock></DockPanel>
+                    <DockPanel><TextBlock DockPanel.Dock="Right" Margin="0,15,0,7" Foreground="#866E59" ><Run Text="{Binding Text.Length,Mode=OneWay,ElementName=StoryInput}"/><Run Text="{DynamicResource UiCharacters}"/></TextBlock>
+                    <TextBlock Margin="1,15,0,7" Style="{StaticResource Label}"><Run Text="{DynamicResource UiTravelNotes}"/><Run Foreground="#96816E" FontWeight="Normal" Text="{DynamicResource UiOptional}"/></TextBlock></DockPanel>
                     <Border Style="{StaticResource Field}" Height="92">
                         <Grid>
                             <TextBox x:Name="StoryInput" Style="{StaticResource Input}" TextWrapping="Wrap" AcceptsReturn="True" Padding="10,10" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"/>
-                            <TextBlock Style="{StaticResource Hint}" DataContext="{Binding ElementName=StoryInput}" VerticalAlignment="Top" Margin="12,11,0,0" Text="眼前的风景，和壁纸里有什么不同？"/>
+                            <TextBlock Style="{StaticResource Hint}" DataContext="{Binding ElementName=StoryInput}" VerticalAlignment="Top" Margin="12,11,0,0" Text="{DynamicResource UiHowDidItFeelToSee}"/>
                         </Grid>
                     </Border>
-                    <TextBlock Style="{StaticResource Label}" Margin="1,15,0,7">实拍照片<Run Foreground="#96816E" FontWeight="Normal">（可多选）</Run></TextBlock>
+                    <TextBlock Style="{StaticResource Label}" Margin="1,15,0,7"><Run Text="{DynamicResource UiTravelPhotos}"/><Run Foreground="#96816E" FontWeight="Normal" Text="{DynamicResource UiSelectMultiple}"/></TextBlock>
                     <Button x:Name="PickButton" Height="72" Style="{StaticResource Action}" Background="#FAEBD7" Click="PickPhotos" DragLeave="PhotoLeave" AllowDrop="True" DragOver="PhotoDrag" Drop="PhotoDrop">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE722;" FontFamily="Segoe MDL2 Assets" FontSize="22" Foreground="#AB5B1A" VerticalAlignment="Center" Margin="0,0,14,0"/>
                             <StackPanel>
-                                <TextBlock Text="点击添加照片，或拖到这里" FontWeight="SemiBold" Foreground="#864414"/>
-                                <TextBlock Text="保存时复制到本地资料库，原图保留" FontSize="11" Foreground="#896E55" Margin="0,4,0,0"/>
+                                <TextBlock Text="{DynamicResource UiClickOrDropPhotosHere}" FontWeight="SemiBold" Foreground="#864414"/>
+                                <TextBlock Text="{DynamicResource UiPhotosAreCopiedIntoTheLibrary}" FontSize="11" Foreground="#896E55" Margin="0,4,0,0"/>
                             </StackPanel>
                         </StackPanel>
                     </Button>

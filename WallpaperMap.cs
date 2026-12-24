@@ -60,11 +60,11 @@ namespace WallpaperJournal
                 if (MapState.SelectedIndex == 2 && item.Trip == null) continue;
                 var location = CountryCatalog.Resolve(item);
                 locations.Add(new Entry { Record = item, Place = location.Place,
-                    Country = location.Country });
+                    Country = L.T(location.Country) });
             }
             var options = locations.Select(a => a.Country).Distinct().OrderBy(s => s).ToList();
-            options.Insert(0,"全部国家");
-            if (locations.Any(a => a.Place == null)) options.Add("待定位");
+            options.Insert(0,L.T("全部国家"));
+            if (locations.Any(a => a.Place == null)) options.Add(L.T("待定位"));
             string previous = mapFilter;
             MapCountry.SelectedIndex = -1;
             MapCountry.ItemsSource = options;
@@ -75,11 +75,11 @@ namespace WallpaperJournal
             if (MapCountry.SelectedIndex < 0) return;
             bool changed = mapFilter != (string)MapCountry.SelectedItem;
             mapFilter = (string)MapCountry.SelectedItem;
-            filtered = locations.Where(a => mapFilter == "全部国家" || a.Country == mapFilter ||
-                (mapFilter == "待定位" && a.Place == null)).ToList();
+            filtered = locations.Where(a => mapFilter == L.T("全部国家") || a.Country == mapFilter ||
+                (mapFilter == L.T("待定位") && a.Place == null)).ToList();
             int missing = filtered.Count(a => a.Place == null);
-            MapSummary.Text = filtered.Count + " 张壁纸   /   " + (filtered.Count - missing) + " 张已定位   /   " + missing + " 张待定位";
-            MapHint.Text = filtered.Count == 0 ? "暂无地点" : "地点索引";
+            MapSummary.Text = filtered.Count + L.T(" 张壁纸   /   ") + (filtered.Count - missing) + L.T(" 张已定位   /   ") + missing + L.T(" 张待定位");
+            MapHint.Text = filtered.Count == 0 ? L.T("暂无地点") : L.T("地点索引");
             MapList.Children.Clear();
             PlaceStrip.ScrollToLeftEnd();
             foreach (Entry entry in filtered)
@@ -88,7 +88,7 @@ namespace WallpaperJournal
                 entry.StripPhoto = new Border { Width = 52, Height = 38, CornerRadius = new CornerRadius(7), Background = Brushes.Bisque };
                 row.Children.Add(entry.StripPhoto);
                 var labels = new StackPanel { Margin = new Thickness(9,0,0,0), VerticalAlignment = VerticalAlignment.Center };
-                labels.Children.Add(new TextBlock { Text = entry.Place == null ? "待定位" : entry.Place.Label, Width = 102,
+                labels.Children.Add(new TextBlock { Text = entry.Place == null ? L.T("待定位") : entry.Place.Label, Width = 102,
                     Foreground = Brushes.SaddleBrown, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
                 labels.Children.Add(new TextBlock { Text = entry.Record.DisplayTitle, Width = 102, FontSize = 11,
                     Margin = new Thickness(0,3,0,0), TextTrimming = TextTrimming.CharacterEllipsis });
@@ -197,21 +197,21 @@ namespace WallpaperJournal
             BindTripActions(entry.Record, MapWish, MapCheck);
             DrawerImage.Source = LoadImage(VisitImage(entry.Record)) ?? LoadImage(entry.Record.ImagePath);
             DrawerTitle.Text = entry.Record.DisplayTitle;
-            DrawerLocation.Text = entry.Place == null ? "待定位" : LocationLabel(entry.Record);
+            DrawerLocation.Text = entry.Place == null ? L.T("待定位") : LocationLabel(entry.Record);
             DrawerDate.Text = entry.Record.DisplayDate;
-            DrawerStory.Text = string.IsNullOrWhiteSpace(entry.Record.Story) ? "暂无图片故事" : entry.Record.Story;
+            DrawerStory.Text = string.IsNullOrWhiteSpace(entry.Record.DisplayStory) ? L.T("暂无图片故事") : entry.Record.DisplayStory;
             DrawerCredit.Text = entry.Record.Copyright;
             if (entry.Record.Trip != null)
             {
                 var trip = entry.Record.Trip;
-                DrawerDate.Text = "已打卡  ·  " + trip.Date;
-                DrawerLocation.Text = trip.Place + "  ·  地图标记为壁纸地点";
+                DrawerDate.Text = L.T("已打卡  ·  ") + trip.Date;
+                DrawerLocation.Text = trip.Place + L.T("  ·  地图标记为壁纸地点");
                 DrawerStory.Text = (string.IsNullOrWhiteSpace(trip.Story) ? "" : trip.Story + "\n\n") + DrawerStory.Text;
             }
             NearbyList.Children.Clear();
             if (group.Count > 1)
             {
-                NearbyList.Children.Add(new TextBlock { Text = "此处共 " + group.Count + " 张壁纸", Foreground = Brushes.SaddleBrown });
+                NearbyList.Children.Add(new TextBlock { Text = L.T("此处共 ") + group.Count + L.T(" 张壁纸"), Foreground = Brushes.SaddleBrown });
                 foreach (var item in group)
                 {
                     var row = new StackPanel { Orientation = Orientation.Horizontal };
@@ -298,7 +298,7 @@ namespace WallpaperJournal
             Panel.SetZIndex(target,layer);
             target.Cursor = Cursors.Hand;
             target.ToolTip = group.Items.Count == 1 ? group.Items[0].Record.TravelState + " · " + group.Items[0].Place.Description :
-                group.Items.Count + " 张壁纸 · 点击展开";
+                group.Items.Count + L.T(" 张壁纸 · 点击展开");
             target.RenderTransformOrigin = new Point(.5,.5);
             target.MouseEnter += delegate {
                 Panel.SetZIndex(target,10);
@@ -386,11 +386,11 @@ namespace WallpaperJournal
                 var photo = Thumb(first);
                 body.Children.Add(new Border { Height=53, CornerRadius=new CornerRadius(7),
                     Background=photo == null ? Brushes.Bisque : (Brush)new ImageBrush(photo) { Stretch=Stretch.UniformToFill } });
-                string label = first.Place.CountryOnly ? first.Place.Label : first.Place.Name + " · " + first.Country;
+                string label = first.Place.CountryOnly ? first.Place.Label : first.Place.DisplayName + " · " + first.Country;
                 if (count > 1)
                 {
-                    string region = group.Items.All(i => i.Country == first.Country) ? first.Country : "附近";
-                    label = region + " · " + count + " 张";
+                    string region = group.Items.All(i => i.Country == first.Country) ? first.Country : L.T("附近");
+                    label = region + " · " + count + L.T(" 张");
                 }
                 body.Children.Add(new TextBlock { Text=label, Foreground=Brushes.SaddleBrown, FontSize=11,
                     Margin=new Thickness(0,3,0,0), TextAlignment=TextAlignment.Center, TextTrimming=TextTrimming.CharacterEllipsis });

@@ -16,9 +16,9 @@ namespace WallpaperJournal
         public void ForImport()
         {
             ImportMode = true;
-            Title = LinkTitle.Text = "从必应链接导入";
-            LinkHint.Text = "粘贴必应 Spotlight 页面或必应壁纸图片直链";
-            LinkConfirm.Content = "导入壁纸";
+            Title = LinkTitle.Text = L.T("从必应链接导入");
+            LinkHint.Text = L.T("粘贴必应 Spotlight 页面或必应壁纸图片直链");
+            LinkConfirm.Content = L.T("导入壁纸");
         }
 
         public string Link { get; private set; }
@@ -42,12 +42,12 @@ namespace WallpaperJournal
             try
             {
                 string link = Clipboard.GetText().Trim();
-                if (link.Length == 0) { ErrorText.Text = "剪贴板里没有文字，请先复制必应链接。"; return; }
+                if (link.Length == 0) { ErrorText.Text = L.T("剪贴板里没有文字，请先复制必应链接。"); return; }
                 LinkTextBox.Text = link;
                 LinkTextBox.Focus();
                 LinkTextBox.CaretIndex = link.Length;
             }
-            catch (System.Runtime.InteropServices.ExternalException) { ErrorText.Text = "暂时无法读取剪贴板，请稍后再试。"; }
+            catch (System.Runtime.InteropServices.ExternalException) { ErrorText.Text = L.T("暂时无法读取剪贴板，请稍后再试。"); }
         }
 
         private void LinkChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
@@ -66,7 +66,7 @@ namespace WallpaperJournal
                   uri.Host.EndsWith(".bing.com", StringComparison.OrdinalIgnoreCase)) ||
                 (!ImportMode && uri.AbsolutePath.IndexOf("/spotlight", StringComparison.OrdinalIgnoreCase) < 0))
             {
-                ErrorText.Text = ImportMode ? "请输入有效的必应 HTTPS 链接。" : "请输入有效的必应 Spotlight 页面链接。";
+                ErrorText.Text = ImportMode ? L.T("请输入有效的必应 HTTPS 链接。") : L.T("请输入有效的必应 Spotlight 页面链接。");
                 return;
             }
 

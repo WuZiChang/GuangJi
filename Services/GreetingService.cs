@@ -17,7 +17,8 @@ namespace WallpaperJournal.Services
             "愿今日的阳光照亮梦想，微风拂去烦恼。",
             "慢慢走，也会抵达。早安。",
             "Every morning is a quiet chance to begin again.",
-            "Start gently. The day will meet you there."
+            "Start gently. The day will meet you there.",
+            "Good morning. Where would you like to wake up tomorrow?"
         };
 
         private static readonly string[] NoonGreetings =
@@ -27,7 +28,9 @@ namespace WallpaperJournal.Services
             "把上午的疲惫放下，下午还有新的风。",
             "不必事事圆满，恰到好处的停顿也很珍贵。",
             "午饭要好好吃，心事可以慢慢想。",
-            "A small pause can make the afternoon clearer."
+            "Take a moment to enjoy the midday light.",
+            "A short walk might make a good lunch break.",
+            "What caught your eye this morning?"
         };
 
         private static readonly string[] AfternoonGreetings =
@@ -37,7 +40,9 @@ namespace WallpaperJournal.Services
             "今天不必完美，把重要的那一小步走稳就好。",
             "日子不是赶路，偶尔抬起头看看天。",
             "愿这杯午后的光，替你把疲惫晒暖。",
-            "Let the afternoon unfold one step at a time."
+            "Let the afternoon unfold one step at a time.",
+            "Look up for a moment. How has the light changed?",
+            "Which view would you keep from today?"
         };
 
         private static readonly string[] EveningGreetings =
@@ -48,7 +53,9 @@ namespace WallpaperJournal.Services
             "把未完成的事放到明天，今晚先好好休息。",
             "世界慢下来时，也请允许自己慢一点。",
             "深夜未眠也没关系，先和这一刻和解。",
-            "Rest is not a pause from life; it is part of it."
+            "Good evening. What would you like to remember?",
+            "The day is winding down. Save a favorite moment.",
+            "Time to close the day with a quiet view."
         };
 
         public static GreetingPeriod GetPeriod(DateTime time)
@@ -91,6 +98,7 @@ namespace WallpaperJournal.Services
                     break;
             }
 
+            greetings = Array.FindAll(greetings, text => (text[0] < 128) == L.IsEnglish);
             string selected;
             int attempts = 0;
             do

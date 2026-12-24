@@ -50,6 +50,7 @@
   <ItemGroup>
     <Resource Include="AppIcon.ico" />
     <Resource Include="Map.png" />
+    <Resource Include="Map-en.png" />
     <EmbeddedResource Include="CountryCenters.tsv">
       <LogicalName>CountryCenters</LogicalName>
     </EmbeddedResource>
@@ -81,6 +82,8 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Services\Language.cs" />
+    <EmbeddedResource Include="Services\Language.json"><LogicalName>Language.json</LogicalName></EmbeddedResource>
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -96,6 +99,8 @@
     <Compile Include="Models\WallpaperRecord.cs" />
     <Compile Include="Services\AppStorage.cs" />
     <Compile Include="Services\BingSpotlightService.cs" />
+    <Compile Include="Services\BingStories.cs" />
+    <Compile Include="StorySync.cs" />
     <Compile Include="Services\CountryCatalog.cs" />
     <Compile Include="Services\GreetingService.cs" />
     <Compile Include="Services\WallpaperRepository.cs" />

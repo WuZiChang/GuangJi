@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization.Json;
 using System.Security.Cryptography;
@@ -61,7 +62,7 @@ namespace WallpaperJournal.Services
             if (string.IsNullOrWhiteSpace(sourcePath) || !File.Exists(sourcePath))
             {
                 throw new FileNotFoundException(
-                    "没有找到当前桌面壁纸文件。请等待壁纸切换完成后再试。",
+                    L.T("没有找到当前桌面壁纸文件。请等待壁纸切换完成后再试。"),
                     sourcePath);
             }
 
@@ -77,7 +78,7 @@ namespace WallpaperJournal.Services
             {
                 if (string.Equals(records[index].Sha256, sha256, StringComparison.OrdinalIgnoreCase))
                 {
-                    if (enrich && !records[index].Edited && duplicate == 0 && string.IsNullOrWhiteSpace(records[index].Story))
+                    if (enrich && !records[index].Edited && !records[index].HasBilingual && duplicate == 0 && string.IsNullOrWhiteSpace(records[index].Story))
                     {
                         bingSpotlightService.TryEnrich(records[index]);
                         SaveAll(records);
@@ -100,7 +101,7 @@ namespace WallpaperJournal.Services
             int width;
             int height;
             ReadDimensions(sourcePath, out width, out height);
-            if (width <= 0 || height <= 0) throw new InvalidDataException("图片无法解码");
+            if (width <= 0 || height <= 0) throw new InvalidDataException(L.T("图片无法解码"));
             File.Copy(sourcePath, targetPath, false);
 
             WallpaperRecord record = new WallpaperRecord
@@ -114,7 +115,7 @@ namespace WallpaperJournal.Services
                 Width = width,
                 Height = height,
                 FileSize = new FileInfo(targetPath).Length,
-                Title = "桌面壁纸 " + capturedAt.ToString("MM.dd"),
+                Title = L.T("桌面壁纸 ") + capturedAt.ToString("MM.dd"),
                 Location = string.Empty,
                 Story = string.Empty,
                 Copyright = string.Empty,
@@ -133,6 +134,7 @@ namespace WallpaperJournal.Services
                     record.Copyright = metadata.Copyright;
                     record.Location = metadata.Location;
                     record.SourceUrl = metadata.SourceUrl;
+                    record.BingPhotoId = metadata.BingPhotoId;
                     if (!string.IsNullOrEmpty(metadata.SourceUrl)) record.OriginalPath = "";
                 }
                 if (enrich) bingSpotlightService.TryEnrich(record);
@@ -167,6 +169,26 @@ namespace WallpaperJournal.Services
             }
 
             SaveAll(records);
+            return true;
+        }
+
+        // Called on the UI thread between foreground writes. Re-read instead of saving a stale snapshot.
+        internal bool StorePair(WallpaperRecord source, BingStories pair)
+        {
+            var rows = ReadRecords(AppStorage.RecordsFile);
+            var row = rows.FirstOrDefault(x => x.Id == source.Id);
+            if (row == null || row.Sha256 != source.Sha256 || row.SourceUrl != source.SourceUrl ||
+                row.Edited || row.Title != source.Title || row.Story != source.Story || !pair.Matches(row)) return false;
+            // A second window may have finished the same lookup while this request was in flight.
+            if (row.HasBilingual)
+            {
+                if (row.Bilingual.PhotoId != pair.PhotoId) return false;
+                source.Bilingual = row.Bilingual;
+                return true;
+            }
+            row.Bilingual = pair;
+            SaveAll(rows);
+            source.Bilingual = pair;
             return true;
         }
 

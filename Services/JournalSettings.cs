@@ -11,6 +11,7 @@ namespace WallpaperJournal.Services
 {
     public sealed class JournalSettings
     {
+        public string Language { get; set; }
         public bool Tray { get; set; }
         public bool Greeting { get; set; }
         public bool HideSpotlightNotice { get; set; }
@@ -31,7 +32,7 @@ namespace WallpaperJournal.Services
         {
             if (!File.Exists(SettingsPath)) return new JournalSettings();
             var value = new JavaScriptSerializer().Deserialize<JournalSettings>(File.ReadAllText(SettingsPath));
-            if (value == null) throw new InvalidDataException("设置文件为空");
+            if (value == null) throw new InvalidDataException(L.T("设置文件为空"));
             AppStorage.Library = value.Library;
             return value;
         }
@@ -56,7 +57,7 @@ namespace WallpaperJournal.Services
         public static string PhotoPath(string name)
         {
             if (name == null || !System.Text.RegularExpressions.Regex.IsMatch(name, @"\Atrip_[0-9a-f]{32}\.(jpg|jpeg|png|bmp)\z"))
-                throw new InvalidDataException("实拍照片文件名无效");
+                throw new InvalidDataException(L.T("实拍照片文件名无效"));
             return Path.Combine(AppStorage.ImagesDirectory, name);
         }
 
@@ -104,16 +105,16 @@ namespace WallpaperJournal.Services
                 using (var zip = ZipFile.OpenRead(path))
                 {
                     var manifest = zip.GetEntry("records.json");
-                    if (manifest == null || manifest.Length > 64000000) throw new InvalidDataException("备份清单无效");
+                    if (manifest == null || manifest.Length > 64000000) throw new InvalidDataException(L.T("备份清单无效"));
                     List<WallpaperRecord> incoming;
                     using (var input = manifest.Open()) incoming = (List<WallpaperRecord>)Serializer().ReadObject(input);
                     foreach (var row in incoming)
                     {
                         Guid id;
-                        if (!Guid.TryParseExact(row.Id, "N", out id)) throw new InvalidDataException("记录编号无效");
+                        if (!Guid.TryParseExact(row.Id, "N", out id)) throw new InvalidDataException(L.T("记录编号无效"));
                         if (!known.Add(row.Id)) continue;
                         var entry = zip.GetEntry("Images/" + row.FileName);
-                        if (entry == null || entry.Length > 536870912) throw new InvalidDataException("备份图片缺失或过大");
+                        if (entry == null || entry.Length > 536870912) throw new InvalidDataException(L.T("备份图片缺失或过大"));
                         row.FileName = Guid.NewGuid().ToString("N") + WallpaperRepository.GetSafeExtension(row.FileName);
                         row.ImagePath = Path.Combine(AppStorage.ImagesDirectory, row.FileName);
                         row.OriginalPath = "";
@@ -132,7 +133,7 @@ namespace WallpaperJournal.Services
                             string old = row.VisitPhotos[i];
                             PhotoPath(old);
                             var image = zip.GetEntry("Visits/" + old);
-                            if (image == null || image.Length > 536870912) throw new InvalidDataException("实拍照片缺失或过大");
+                            if (image == null || image.Length > 536870912) throw new InvalidDataException(L.T("实拍照片缺失或过大"));
                             string name = NewPhoto(old);
                             string pathToPhoto = PhotoPath(name);
                             using (var input = image.Open())
@@ -159,13 +160,13 @@ namespace WallpaperJournal.Services
         static void Verify(WallpaperRecord row)
         {
             if (!string.Equals(WallpaperRepository.ComputeSha256(row.ImagePath), row.Sha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("图片校验失败，请检查原图或备份");
+                throw new InvalidDataException(L.T("图片校验失败，请检查原图或备份"));
         }
 
         public static void CopyLibrary(string target, WallpaperRepository repo)
         {
             if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any())
-                throw new IOException("目标文件夹已有内容，请选择空文件夹");
+                throw new IOException(L.T("目标文件夹已有内容，请选择空文件夹"));
             var rows = repo.LoadAll().ToList();
             string images = Path.Combine(target, "Images");
             Directory.CreateDirectory(images);
@@ -180,7 +181,7 @@ namespace WallpaperJournal.Services
                     string source = PhotoPath(photo), copy = Path.Combine(images, photo);
                     File.Copy(source, copy);
                     if (WallpaperRepository.ComputeSha256(source) != WallpaperRepository.ComputeSha256(copy))
-                        throw new InvalidDataException("实拍照片校验失败");
+                        throw new InvalidDataException(L.T("实拍照片校验失败"));
                 }
             }
             using (var output = new FileStream(Path.Combine(target, "records.json"), FileMode.CreateNew))

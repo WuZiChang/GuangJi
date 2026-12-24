@@ -192,7 +192,7 @@ namespace WallpaperJournal.Services
         internal static IEnumerable<string> CountryNames { get { return Countries.Select(c => c.Name); } }
         internal static IEnumerable<string> CityNames(string country)
         {
-            return cities.Value.Where(p => p.Country == country).Select(p => p.Name).Distinct().OrderBy(n => n);
+            return cities.Value.Where(p => p.Country == country).Select(p => p.DisplayName).Distinct().OrderBy(n => n);
         }
 
         internal static Resolution Resolve(WallpaperRecord record)
@@ -246,13 +246,14 @@ namespace WallpaperJournal.Services
             public Point Position;
             public bool CountryOnly;
             public string Landmark;
-            public string Label { get { return CountryOnly ? Name + " · 国家级定位" : Name; } }
+            public string DisplayName { get { return CountryOnly ? L.T(Country) : L.IsEnglish && !string.IsNullOrEmpty(English) ? English : L.T(Name); } }
+            public string Label { get { return CountryOnly ? DisplayName + L.T(" · 国家级定位") : DisplayName; } }
             public string Description
             {
                 get
                 {
-                    if (CountryOnly) return Label + "（参考位置，非拍摄地点）";
-                    return Country + " · " + Name + (Landmark == null ? "（近似位置）" : " · " + Landmark);
+                    if (CountryOnly) return Label + L.T("（参考位置，非拍摄地点）");
+                    return L.T(Country) + " · " + DisplayName + (Landmark == null ? L.T("（近似位置）") : " · " + L.T(Landmark));
                 }
             }
             public Place(string country, string name, string english, double lon, double lat)
@@ -382,7 +383,7 @@ namespace WallpaperJournal.Services
 
         public string DisplayText
         {
-            get { return string.Format("{0}（{1}）", Name, Count); }
+            get { return string.Format(L.IsEnglish ? "{0} ({1})" : "{0}（{1}）", L.T(Name), Count); }
         }
     }
 }

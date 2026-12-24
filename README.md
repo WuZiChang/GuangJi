@@ -5,12 +5,14 @@ GuangJi Wallpaper Journal</p>
 <p align="center">简体中文　·　<a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.2.0-beta/GuangJi-v0.2.0-beta-Windows-x64-unsigned.zip"><strong>下载 Windows 版 ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta">v0.2.0 Beta · 校验值</a>
+  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.3.0-beta/GuangJi-v0.3.0-beta-Windows-x64-unsigned.zip"><strong>下载 Windows 版 ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta">v0.3.0 Beta · 校验值</a>
 </p>
 
 ![我的壁纸：正在查看智利百内国家公园的晚霞，下方是来自六个国家的壁纸和图片故事](docs/gallery.png)
 
 光迹是一款免费开源的 Windows 壁纸日记。遇见喜欢的桌面背景，按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd> 保存。以后哪怕忘了图片的名字，也能用地点或故事里的几个字找回它。
+
+**界面语言**　默认跟随 Windows，也可以在「设置 → 基本设置 → 界面语言」中切换简体中文和英文。
 
 ## 从「想去」到「我来过这里」
 
@@ -24,15 +26,17 @@ GuangJi Wallpaper Journal</p>
 
 ![足迹地图：六张壁纸分布在南美洲、欧洲、亚洲和大洋洲，按旅行状态显示不同颜色](docs/places.png)
 
-<sub>以上为 v0.2.0 Beta 实际运行截图，使用示例壁纸、手动标记和演示日记。软件界面为简体中文。</sub>
+<sub>以上为中文版实际运行截图，使用示例壁纸、手动标记和演示日记。</sub>
 
 ## 第一次使用
 
 需要 **64 位 Windows** 和 **.NET Framework 4.8**。本版免安装，尚未签名，Windows 可能提示发布者未知。
 
-1. 从[发布页](https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta)下载名称含 `Windows-x64-unsigned.zip` 的程序包，完整解压到固定目录，运行 `光迹·壁纸日记.exe`。
+1. 从[发布页](https://github.com/WuZiChang/GuangJi/releases/tag/v0.3.0-beta)下载名称含 `Windows-x64-unsigned.zip` 的程序包，完整解压到固定目录，运行 `光迹·壁纸日记.exe`。
 2. 选择「记录当前壁纸」，或用旁边的下拉菜单导入本地图片。快捷键仅在程序运行时生效，可在设置中修改。
 3. 在壁纸详情里编辑地点和故事。想把风景留到下一次旅行，就按「想去」。
+
+**双语故事**　必应中英文介绍能匹配到同一张壁纸时，光迹会将两份内容保存在本地。可在「设置 → 壁纸记录 → 补全历史」中重试。找不到对应介绍时保留原文，手动编辑过的记录会跳过。
 
 **离线使用**　自动补全必应图片故事和地点默认开启。若要离线使用，请在首次记录前到「设置 → 壁纸记录」关闭自动获取，避免使用在线导入。
 

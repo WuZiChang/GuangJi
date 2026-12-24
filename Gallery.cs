@@ -59,15 +59,18 @@ namespace WallpaperJournal
             var result = CountryCatalog.Resolve(record);
             if (record.CountryOverride != null && !string.IsNullOrWhiteSpace(record.Location))
                 return record.Location;
-            if (result.Place == null) return "当前选择";
+            if (result.Place == null) return L.T("当前选择");
             if (result.Place.CountryOnly) return result.Place.Label;
-            return result.Country + " · " + result.Place.Name +
-                (result.Place.Landmark == null ? "" : " · " + result.Place.Landmark);
+            return L.T(result.Country) + " · " + result.Place.DisplayName +
+                (result.Place.Landmark == null ? "" : " · " + L.T(result.Place.Landmark));
         }
 
         private static bool MatchesSearch(WallpaperRecord record, string query)
         {
+            var pair = record.HasBilingual ? record.Bilingual : null;
             return string.Join(" ", record.Title, record.Location, record.Story, record.Note,
+                pair == null || record.CustomTitle ? "" : pair.ChineseTitle + " " + pair.EnglishTitle,
+                pair == null || record.CustomStory ? "" : pair.ChineseStory + " " + pair.EnglishStory,
                 LocationLabel(record)).IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0;
         }
 
@@ -118,8 +121,8 @@ namespace WallpaperJournal
             DetailPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
             DetailColumn.Width = new GridLength(open ? (GalleryPage.ActualWidth < 930 ? 286 : 312) : 0);
             DetailGap.Width = new GridLength(open ? 18 : 0);
-            DetailsToggle.Content = open ? "收起详情" : "展开详情";
-            DetailsToggle.ToolTip = (open ? "收起" : "展开") + "详情 (Ctrl+D)";
+            DetailsToggle.Content = open ? L.T("收起详情") : L.T("展开详情");
+            DetailsToggle.ToolTip = (open ? L.T("收起") : L.T("展开")) + L.T("详情 (Ctrl+D)");
         }
 
         private void GalleryKey(object sender, KeyEventArgs e)
@@ -198,7 +201,7 @@ namespace WallpaperJournal
 
         private void PreviewImage(ImageSource photo, bool gallery = false)
         {
-            if (photo == null) { ShowStatus("未找到原图"); return; }
+            if (photo == null) { ShowStatus(L.T("未找到原图")); return; }
             var view = CreateViewer(photo, gallery);
             view.Owner = this;
             view.ShowDialog();
@@ -210,7 +213,7 @@ namespace WallpaperJournal
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 WindowStyle = WindowStyle.None, ResizeMode = ResizeMode.NoResize,
                 Background = Brushes.Black, ShowInTaskbar = false,
-                WindowState = WindowState.Maximized, Title = "壁纸预览"
+                WindowState = WindowState.Maximized, Title = L.T("壁纸预览")
             };
             var root = new Grid { ClipToBounds = true, Background = Brushes.Black };
             var picture = new Image { Source = photo, Stretch = Stretch.Uniform,
@@ -261,7 +264,7 @@ namespace WallpaperJournal
                 shift.Y = shift.Y*ratio + (point.Y-root.ActualHeight/2)*(1-ratio);
                 scale.ScaleX = scale.ScaleY = value;
                 clamp();
-                label.Text = (picture.Source == null ? "未找到原图" : gallery ? selectedRecord.DisplayTitle : "照片预览")
+                label.Text = (picture.Source == null ? L.T("未找到原图") : gallery ? selectedRecord.DisplayTitle : L.T("照片预览"))
                     + (multiple ? "    " + (visibleRecords.IndexOf(selectedRecord) + 1) + " / " + visibleRecords.Count : "")
                     + "    " + value.ToString("P0");
                 reveal();
@@ -279,13 +282,13 @@ namespace WallpaperJournal
                 bar.Children.Add(button);
             };
 
-            if (multiple) add("\uE76B","上一张 (←)",()=>browse(-1));
+            if (multiple) add("\uE76B",L.T("上一张 (←)"),()=>browse(-1));
             bar.Children.Add(label);
-            if (multiple) add("\uE76C","下一张 (→)",()=>browse(1));
-            add("\uE71F","缩小",()=>zoom(scale.ScaleX/1.25,new Point(root.ActualWidth/2,root.ActualHeight/2)));
-            add("\uE710","放大",()=>zoom(scale.ScaleX*1.25,new Point(root.ActualWidth/2,root.ActualHeight/2)));
-            add("\uE73F","适应窗口 (0)",()=>zoom(1,new Point()));
-            add("\uE711","退出预览 (Esc)",()=>view.Close());
+            if (multiple) add("\uE76C",L.T("下一张 (→)"),()=>browse(1));
+            add("\uE71F",L.T("缩小"),()=>zoom(scale.ScaleX/1.25,new Point(root.ActualWidth/2,root.ActualHeight/2)));
+            add("\uE710",L.T("放大"),()=>zoom(scale.ScaleX*1.25,new Point(root.ActualWidth/2,root.ActualHeight/2)));
+            add("\uE73F",L.T("适应窗口 (0)"),()=>zoom(1,new Point()));
+            add("\uE711",L.T("退出预览 (Esc)"),()=>view.Close());
             Point last = new Point();
             picture.MouseLeftButtonDown += (o,e) => {
                 last = e.GetPosition(root);

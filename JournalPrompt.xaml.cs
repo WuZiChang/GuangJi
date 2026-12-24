@@ -11,7 +11,7 @@ namespace WallpaperJournal
             InitializeComponent();
             Title = Heading.Text = heading;
             Body.Text = text;
-            ConfirmAction.Content = string.IsNullOrEmpty(action) ? "知道了" : action;
+            ConfirmAction.Content = string.IsNullOrEmpty(action) ? L.T("知道了") : action;
             if (string.IsNullOrEmpty(action))
             {
                 CancelAction.Visibility = Visibility.Collapsed;

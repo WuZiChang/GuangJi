@@ -44,7 +44,7 @@ namespace WallpaperJournal.Services
         public static void EnsureCreated()
         {
             if (!string.IsNullOrEmpty(Library) && !File.Exists(RecordsFile))
-                throw new IOException("找不到已配置的资料库，请检查磁盘连接");
+                throw new IOException(L.T("找不到已配置的资料库，请检查磁盘连接"));
             Directory.CreateDirectory(DataRoot);
             Directory.CreateDirectory(ImagesDirectory);
         }

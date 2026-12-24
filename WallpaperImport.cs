@@ -32,18 +32,18 @@ namespace WallpaperJournal
             TitleInput.Text = item.DisplayTitle;
             var found = CountryCatalog.Resolve(item);
             var place = found.Place;
-            Nation.ItemsSource = CountryCatalog.CountryNames.OrderBy(n => n).ToList();
-            Nation.Text = item.CountryOverride ?? (found.Country == CountryCatalog.Unknown ? "" : found.Country);
+            Nation.ItemsSource = CountryCatalog.CountryNames.Select(L.T).OrderBy(n => n).ToList();
+            Nation.Text = L.T(item.CountryOverride ?? (found.Country == CountryCatalog.Unknown ? "" : found.Country));
             UpdateCities(Nation.Text);
-            City.Text = item.CityOverride ?? (place == null || place.CountryOnly ? "" : place.Name);
+            City.Text = item.CityOverride ?? (place == null || place.CountryOnly ? "" : place.DisplayName);
             Site.Text = item.SiteOverride ?? (place == null ? null : place.Landmark) ??
                 (item.Location == item.Title || item.Location == City.Text ? "" : item.Location ?? "");
             startCountry = Nation.Text;
             startCity = City.Text;
             startSite = Site.Text;
-            Story.Text = item.Story ?? "";
-            SourceInput.ItemsSource = new[] { "个人摄影", "本地图片", "桌面壁纸", "必应壁纸", "其他" };
-            SourceInput.Text = item.SourceName ?? (string.IsNullOrEmpty(item.SourceUrl) ? "桌面壁纸" : "必应壁纸");
+            Story.Text = item.DisplayStory ?? "";
+            SourceInput.ItemsSource = new[] { L.T("个人摄影"), L.T("本地图片"), L.T("桌面壁纸"), L.T("必应壁纸"), L.T("其他") };
+            SourceInput.Text = L.Source(item.SourceName) ?? (string.IsNullOrEmpty(item.SourceUrl) ? L.T("桌面壁纸") : L.T("必应壁纸"));
             Credit.Text = item.Copyright ?? "";
             if (item.PinX.HasValue && item.PinY.HasValue) pin = new Point(item.PinX.Value,item.PinY.Value);
             UpdatePin();
@@ -53,7 +53,7 @@ namespace WallpaperJournal
         {
             if (country == cityCountry) return;
             cityCountry = country;
-            City.ItemsSource = CountryCatalog.CityNames(country).ToList();
+            City.ItemsSource = CountryCatalog.CityNames(L.CountryKey(country)).ToList();
             City.Text = "";
             if (startCountry != null)
             {
@@ -91,7 +91,7 @@ namespace WallpaperJournal
         private void ToggleMap(object sender, RoutedEventArgs e)
         {
             MapBox.Visibility = MapBox.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-            MapSwitch.Content = MapBox.Visibility == Visibility.Visible ? "收起地图" : "在地图上选择位置";
+            MapSwitch.Content = MapBox.Visibility == Visibility.Visible ? L.T("收起地图") : L.T("在地图上选择位置");
             if (MapBox.Visibility == Visibility.Visible) { MapBox.UpdateLayout(); MapBox.BringIntoView(); }
         }
 
@@ -110,7 +110,7 @@ namespace WallpaperJournal
         private void UpdatePin()
         {
             Dot.Visibility = ClearPin.Visibility = pin.HasValue ? Visibility.Visible : Visibility.Collapsed;
-            PinLabel.Text = pin.HasValue ? "已手动标记" : "按地点自动定位";
+            PinLabel.Text = pin.HasValue ? L.T("已手动标记") : L.T("按地点自动定位");
             if (!pin.HasValue) return;
             Canvas.SetLeft(Dot,pin.Value.X-13);
             Canvas.SetTop(Dot,pin.Value.Y-13);
@@ -120,13 +120,13 @@ namespace WallpaperJournal
         {
             string country = Nation.Text.Trim(), city = City.Text.Trim(), site = Site.Text.Trim();
             var data = new WallpaperRecord { Id = original.Id, Title = TitleInput.Text.Trim(), Story = Story.Text.Trim(),
-                Copyright = Credit.Text.Trim(), SourceName = SourceInput.Text.Trim(), Location = original.Location,
+                Copyright = Credit.Text.Trim(), SourceName = SourceInput.Text.Trim() == L.Source(original.SourceName) ? original.SourceName : SourceInput.Text.Trim(), Location = original.Location,
                 CountryOverride = original.CountryOverride, CityOverride = original.CityOverride, SiteOverride = original.SiteOverride,
                 PinX = pin.HasValue ? (double?)pin.Value.X : null, PinY = pin.HasValue ? (double?)pin.Value.Y : null };
             if (country != startCountry || city != startCity || site != startSite || pin.HasValue || original.PinX.HasValue)
             {
                 data.Location = string.Join(" · ", new[] {country,city,site}.Where(x => x.Length > 0));
-                data.CountryOverride = data.Location.Length > 0 || pin.HasValue ? country : null;
+                data.CountryOverride = data.Location.Length > 0 || pin.HasValue ? L.CountryKey(country) : null;
                 data.CityOverride = city;
                 data.SiteOverride = site;
             }
@@ -136,7 +136,7 @@ namespace WallpaperJournal
         private void SaveInfo(object sender, RoutedEventArgs e)
         {
             Result = ReadInfo();
-            if (Result.Title.Length == 0) { Hint.Text = "请填写壁纸标题"; TitleInput.Focus(); return; }
+            if (Result.Title.Length == 0) { Hint.Text = L.T("请填写壁纸标题"); TitleInput.Focus(); return; }
             DialogResult = true;
         }
     }
@@ -166,8 +166,8 @@ namespace WallpaperJournal
         private void PickWallpaperFiles(object sender, RoutedEventArgs e)
         {
             if (Busy()) return;
-            var dialog = new OpenFileDialog { Title = "从本地导入图片", Multiselect = true,
-                Filter = "壁纸图片|*.jpg;*.jpeg;*.png;*.bmp" };
+            var dialog = new OpenFileDialog { Title = L.T("从本地导入图片"), Multiselect = true,
+                Filter = L.T("壁纸图片|*.jpg;*.jpeg;*.png;*.bmp") };
             if (dialog.ShowDialog(this) == true) ImportPhotos(dialog.FileNames,null);
         }
 
@@ -197,7 +197,7 @@ namespace WallpaperJournal
             int mode = prefs.Duplicate;
             int failed = 0, repeated = 0;
             var saved = new List<WallpaperRecord>();
-            ShowStatus(link == null ? "正在导入本地图片…" : "正在读取必应壁纸…", 90);
+            ShowStatus(link == null ? L.T("正在导入本地图片…") : L.T("正在读取必应壁纸…"), 90);
             try
             {
                 await Task.Run(() =>
@@ -213,7 +213,7 @@ namespace WallpaperJournal
                         try
                         {
                             if (!SupportedPhoto(file)) { failed++; continue; }
-                            var metadata = new WallpaperRecord { Title = Path.GetFileNameWithoutExtension(file), SourceName = "本地图片" };
+                            var metadata = new WallpaperRecord { Title = Path.GetFileNameWithoutExtension(file), SourceName = L.T("本地图片") };
                             var result = repository.ImportImage(file, mode, metadata);
                             if (result.WasCreated) saved.Add(result.Record); else repeated++;
                         }
@@ -224,15 +224,15 @@ namespace WallpaperJournal
                 });
                 foreach (var row in saved) records.Insert(0,row);
                 RevealImported(saved.LastOrDefault());
-                string message = "已导入 " + saved.Count + " 张壁纸";
-                if (repeated > 0 && mode != 1) message += "，跳过 " + repeated + " 张重复图片";
-                if (failed > 0) message += "，" + failed + " 张无法读取或保存";
+                string message = L.T("已导入 ") + saved.Count + L.Count(saved.Count," 张壁纸"," wallpaper");
+                if (repeated > 0 && mode != 1) message += L.T("，跳过 ") + repeated + L.Count(repeated," 张重复图片"," duplicate");
+                if (failed > 0) message += (L.IsEnglish ? ", " : "，") + failed + L.T(" 张无法读取或保存");
                 ShowStatus(message,4);
             }
             catch (Exception ex)
             {
                 if (saved.Count > 0) LoadRecords();
-                ShowStatus("导入失败：" + ex.Message,5);
+                ShowStatus(L.T("导入失败：") + ex.Message,5);
             }
             finally
             {
@@ -255,18 +255,27 @@ namespace WallpaperJournal
                 if (activeCountry != null && activeCountry != CountryCatalog.DetectCountry(changed)) activeCountry = null;
                 if (!MatchesSearch(changed, SearchTextBox.Text.Trim())) SearchTextBox.Clear();
                 ApplyRecords(changed);
-                ShowStatus("壁纸信息已保存");
+                ShowStatus(L.T("壁纸信息已保存"));
             }
-            catch (Exception error) { ShowStatus("保存失败：" + error.Message, 5); }
+            catch (Exception error) { ShowStatus(L.T("保存失败：") + error.Message, 5); }
         }
 
         internal static WallpaperRecord SaveInformation(WallpaperRepository repo, WallpaperRecord info)
         {
             var rows = repo.LoadAll();
             var row = rows.Single(r => r.Id == info.Id);
-            row.Title = info.Title;
+            // Saving a location or credit must not copy a localized caption into the original.
+            if (row.HasBilingual)
+            {
+                if (info.Title != row.DisplayTitle.Trim()) { row.Title = info.Title; row.CustomTitle = true; }
+                if (info.Story != (row.DisplayStory ?? "").Trim()) { row.Story = info.Story; row.CustomStory = true; }
+            }
+            else
+            {
+                row.Title = info.Title;
+                row.Story = info.Story;
+            }
             row.Location = info.Location;
-            row.Story = info.Story;
             row.Copyright = info.Copyright;
             row.SourceName = info.SourceName;
             row.CountryOverride = info.CountryOverride;
@@ -306,14 +315,14 @@ namespace WallpaperJournal
                 @"(?:https:)?//[\w.-]+\.bing\.com/th\?id=(?:OHR|OIP|OSV|OSK|ON|OHD|OIP-C)\.[^""'\\\s<>)]+",RegexOptions.IgnoreCase);
             Uri found;
             if (match.Success && Uri.TryCreate(page,match.Value,out found) && BingAddress(found)) return found;
-            throw new InvalidDataException("页面没有可用的壁纸，请粘贴必应图片直链。");
+            throw new InvalidDataException(L.T("页面没有可用的壁纸，请粘贴必应图片直链。"));
         }
 
         private CaptureResult DownloadBing(string link,int mode)
         {
             var page = new Uri(link);
-            if (!BingAddress(page)) throw new InvalidDataException("请使用必应 HTTPS 链接");
-            var meta = new WallpaperRecord { SourceUrl = link, SourceName = "必应壁纸", Title = "必应壁纸 " + DateTime.Now.ToString("MM.dd") };
+            if (!BingAddress(page)) throw new InvalidDataException(L.T("请使用必应 HTTPS 链接"));
+            var meta = new WallpaperRecord { SourceUrl = link, SourceName = L.T("必应壁纸"), Title = L.T("必应壁纸 ") + DateTime.Now.ToString("MM.dd") };
             Uri photo = page;
             if (page.AbsolutePath.IndexOf("/spotlight",StringComparison.OrdinalIgnoreCase) >= 0)
             {
@@ -323,8 +332,9 @@ namespace WallpaperJournal
                 page = new Uri(link);
                 meta.SourceUrl = link;
                 try { html = BingSpotlightService.DownloadPage(link); }
-                catch (HttpRequestException) { throw new InvalidDataException("请粘贴完整的必应聚焦页面网址，或使用必应图片直链。"); }
+                catch (HttpRequestException) { throw new InvalidDataException(L.T("请粘贴完整的必应聚焦页面网址，或使用必应图片直链。")); }
                 photo = FindBingImage(page,html);
+                meta.BingPhotoId = BingStories.ImageId(photo);
                 var story = BingSpotlightService.ExtractMetadata(html);
                 if (!string.IsNullOrWhiteSpace(story.Title)) meta.Title = story.Title;
                 meta.Story = story.Description;
@@ -341,7 +351,7 @@ namespace WallpaperJournal
                     var type = response.Content.Headers.ContentType;
                     string ext = type == null ? "" : type.MediaType == "image/jpeg" ? ".jpg" :
                         type.MediaType == "image/png" ? ".png" : type.MediaType == "image/bmp" ? ".bmp" : "";
-                    if (ext == "") throw new InvalidDataException("请使用必应壁纸的 JPG、PNG 或 BMP 图片直链。");
+                    if (ext == "") throw new InvalidDataException(L.T("请使用必应壁纸的 JPG、PNG 或 BMP 图片直链。"));
                     string temp = Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N") + ext);
                     try
                     {

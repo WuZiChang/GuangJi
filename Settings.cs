@@ -85,7 +85,7 @@ namespace WallpaperJournal
             try { prefs = JournalSettings.Load(); }
             catch (Exception ex)
             {
-                JournalPrompt.Inform(this, "无法加载设置", "请检查设置文件。\n" + ex.Message);
+                JournalPrompt.Inform(this, L.T("无法加载设置"), L.T("请检查设置文件。\n") + ex.Message);
                 Application.Current.Shutdown();
                 return;
             }
@@ -106,26 +106,28 @@ namespace WallpaperJournal
             catch (Exception)
             {
                 StartupOption.IsEnabled = false;
-                StartupOption.ToolTip = "系统限制读取开机启动项";
+                StartupOption.ToolTip = L.T("系统限制读取开机启动项");
                 System.Windows.Controls.ToolTipService.SetShowOnDisabled(StartupOption, true);
             }
-            if (!BindShortcut(prefs.Shortcut)) ShowStatus("快捷键不可用，请在设置中重新指定", 5);
+            if (!BindShortcut(prefs.Shortcut)) ShowStatus(L.T("快捷键不可用，请在设置中重新指定"), 5);
             ApplySettings();
         }
 
         void ApplySettings()
         {
             updating = true;
+            LanguageOption.SelectedIndex = prefs.Language == "zh" ? 1 : prefs.Language == "en" ? 2 : 0;
             CloseOption.SelectedIndex = prefs.Tray ? 1 : 0;
             GreetingOption.IsChecked = prefs.Greeting;
             GreetingText.Visibility = prefs.Greeting ? Visibility.Visible : Visibility.Collapsed;
             EnrichOption.IsChecked = prefs.Enrich;
             DuplicateOption.SelectedIndex = prefs.Duplicate;
             ShortcutOption.Content = registered ? prefs.Shortcut.Replace("+", " + ") :
-                (string.IsNullOrEmpty(prefs.Shortcut) ? "未启用" : "快捷键不可用");
+                (string.IsNullOrEmpty(prefs.Shortcut) ? L.T("未启用") : L.T("快捷键不可用"));
             ClearShortcutButton.IsEnabled = !string.IsNullOrEmpty(prefs.Shortcut);
             ClearShortcutButton.Opacity = ClearShortcutButton.IsEnabled ? 1 : .5;
             FolderText.Text = AppStorage.ImagesDirectory;
+            UpdateStoryStatus();
             updating = false;
         }
 
@@ -144,6 +146,7 @@ namespace WallpaperJournal
                     return;
                 }
                 var next = new JournalSettings {
+                    Language = LanguageOption.SelectedIndex == 1 ? "zh" : LanguageOption.SelectedIndex == 2 ? "en" : "system",
                     Tray = CloseOption.SelectedIndex == 1, Greeting = GreetingOption.IsChecked == true,
                     Enrich = EnrichOption.IsChecked == true, Duplicate = DuplicateOption.SelectedIndex,
                     HideSpotlightNotice = prefs.HideSpotlightNotice,
@@ -151,11 +154,34 @@ namespace WallpaperJournal
                 };
                 next.Save();
                 prefs = next;
+                if (sender == EnrichOption)
+                {
+                    StopStorySync();
+                    if (prefs.Enrich) { attemptedStories.Clear(); QueueStorySync(); }
+                }
+                if (sender == LanguageOption && L.Set(next.Language))
+                {
+                    SettingQuery.Clear();
+                    GreetingText.Text = GreetingService.GetGreeting(DateTime.Now);
+                    mapFilter = null;
+                    ApplyRecords(selectedRecord);
+                    ExitSelectionMode();
+                    RefreshSpotlight();
+                    RefreshUsage();
+                    StatusToast.Visibility = Visibility.Collapsed;
+                    if (tray != null)
+                    {
+                        tray.Text = L.T("光迹 · 壁纸日记");
+                        tray.ContextMenuStrip.Items[0].Text = L.T("打开光迹");
+                        tray.ContextMenuStrip.Items[1].Text = L.T("记录当前壁纸");
+                        tray.ContextMenuStrip.Items[2].Text = L.T("退出");
+                    }
+                }
             }
             catch (Exception ex)
             {
                 if (sender == StartupOption) StartupOption.IsChecked = !StartupOption.IsChecked;
-                ShowStatus("设置保存失败：" + ex.Message, 5);
+                ShowStatus(L.T("设置保存失败：") + ex.Message, 5);
             }
             ApplySettings();
         }
@@ -192,8 +218,8 @@ namespace WallpaperJournal
         {
             editing = true;
             ShortcutOption.Focus();
-            ShortcutOption.Content = "请按组合键";
-            ShowStatus("按 Ctrl 或 Alt 加字母或数字，Esc 放弃修改", 5);
+            ShortcutOption.Content = L.T("请按组合键");
+            ShowStatus(L.T("按 Ctrl 或 Alt 加字母或数字，Esc 放弃修改"), 5);
         }
 
         void EndShortcutEdit()
@@ -217,7 +243,7 @@ namespace WallpaperJournal
             {
                 EndShortcutEdit();
                 e.Handled = key != Key.Tab;
-                ShowStatus("已放弃修改");
+                ShowStatus(L.T("已放弃修改"));
                 return;
             }
             var mods = Keyboard.Modifiers;
@@ -236,10 +262,10 @@ namespace WallpaperJournal
             string old = prefs.Shortcut;
             if (text != old || !registered)
             {
-                if (!BindShortcut(text)) { ShowStatus("该组合键已被占用，请换一个"); return; }
+                if (!BindShortcut(text)) { ShowStatus(L.T("该组合键已被占用，请换一个")); return; }
                 prefs.Shortcut = text;
-                try { prefs.Save(); ShowStatus(text.Length == 0 ? "已取消快捷键" : "快捷键已更新"); }
-                catch { prefs.Shortcut = old; BindShortcut(old); ShowStatus("快捷键保存失败"); }
+                try { prefs.Save(); ShowStatus(text.Length == 0 ? L.T("已取消快捷键") : L.T("快捷键已更新")); }
+                catch { prefs.Shortcut = old; BindShortcut(old); ShowStatus(L.T("快捷键保存失败")); }
             }
             editing = false;
             ApplySettings();
@@ -254,7 +280,7 @@ namespace WallpaperJournal
                 if (tray == null)
                 {
                     tray = new Forms.NotifyIcon {
-                        Text = "光迹 · 壁纸日记", Icon = System.Drawing.Icon.ExtractAssociatedIcon(Forms.Application.ExecutablePath),
+                        Text = L.T("光迹 · 壁纸日记"), Icon = System.Drawing.Icon.ExtractAssociatedIcon(Forms.Application.ExecutablePath),
                         ContextMenuStrip = new Forms.ContextMenuStrip {
                             ShowImageMargin = false, BackColor = System.Drawing.Color.FromArgb(255,250,242),
                             ForeColor = System.Drawing.Color.FromArgb(65,43,27),
@@ -262,9 +288,9 @@ namespace WallpaperJournal
                         }
                     };
                     tray.DoubleClick += delegate { RestoreWindow(); };
-                    tray.ContextMenuStrip.Items.Add("打开光迹", null, delegate { RestoreWindow(); });
-                    tray.ContextMenuStrip.Items.Add("记录当前壁纸", null, delegate { RecordButton_Click(null, null); });
-                    tray.ContextMenuStrip.Items.Add("退出", null, delegate { quitting = true; Close(); });
+                    tray.ContextMenuStrip.Items.Add(L.T("打开光迹"), null, delegate { RestoreWindow(); });
+                    tray.ContextMenuStrip.Items.Add(L.T("记录当前壁纸"), null, delegate { RecordButton_Click(null, null); });
+                    tray.ContextMenuStrip.Items.Add(L.T("退出"), null, delegate { quitting = true; Close(); });
                     foreach (Forms.ToolStripItem entry in tray.ContextMenuStrip.Items)
                         entry.Padding = new Forms.Padding(10,6,22,6);
                 }
@@ -291,7 +317,7 @@ namespace WallpaperJournal
 
         bool Busy()
         {
-            if (isCapturing) ShowStatus("正在处理壁纸，请稍候再试");
+            if (isCapturing) ShowStatus(L.T("正在处理壁纸，请稍候再试"));
             return isCapturing;
         }
 
@@ -304,7 +330,7 @@ namespace WallpaperJournal
             var groups = SettingGroups.Children;
             for (int i = 0; i < groups.Count; i += 2)
             {
-                ((FrameworkElement)groups[i]).Margin = compact ? new Thickness(4,8,0,5) : new Thickness(4,14,0,8);
+                ((FrameworkElement)groups[i]).Margin = compact ? new Thickness(4,8,0,5) : new Thickness(4,11,0,7);
                 var card = (System.Windows.Controls.Border)groups[i+1];
                 foreach (FrameworkElement row in ((System.Windows.Controls.StackPanel)card.Child).Children)
                 {
@@ -313,7 +339,7 @@ namespace WallpaperJournal
                     bool data = tag.StartsWith("壁纸保存位置") || tag.StartsWith("存储空间");
                     bool hasHint = data || tag.StartsWith("开机") || tag.StartsWith("记录壁纸") ||
                         tag.StartsWith("自动获取") || tag.StartsWith("备份");
-                    row.MinHeight = compact ? (data ? 51 : 38) : (hasHint ? 56 : 44);
+                    row.MinHeight = compact ? (data ? 48 : 36) : (hasHint ? 51 : 40);
                 }
             }
         }
@@ -368,7 +394,7 @@ namespace WallpaperJournal
                 bool match = false;
                 foreach (FrameworkElement row in ((System.Windows.Controls.StackPanel)card.Child).Children)
                 {
-                    string words = heading.Tag + " " + row.Tag;
+                    string words = heading.Tag + " " + row.Tag + " " + L.English((string)heading.Tag) + " " + L.English((string)row.Tag);
                     bool hit = words.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0;
                     row.Visibility = hit ? Visibility.Visible : Visibility.Collapsed;
                     match |= hit;
@@ -420,10 +446,10 @@ namespace WallpaperJournal
                 long cache = Thumbnails().Sum(f => f.Length);
                 long size = new DirectoryInfo(AppStorage.ImagesDirectory).EnumerateFiles().Sum(f => f.Length)
                     + new DirectoryInfo(AppStorage.DataRoot).EnumerateFiles("*.json").Sum(f => f.Length);
-                UsageText.Text = "共用 " + SizeText(size + cache) + "   ·   缩略图缓存 " + SizeText(cache);
+                UsageText.Text = L.T("共用 ") + SizeText(size + cache) + L.T("   ·   缩略图缓存 ") + SizeText(cache);
                 ClearButton.IsEnabled = cache > 0;
             }
-            catch { UsageText.Text = "暂时无法统计容量"; ClearButton.IsEnabled = false; }
+            catch { UsageText.Text = L.T("暂时无法统计容量"); ClearButton.IsEnabled = false; }
         }
 
         void ClearCache(object sender, RoutedEventArgs e)
@@ -431,69 +457,73 @@ namespace WallpaperJournal
             try
             {
                 foreach (var file in Thumbnails()) file.Delete();
-                ShowStatus("缩略图缓存已清理，原图已保留");
+                ShowStatus(L.T("缩略图缓存已清理，原图已保留"));
             }
-            catch { ShowStatus("部分缓存无法清理"); }
+            catch { ShowStatus(L.T("部分缓存无法清理")); }
             RefreshUsage();
         }
 
         void OpenFolder(object sender, RoutedEventArgs e)
         {
             try { Process.Start("explorer.exe", "\"" + AppStorage.ImagesDirectory + "\""); }
-            catch { ShowStatus("无法打开图片目录"); }
+            catch { ShowStatus(L.T("无法打开图片目录")); }
         }
 
         async Task RunStorage(string progress, Func<string> work, bool reload)
         {
             if (Busy()) return;
             isCapturing = true;
+            StopStorySync();
             SettingsView.IsEnabled = false;
             ShowStatus(progress, 3600);
             try
             {
                 string message = await Task.Run(work);
-                if (reload) { ApplySettings(); LoadRecords(); }
+                if (reload) { attemptedStories.Clear(); ApplySettings(); LoadRecords(); }
                 ShowStatus(message, 4);
             }
-            catch (Exception ex) { ShowStatus("操作失败：" + ex.Message, 6); }
-            finally { isCapturing = false; SettingsView.IsEnabled = true; RefreshUsage(); }
+            catch (Exception ex) { ShowStatus(L.T("操作失败：") + ex.Message, 6); }
+            finally { isCapturing = false; SettingsView.IsEnabled = true; RefreshUsage(); QueueStorySync(); }
         }
 
         async void ChangeFolder(object sender, RoutedEventArgs e)
         {
-            using (var dialog = new Forms.FolderBrowserDialog { Description = "选择存放资料库的父目录，将新建「光迹壁纸日记」文件夹" })
+            using (var dialog = new Forms.FolderBrowserDialog { Description = L.T("选择存放资料库的父目录，将新建「光迹壁纸日记」文件夹") })
             {
                 if (dialog.ShowDialog() != Forms.DialogResult.OK) return;
-                string target = Path.Combine(dialog.SelectedPath, "光迹壁纸日记");
-                if (!JournalPrompt.Ask(this, "更改资料库位置？", "将全部图片和记录复制到\n" + target + "\n校验后切换至新目录，原文件保留。", "复制并切换")) return;
-                await RunStorage("正在复制并校验资料库…", () => {
+                string target = Path.Combine(dialog.SelectedPath, L.T("光迹壁纸日记"));
+                if (!JournalPrompt.Ask(this, L.T("更改资料库位置？"), L.T("将全部图片和记录复制到\n") + target + L.T("\n校验后切换至新目录，原文件保留。"), L.T("复制并切换"))) return;
+                await RunStorage(L.T("正在复制并校验资料库…"), () => {
                     JournalArchive.CopyLibrary(target, repository);
                     string previous = prefs.Library;
                     prefs.Library = target;
                     try { prefs.Save(); }
                     catch { prefs.Library = previous; throw; }
                     AppStorage.Library = target;
-                    return "资料库已切换，原文件已保留";
+                    return L.T("资料库已切换，原文件已保留");
                 }, true);
             }
         }
 
         async void ExportBackup(object sender, RoutedEventArgs e)
         {
-            var dialog = new SaveFileDialog { Filter = "光迹备份 (*.zip)|*.zip", FileName = "光迹备份-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") };
+            var dialog = new SaveFileDialog { Filter = L.T("光迹备份 (*.zip)|*.zip"), FileName = L.T("光迹备份-") + DateTime.Now.ToString("yyyyMMdd-HHmmss") };
             if (dialog.ShowDialog(this) != true) return;
             string path = dialog.FileName;
-            if (!path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) { ShowStatus("请选择 ZIP 文件"); return; }
-            await RunStorage("正在导出备份…", () => { JournalArchive.Export(path, repository); return "备份已导出"; }, false);
+            if (!path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) { ShowStatus(L.T("请选择 ZIP 文件")); return; }
+            await RunStorage(L.T("正在导出备份…"), () => { JournalArchive.Export(path, repository); return L.T("备份已导出"); }, false);
         }
 
         async void ImportBackup(object sender, RoutedEventArgs e)
         {
-            var dialog = new OpenFileDialog { Filter = "光迹备份 (*.zip)|*.zip" };
+            var dialog = new OpenFileDialog { Filter = L.T("光迹备份 (*.zip)|*.zip") };
             if (dialog.ShowDialog(this) != true) return;
             string path = dialog.FileName;
-            if (!JournalPrompt.Ask(this, "导入备份？", "备份中的壁纸和日记会合并到当前资料库。已有记录会保留，重复编号会跳过。", "合并备份")) return;
-            await RunStorage("正在校验并导入备份…", () => "已导入 " + JournalArchive.Import(path, repository) + " 条新记录", true);
+            if (!JournalPrompt.Ask(this, L.T("导入备份？"), L.T("备份中的壁纸和日记会合并到当前资料库。已有记录会保留，重复编号会跳过。"), L.T("合并备份"))) return;
+            await RunStorage(L.T("正在校验并导入备份…"), () => {
+                int imported = JournalArchive.Import(path, repository);
+                return L.T("已导入 ") + imported + L.Count(imported, " 条新记录", " new entry");
+            }, true);
         }
     }
 }

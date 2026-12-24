@@ -14,7 +14,7 @@
                 <TextBlock x:Name="Body" TextWrapping="Wrap" Foreground="#634F3E" FontSize="14" LineHeight="24"/>
             </ScrollViewer>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="CancelAction" Style="{StaticResource DialogButton}" IsCancel="True" Content="取消" Width="84" Margin="0,0,10,0"/>
+                <Button x:Name="CancelAction" Style="{StaticResource DialogButton}" IsCancel="True" Content="{DynamicResource UiCancel}" Width="84" Margin="0,0,10,0"/>
                 <Button x:Name="ConfirmAction" Style="{StaticResource DialogSave}" Click="Confirm"/>
             </StackPanel>
         </StackPanel>
