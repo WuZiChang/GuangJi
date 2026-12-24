@@ -1,0 +1,90 @@
+﻿<Window x:Class="WallpaperJournal.InfoEditor" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" WindowStyle="None" PreviewKeyDown="InfoKey" Title="编辑壁纸信息" Width="644" Height="710" MinWidth="520" MinHeight="440"
+ WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="13" Background="#FFF9F1" Foreground="#392A20" ShowInTaskbar="False">
+    <WindowChrome.WindowChrome><WindowChrome CaptionHeight="0" ResizeBorderThickness="5" GlassFrameThickness="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+    <Window.Resources>
+        <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/>
+        <Style TargetType="TextBox" BasedOn="{StaticResource DialogField}"/>
+        <Style TargetType="ComboBox">
+            <Setter Property="IsEditable" Value="True"/><Setter Property="Height" Value="39"/><Setter Property="MaxDropDownHeight" Value="224"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+                <Grid>
+                    <Border Background="White" BorderBrush="#E5D8C9" BorderThickness="1" CornerRadius="10" x:Name="Shell"/>
+                    <TextBox x:Name="PART_EditableTextBox" Style="{x:Null}" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" Margin="10,2,35,2"/>
+                    <ToggleButton Width="34" HorizontalAlignment="Right" Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+                        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"><TextBlock Text="&#xE70D;" FontSize="12" FontFamily="Segoe MDL2 Assets" Foreground="#91531E" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border></ControlTemplate></ToggleButton.Template>
+                    </ToggleButton>
+                    <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" PopupAnimation="Fade" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
+                        <Border Background="#FFFDF9" Width="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" BorderThickness="1" BorderBrush="#EADCCB" CornerRadius="11" Padding="5" Margin="0,4">
+                            <ScrollViewer MaxHeight="224" VerticalScrollBarVisibility="Auto" CanContentScroll="True"><ItemsPresenter/></ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+                <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Shell" Property="BorderBrush" Value="#C87522"/></Trigger></ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+            <Setter Property="ItemContainerStyle"><Setter.Value><Style TargetType="ComboBoxItem">
+                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="Row" Padding="9,7" CornerRadius="7" Background="Transparent"><ContentPresenter/></Border>
+                    <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#F6E9D8"/></Trigger><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#FFE4B7"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value></Setter>
+            </Style></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Margin" Value="1,12,0,6"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+        <Style TargetType="Button" BasedOn="{StaticResource DialogButton}"><Setter Property="MinWidth" Value="78"/></Style>
+    </Window.Resources>
+    <Border BorderBrush="#E1D1BF" BorderThickness="1"><DockPanel Background="#FFF9F1">
+        <Grid DockPanel.Dock="Top" Height="110" Background="#614328" MouseLeftButtonDown="DragInfo">
+            <Border><Border.Background><ImageBrush x:Name="Cover" Stretch="UniformToFill"/></Border.Background></Border>
+            <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#EC21160D" Offset="0"/><GradientStop Color="#4516120F" Offset="1"/>
+            </LinearGradientBrush></Border.Background></Border>
+            <StackPanel VerticalAlignment="Center" Margin="24,0,60,0">
+                <TextBlock Text="编辑壁纸信息" Foreground="White" FontSize="24" FontWeight="Bold"/>
+                <TextBlock x:Name="FileLabel" Margin="0,7,0,0" TextTrimming="CharacterEllipsis" Foreground="#FFF2DE"/>
+            </StackPanel>
+            <Button Style="{StaticResource DialogClose}" Margin="14"/>
+        </Grid>
+        <DockPanel DockPanel.Dock="Bottom" Margin="24,12">
+            <Button DockPanel.Dock="Right" x:Name="SaveInfoButton" Content="保存修改" Click="SaveInfo" Width="116" Style="{StaticResource DialogSave}" ToolTip="保存修改 (Ctrl+S)" Margin="10,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="取消" IsCancel="True"/>
+            <TextBlock x:Name="Hint" TextWrapping="Wrap" Foreground="#9C491A" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="24,4,24,10">
+                <TextBlock Style="{StaticResource Label}" Text="壁纸标题"/>
+                <TextBox x:Name="TitleInput" TextChanged="TitleChanged"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,7,0"><TextBlock Style="{StaticResource Label}" Text="国家 / 地区"/>
+                        <ComboBox x:Name="Nation" SelectionChanged="NationChanged" LostKeyboardFocus="NationLeft"/></StackPanel>
+                    <StackPanel Grid.Column="1" Margin="7,0,0,0"><TextBlock Style="{StaticResource Label}" Text="城市"/>
+                        <ComboBox x:Name="City"/></StackPanel>
+                </Grid>
+                <TextBlock Style="{StaticResource Label}" Text="具体地点"/>
+                <TextBox x:Name="Site"/>
+                <DockPanel Margin="0,10,0,0">
+                    <Button DockPanel.Dock="Right" Width="98" Content="清除标记" x:Name="ClearPin" Click="ClearPosition"/>
+                    <Button DockPanel.Dock="Left" Width="154" x:Name="MapSwitch" Content="在地图上选择位置" Click="ToggleMap"/>
+                    <TextBlock x:Name="PinLabel" Foreground="#875635" VerticalAlignment="Center" Margin="10,0" TextWrapping="Wrap"/>
+                </DockPanel>
+                <StackPanel x:Name="MapBox" Visibility="Collapsed" Margin="0,10,0,0">
+                    <Viewbox Stretch="Uniform">
+                        <Canvas Width="1200" Height="530" MouseLeftButtonDown="PinPoint" Cursor="Cross">
+                            <Canvas.Background><ImageBrush ImageSource="Map.png" Stretch="Fill"/></Canvas.Background>
+                            <Ellipse x:Name="Dot" Width="26" Height="26" Stroke="White" StrokeThickness="4" Fill="#B54C17" IsHitTestVisible="False" Visibility="Collapsed"/>
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock Text="点击地图放置标记。手动标记优先，国家和城市需单独填写。" Foreground="#85694F" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource Label}" Text="图片故事"/>
+                <TextBox x:Name="Story" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Height="108"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,7,0"><TextBlock Style="{StaticResource Label}" Text="图片来源"/>
+                        <ComboBox x:Name="SourceInput"/></StackPanel>
+                    <StackPanel Grid.Column="1" Margin="7,0,0,0"><TextBlock Style="{StaticResource Label}" Text="摄影师 / 版权"/>
+                        <TextBox x:Name="Credit"/></StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel></Border>
+</Window>
+

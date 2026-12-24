@@ -1,0 +1,1570 @@
+﻿<Window PreviewKeyDown="PageShortcuts" x:Class="WallpaperJournal.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:local="clr-namespace:WallpaperJournal" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="光迹 · 壁纸日记"
+        Icon="AppIcon.ico"
+        Width="1320"
+        Height="820"
+        MinWidth="1120"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="#FFF9F1"
+        FontFamily="{StaticResource AppFont}"
+        Loaded="Window_Loaded"
+        StateChanged="Window_StateChanged">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      ResizeBorderThickness="7"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="ViewerButton" TargetType="Button">
+            <Setter Property="Width" Value="36"/><Setter Property="Height" Value="36"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border x:Name="Pad" Background="Transparent" CornerRadius="18"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Pad" Property="Background" Value="#38FFFFFF"/></Trigger>
+                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Pad" Property="Background" Value="#65FFA82A"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="WallpaperMenu" TargetType="ContextMenu">
+            <Setter Property="FontFamily" Value="{StaticResource AppFont}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="HasDropShadow" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Margin="10,6,10,14" Padding="6" Width="198"
+                                Background="#FFFCF7" BorderBrush="#ECDCCA" BorderThickness="1" CornerRadius="15">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#53311A" BlurRadius="13" ShadowDepth="4" Direction="270" Opacity="0.20"/>
+                            </Border.Effect>
+                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="MenuItem">
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Foreground" Value="#493629"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="MenuItem">
+                                    <Border x:Name="Row" CornerRadius="9" Height="43" Background="Transparent">
+                                        <Grid Margin="12,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="29"/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="Glyph" Text="{TemplateBinding Tag}" FontFamily="Segoe MDL2 Assets"
+                                                       FontSize="15" Foreground="#A56731" VerticalAlignment="Center"/>
+                                            <ContentPresenter Grid.Column="1" ContentSource="Header" VerticalAlignment="Center"
+                                                              RecognizesAccessKey="True"/>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter TargetName="Row" Property="Background" Value="#FFEBD1"/>
+                                            <Setter TargetName="Glyph" Property="Foreground" Value="#C45D0A"/>
+                                            <Setter Property="Foreground" Value="#743B12"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter TargetName="Row" Property="Opacity" Value="0.45"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="WarmCombo" TargetType="ComboBox">
+    <Setter Property="Width" Value="152"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="#684529"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="ComboBox">
+                <Grid>
+                    <ToggleButton Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border Background="#F9EAD5" CornerRadius="10"/>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                    <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" Margin="14,0,26,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    <Path Data="M0,0 L4,4 L8,0" Stroke="#966333" StrokeThickness="1.4" Margin="0,0,14,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    <Popup x:Name="PART_Popup" PopupAnimation="Fade" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+                        <Border MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" MaxWidth="280" Margin="0,4" Background="#FFFDF9" CornerRadius="10" BorderThickness="1" BorderBrush="#EEDDCB" Padding="4">
+                            <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto"><StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+    <Setter Property="ItemContainerStyle">
+        <Setter.Value>
+            <Style TargetType="ComboBoxItem">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBoxItem">
+                            <Border x:Name="Row" Background="Transparent" CornerRadius="7" Padding="10,7"><ContentPresenter/></Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#F5E6CF"/></Trigger><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Row" Property="Background" Value="#FFE1B3"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Setter.Value>
+    </Setter>
+</Style>
+        <local:ThumbnailConverter x:Key="ThumbSource"/>
+        <DropShadowEffect x:Key="SoftShadow"
+                          BlurRadius="28"
+                          ShadowDepth="8"
+                          Direction="270"
+                          Color="#593B1D"
+                          Opacity="0.065" />
+
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="38" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#76685C" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#14F59E0B" />
+                                <Setter Property="Foreground" Value="#D97B0E" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#22F59E0B" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="46" />
+            <Setter Property="Padding" Value="22,0" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="PrimaryBorder"
+                                CornerRadius="13"
+                                Background="{StaticResource AccentBrush}">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="18"
+                                                  ShadowDepth="5"
+                                                  Direction="270"
+                                                  Color="#E58B13"
+                                                  Opacity="0.3" />
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="PrimaryBorder" Property="Background" Value="#FFAE20" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="PrimaryBorder" Property="Background" Value="#E88A06" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavRadioStyle" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#CBBFB3" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="48" />
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="NavBorder"
+                                Background="Transparent"
+                                CornerRadius="13"
+                                Padding="15,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="Icon"
+                                           Text="{TemplateBinding Tag}"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"
+                                           VerticalAlignment="Center"
+                                           Foreground="{TemplateBinding Foreground}" />
+                                <ContentPresenter Grid.Column="1"
+                                                  VerticalAlignment="Center"
+                                                  Margin="5,0,0,0" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavBorder" Property="Background" Value="#14FFFFFF" />
+                                <Setter Property="Foreground" Value="#FFF2DE" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="NavBorder" Property="Background" Value="#FFF0D5" />
+                                <Setter Property="Foreground" Value="#7B4612" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FilterPillStyle" TargetType="Button">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Foreground" Value="#8A7766" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Pill" Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="17">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="#FFF1D8" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="#FCE3B9" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GalleryCardButtonStyle" TargetType="Button">
+
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CardBorder"
+                                Background="#FFF7EC"
+                                CornerRadius="17"
+                                ClipToBounds="True">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CardBorder" Property="Background" Value="#FFEAC8" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="CardBorder" Property="Opacity" Value="0.86" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CountryMenuItemButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="38" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#5D4938" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CountryItemBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="9"
+                                Padding="12,0">
+                            <ContentPresenter VerticalAlignment="Center"
+                                              HorizontalAlignment="Stretch" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CountryItemBorder"
+                                        Property="Background"
+                                        Value="#FFF0D8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource CreamBrush}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="222" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="#2B211A">
+                <Grid Margin="18,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="90" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="186" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0"
+                          MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="40"
+                                Height="40"
+                                CornerRadius="13"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FFD46B" Offset="0" />
+                                    <GradientStop Color="#F08A17" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Grid>
+                                <Ellipse Width="15" Height="15" Fill="#FFF8E9" />
+                                <Path Data="M 8,23 C 13,16 21,15 30,18 C 23,19 18,24 16,31 Z"
+                                      Fill="#D7660E"
+                                      Stretch="Fill"
+                                      Width="22"
+                                      Height="14"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Bottom"
+                                      Margin="0,0,0,7" />
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,0,0">
+                            <TextBlock Text="光迹"
+                                       Foreground="#FFF7E8"
+                                       FontSize="21"
+                                       FontWeight="Bold" />
+                            <TextBlock Text="壁纸日记"
+                                       Foreground="#A99687"
+                                       FontSize="11"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                        <TextBlock Text="我的空间"
+                                   Foreground="#7F6D60"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Margin="16,0,0,9" />
+                        <RadioButton x:Name="GalleryNav" Content="我的壁纸"
+                                     Tag="&#xE8B9;"
+                                     IsChecked="True"
+                                     GroupName="Navigation"
+                                     Style="{StaticResource NavRadioStyle}" />
+                        <RadioButton x:Name="WishNav" Content="旅行心愿" Checked="TravelNavigation" Unchecked="TravelNavigation"
+                                     Tag="&#xEB51;"
+                                     GroupName="Navigation"
+                                     Style="{StaticResource NavRadioStyle}" />
+                        <RadioButton x:Name="MapNav" Content="足迹地图" Checked="MapNavigation" Unchecked="MapNavigation"
+                                     Tag="&#xE707;"
+                                     GroupName="Navigation"
+                                     Style="{StaticResource NavRadioStyle}" />
+
+                        <Border Height="1" Background="#18FFFFFF" Margin="12,22,12,20" />
+
+                        <TextBlock Text="应用"
+                                   Foreground="#7F6D60"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Margin="16,0,0,9" />
+                        <RadioButton x:Name="SettingsNav" Click="SettingsHome" Checked="SettingsNavigation" Unchecked="SettingsNavigation" Content="设置"
+                                     Tag="&#xE713;"
+                                     GroupName="Navigation"
+                                     Style="{StaticResource NavRadioStyle}" />
+                        <RadioButton x:Name="AboutNav" Content="关于" Checked="AboutNavigation" Unchecked="AboutNavigation"
+                                     Tag="&#xE946;"
+                                     GroupName="Navigation"
+                                     Style="{StaticResource NavRadioStyle}" />
+                    </StackPanel>
+
+                    <Border Grid.Row="2" x:Name="JournalCard" Margin="0,0,0,20" Padding="16,13"
+                            CornerRadius="16" BorderBrush="#1EFFE3BC" BorderThickness="1"
+                            ToolTip="只记录你选择留下的风景，应用不会在后台记录">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#493729" Offset="0"/>
+                                <GradientStop Color="#382D25" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE706;" FontSize="17"
+                                           Foreground="#FFBE54" VerticalAlignment="Center"/>
+                                <TextBlock Text="我的光迹" Margin="8,0,0,0" Foreground="#FFE4BA" FontSize="13" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,9,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="WallpaperCountText" FontSize="23" FontWeight="SemiBold" Foreground="#FFFAF1"/>
+                                    <TextBlock Text="张壁纸" Margin="6,0,0,4" VerticalAlignment="Bottom" FontSize="12" Foreground="#E2D1BE"/>
+                                    <Border Width="1" Height="16" Margin="14,0" Background="#42FFE4BE"/>
+                                    <TextBlock x:Name="LocationCountText" FontSize="23" FontWeight="SemiBold" Foreground="#FFFAF1"/>
+                                    <TextBlock Text="个国家" Margin="6,0,0,4" VerticalAlignment="Bottom" FontSize="12" Foreground="#E2D1BE"/>
+                                </StackPanel>
+                            </Viewbox>
+                            <Border Height="1" Background="#21FFE4BE"/>
+                            <DockPanel Margin="0,8,0,6" TextElement.Foreground="#FFE4BA">
+                                <TextBlock x:Name="TravelPercent" DockPanel.Dock="Right"/>
+                                <TextBlock x:Name="TravelTotals"/>
+                            </DockPanel>
+                            <Grid Height="4" Background="#29FFFFFF"><Border Background="#FFB448" CornerRadius="2"><Border.RenderTransform><ScaleTransform x:Name="TravelBar" ScaleX="0"/></Border.RenderTransform></Border></Grid>
+                            <TextBlock x:Name="JournalSince" Text="等你记录第一张风景" Margin="0,9,0,0" Foreground="#D6BFA7" FontSize="11.5"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Main area -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="64" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Window controls -->
+                <Grid Grid.Row="0"
+                      Background="#FFF9F1"
+                      MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="0,0,16,0">
+                        <Button Content="&#xE921;"
+                                Style="{StaticResource IconButtonStyle}"
+                                Click="MinimizeButton_Click"
+                                ToolTip="最小化" />
+                        <Button x:Name="MaximizeButton"
+                                Content="&#xE922;"
+                                Style="{StaticResource IconButtonStyle}"
+                                Click="MaximizeButton_Click"
+                                ToolTip="最大化" />
+                        <Button Content="&#xE8BB;"
+                                Style="{StaticResource IconButtonStyle}"
+                                Click="CloseButton_Click"
+                                ToolTip="关闭" />
+                    </StackPanel>
+                </Grid>
+
+                <ScrollViewer x:Name="AboutPage" SizeChanged="SizeAbout" Grid.Row="1" Visibility="Collapsed" Margin="30,4,24,20" IsVisibleChanged="FadePage" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/></ScrollViewer.Resources>
+                    <StackPanel Margin="0,0,6,0" TextElement.Foreground="{StaticResource InkBrush}">
+                        <TextBlock Text="关于" FontSize="30" FontWeight="Bold" Margin="0,0,0,18"/>
+                        <Grid x:Name="AboutHero" Height="202" SizeChanged="RoundClip" Tag="20" Background="#654026">
+                            <Border RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush x:Name="AboutPhoto" Stretch="UniformToFill" Viewbox="0,0.14,1,0.86"/></Border.Background></Border>
+                            <Border><Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,.2">
+                                    <GradientStop Color="#FA211810" Offset="0"/><GradientStop Color="#C82A1E17" Offset=".38"/>
+                                    <GradientStop Color="#20342213" Offset=".94"/>
+                                </LinearGradientBrush>
+                            </Border.Background></Border>
+                            <StackPanel VerticalAlignment="Center" Margin="32,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Viewbox Width="50" Height="50"><Border Width="40"
+                                Height="40"
+                                CornerRadius="13"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FFD46B" Offset="0" />
+                                    <GradientStop Color="#F08A17" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Grid>
+                                <Ellipse Width="15" Height="15" Fill="#FFF8E9" />
+                                <Path Data="M 8,23 C 13,16 21,15 30,18 C 23,19 18,24 16,31 Z"
+                                      Fill="#D7660E"
+                                      Stretch="Fill"
+                                      Width="22"
+                                      Height="14"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Bottom"
+                                      Margin="0,0,0,7" />
+                            </Grid>
+                        </Border></Viewbox>
+                                    <TextBlock Text="光迹" Foreground="White" FontSize="33" FontWeight="Bold" VerticalAlignment="Center" Margin="14,0,12,0"/>
+                                    <TextBlock Text="壁纸日记" FontSize="17" Foreground="#FFE5C2" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                                </StackPanel>
+                                <TextBlock Text="收藏桌面上的风景，记下亲自走过的地方。" Foreground="White" FontSize="15" Margin="2,16,0,16"/>
+                                <Button Click="CopyVersion" HorizontalAlignment="Left" Margin="-9,0,0,0" Style="{StaticResource ViewerButton}" Width="146" Height="32" Background="#44312820" ToolTip="复制应用名称和版本号">
+                                    <Border Background="#4AFFFFFF" Padding="13,6" CornerRadius="15"><StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="VersionText" FontFamily="{StaticResource AppFont}" FontSize="12" Foreground="White"/>
+                                        <TextBlock Text="&#xE8C8;" Foreground="White" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                    </StackPanel></Border>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                        <Border Background="White" Margin="0,18,0,0" CornerRadius="18" Padding="24,18">
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="49"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <StackPanel><TextBlock Text="常用操作" FontSize="17" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock x:Name="AboutShortcut" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="记录当前壁纸" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="Ctrl + F" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="搜索壁纸、心愿或设置" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="Ctrl + D" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="展开或收起壁纸详情" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="Ctrl + S" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="保存壁纸信息或旅行打卡" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel></StackPanel>
+                                <Border Grid.Column="1" Width="1" Background="#EFE4D6"/>
+                                <Grid Grid.Column="2"><StackPanel><TextBlock Text="看图与地图" FontSize="17" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="双击缩略图" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="全屏预览壁纸" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="←   →" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="切换壁纸" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="0" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="还原照片或地图视野" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel>
+                                    <DockPanel Height="40">
+                                        <Border DockPanel.Dock="Right" Background="#F7EFE4" CornerRadius="7" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="Esc" Foreground="#73471F" FontWeight="SemiBold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Text="退出预览或关闭地图详情" VerticalAlignment="Center" Foreground="#594536" FontSize="13"/>
+                                    </DockPanel></StackPanel></Grid>
+                            </Grid>
+                        </Border>
+                        <Border Background="#F6EBDD" CornerRadius="16" Margin="0,16,0,0" Padding="22,14">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="存储设置" Style="{StaticResource FilterPillStyle}" Background="White" Foreground="#804515" Click="AboutStorage" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="本地资料库" FontWeight="SemiBold" FontSize="15"/>
+                                    <TextBlock Text="壁纸、日记和实拍副本保存在本机。开启必应信息补全后，记录壁纸时会联网查询。" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#705D4D" FontSize="13"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <TextBlock Text="地图数据来自 Natural Earth" HorizontalAlignment="Center" Margin="0,14,0,4" Foreground="#826B58" FontSize="12"/>
+                    </StackPanel>
+                </ScrollViewer>
+                <Grid IsVisibleChanged="FadePage" x:Name="SettingsView" SizeChanged="FitSettings" Grid.Row="1" Visibility="Collapsed" Margin="30,4,24,20">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+<Grid Margin="0,0,10,4"><StackPanel><TextBlock Text="设置" FontSize="30" Foreground="{StaticResource InkBrush}" FontWeight="Bold"/>
+<TextBlock Text="更改会自动保存" FontSize="13" Margin="0,7,0,0" Foreground="{StaticResource MutedBrush}"/></StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Border CornerRadius="12" Background="#FFFDF9" BorderThickness="1" BorderBrush="#E7DACA" Height="40" Width="265" VerticalAlignment="Center">
+<Grid Margin="11,0,5,0">
+<TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Foreground="#947458"/>
+<TextBlock Text="搜索设置" VerticalAlignment="Center" Margin="24,0,0,0" Foreground="#907D6E" IsHitTestVisible="False">
+<TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=SettingQuery}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+</TextBlock>
+<TextBox x:Name="SettingQuery" Margin="23,0,28,0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" TextChanged="SettingQueryChanged" KeyDown="PageSearchKey" ToolTip="搜索设置 (Ctrl+F)"/>
+<Button Content="&#xE711;" Width="26" Height="26" HorizontalAlignment="Right" Tag="{Binding ElementName=SettingQuery}" Click="ClearPageSearch" ToolTip="清空搜索">
+<Button.Style><Style TargetType="Button" BasedOn="{StaticResource IconButtonStyle}"><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=SettingQuery}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Button.Style>
+</Button></Grid></Border></StackPanel></Grid>
+<TextBlock Grid.Row="1" x:Name="NoSettings" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" Foreground="#806246" Text="没有匹配的设置，试试其他关键词或按 Esc 清空"/>
+<ScrollViewer x:Name="SettingsPage" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+<ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/></ScrollViewer.Resources>
+<StackPanel x:Name="SettingGroups" Margin="0,0,10,8" TextElement.Foreground="{StaticResource InkBrush}">
+<StackPanel.Resources>
+                <Style TargetType="CheckBox">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+                <Border Name="Track" Width="40" Height="23" CornerRadius="12" Background="#D7CFC6" Padding="3">
+                <Ellipse Name="Thumb" Width="17" Fill="White" HorizontalAlignment="Left"/></Border>
+                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="Opacity" Value=".8"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#EC920F"/><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value></Setter></Style>
+                <Style TargetType="Button" BasedOn="{StaticResource FilterPillStyle}">
+                <Setter Property="Background" Value="#FFF2DB"/><Setter Property="Foreground" Value="#805021"/>
+                <Setter Property="Margin" Value="8,0,0,0"/><Setter Property="MinWidth" Value="88"/>
+                <Setter Property="Height" Value="32"/></Style>
+                <Style TargetType="ComboBox" BasedOn="{StaticResource WarmCombo}"/>
+                </StackPanel.Resources>
+                <StackPanel Tag="基本设置" Orientation="Horizontal" Margin="4,17,0,9">
+<TextBlock Text="&#xE713;" Foreground="#A26026" FontSize="16" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0"/>
+<TextBlock Text="基本设置" FontSize="16" FontWeight="SemiBold"/></StackPanel>
+                <Border Background="#FFFFFE" BorderBrush="#F0E6DA" BorderThickness="1" CornerRadius="16" Padding="20,2">
+                <StackPanel>
+                <Border BorderThickness="0,0,0,0" BorderBrush="#F5EEE6" Tag="开机自动启动 登录 Windows 自启" MinHeight="64">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="开机自动启动" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint0" Text="登录 Windows 后自动打开光迹"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="StartupOption" Click="PreferenceChanged"/></StackPanel></Grid>
+                </Border>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="关闭窗口时 退出程序 最小化到托盘" MinHeight="50">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="关闭窗口时" FontSize="14"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><ComboBox x:Name="CloseOption" SelectionChanged="PreferenceChanged"><ComboBoxItem Content="退出程序"/><ComboBoxItem Content="最小化到托盘"/></ComboBox></StackPanel></Grid>
+                </Border>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="记录壁纸快捷键 热键 组合键 取消快捷键" MinHeight="64">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="记录壁纸快捷键" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint1" Text="点击右侧按键后输入组合键，按 Esc 取消"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="ShortcutOption" MinWidth="152" ClickMode="Release" Click="EditShortcut"
+                            ToolTip="单击后松开鼠标，再按组合键。Esc 放弃修改"/>
+                    <Button x:Name="ClearShortcutButton" Content="取消快捷键" Click="ClearShortcut"
+                            Background="#F5EEE6" Foreground="#85543B" ToolTip="清除并停用记录壁纸快捷键"/>
+                </StackPanel></Grid>
+                </Border>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="显示首页问候语" MinHeight="50">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="显示首页问候语" FontSize="14"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="GreetingOption" Click="PreferenceChanged"/></StackPanel></Grid>
+                </Border></StackPanel></Border>
+                <StackPanel Tag="壁纸记录" Orientation="Horizontal" Margin="4,17,0,9">
+<TextBlock Text="&#xEB9F;" Foreground="#A26026" FontSize="16" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0"/>
+<TextBlock Text="壁纸记录" FontSize="16" FontWeight="SemiBold"/></StackPanel>
+                <Border Background="#FFFFFE" BorderBrush="#F0E6DA" BorderThickness="1" CornerRadius="16" Padding="20,2">
+                <StackPanel>
+                <DockPanel MinHeight="50" Tag="Windows 聚焦桌面 背景设置 恢复提醒 Spotlight" LastChildFill="False">
+                    <TextBlock Text="Windows 聚焦桌面" FontSize="14" VerticalAlignment="Center"/>
+                    <Button DockPanel.Dock="Right" x:Name="SpotlightSettingsButton" Content="背景设置" Click="OpenBackground" ToolTip="在个性化桌面背景中选择 Windows 聚焦"/>
+                    <Button DockPanel.Dock="Right" x:Name="RestoreNotice" Content="恢复提醒" Click="RestoreSpotlightNotice" Visibility="Collapsed"/>
+                    <TextBlock DockPanel.Dock="Right" x:Name="SpotlightStatus" Text="状态未知" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#806B54"/>
+                </DockPanel>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="自动获取必应图片故事及地点 Bing 联网" MinHeight="64">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="自动获取必应图片故事及地点" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint2" Text="记录壁纸时联网查找图片信息"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox x:Name="EnrichOption" Click="PreferenceChanged"/></StackPanel></Grid>
+                </Border>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="重复壁纸处理 提醒 静默跳过 允许重复" MinHeight="50">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="重复壁纸处理" FontSize="14"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><ComboBox x:Name="DuplicateOption" SelectionChanged="PreferenceChanged"><ComboBoxItem Content="提醒"/><ComboBoxItem Content="静默跳过"/><ComboBoxItem Content="允许重复"/></ComboBox></StackPanel></Grid>
+                </Border></StackPanel></Border>
+                <StackPanel Tag="存储与数据" Orientation="Horizontal" Margin="4,17,0,9">
+<TextBlock Text="&#xEDA2;" Foreground="#A26026" FontSize="16" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,9,0"/>
+<TextBlock Text="存储与数据" FontSize="16" FontWeight="SemiBold"/></StackPanel>
+                <Border Background="#FFFFFE" BorderBrush="#F0E6DA" BorderThickness="1" CornerRadius="16" Padding="20,2">
+                <StackPanel>
+                <Border BorderThickness="0,0,0,0" BorderBrush="#F5EEE6" Tag="壁纸保存位置 打开目录 更改位置 路径 文件夹" MinHeight="65">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="壁纸保存位置" FontSize="14"/><TextBlock x:Name="FolderText" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="打开目录" Click="OpenFolder"/><Button Content="更改位置" Click="ChangeFolder"/></StackPanel></Grid>
+                </Border>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="备份与恢复 导出备份 导入备份" MinHeight="64">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="备份与恢复" FontSize="14"/><TextBlock FontSize="12" Margin="0,3,0,0" Foreground="#856F5E" x:Name="SettingHint3" Text="将壁纸、打卡照片和记录打包为 ZIP 文件"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button Content="导出备份" Click="ExportBackup"/><Button Content="导入备份" Click="ImportBackup"/></StackPanel></Grid>
+                </Border>
+                <Border BorderThickness="0,1,0,0" BorderBrush="#F5EEE6" Tag="存储空间 清理缓存 缩略图 容量" MinHeight="65">
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,18,0"><TextBlock Text="存储空间" FontSize="14"/><TextBlock x:Name="UsageText" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/></StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"><Button x:Name="ClearButton" Content="清理缓存" Click="ClearCache"/></StackPanel></Grid>
+                </Border></StackPanel></Border>
+                </StackPanel></ScrollViewer></Grid>
+                <Grid x:Name="WishPage" SizeChanged="FitWish" Grid.Row="1" Margin="30,6,30,24" Visibility="Collapsed" IsVisibleChanged="FadePage" TextElement.Foreground="#392A20">
+                        <Grid.Resources>
+                            <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/>
+                        </Grid.Resources>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,22">
+                            <Button DockPanel.Dock="Right" x:Name="WishAllButton" Click="WishAllClick"
+                                    Style="{StaticResource FilterPillStyle}" Background="#FBE1B5" Foreground="#804416"
+                                    Margin="12,0,0,0" VerticalAlignment="Center" ToolTipService.ShowOnDisabled="True"
+                                    ToolTip="加入整个图库中尚未标记的壁纸，跳过已想去和已打卡的记录"/>
+                            <Border DockPanel.Dock="Right" Background="#F3E8D9" CornerRadius="20" Padding="3" VerticalAlignment="Center">
+<StackPanel Orientation="Horizontal"><Button x:Name="WishTab0" Tag="0" Click="WishTabClick" Margin="0" Content="全部" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab1" Tag="1" Click="WishTabClick" Margin="0" Content="想去" Style="{StaticResource FilterPillStyle}"/><Button x:Name="WishTab2" Tag="2" Click="WishTabClick" Margin="0" Content="已打卡" Style="{StaticResource FilterPillStyle}"/></StackPanel></Border>
+<StackPanel>
+                                <TextBlock Text="旅行心愿" FontSize="30" FontWeight="Bold"/>
+                                <TextBlock Text="从屏幕里的风景，到脚下的世界。" Foreground="#826C58" FontSize="13" Margin="0,7,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <Border Background="#F6EBDD" CornerRadius="20" Padding="12,12"><DockPanel><StackPanel DockPanel.Dock="Top"><Border CornerRadius="12" Background="#FFFDF9" BorderThickness="1" BorderBrush="#E7DACA" Height="40" Width="230" VerticalAlignment="Center">
+<Grid Margin="11,0,5,0">
+<TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Foreground="#947458"/>
+<TextBlock Text="搜索地点、标题或日记" VerticalAlignment="Center" Margin="24,0,0,0" Foreground="#907D6E" IsHitTestVisible="False">
+<TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=WishQuery}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+</TextBlock>
+<TextBox x:Name="WishQuery" Margin="23,0,28,0" VerticalContentAlignment="Center" BorderThickness="0" Background="Transparent" TextChanged="WishQueryChanged" KeyDown="PageSearchKey" ToolTip="搜索地点、标题或日记 (Ctrl+F)"/>
+<Button Content="&#xE711;" Width="26" Height="26" HorizontalAlignment="Right" Tag="{Binding ElementName=WishQuery}" Click="ClearPageSearch" ToolTip="清空搜索">
+<Button.Style><Style TargetType="Button" BasedOn="{StaticResource IconButtonStyle}"><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=WishQuery}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Button.Style>
+</Button></Grid></Border></StackPanel>
+                                <TextBlock x:Name="WishSummary" DockPanel.Dock="Top" FontSize="13" Foreground="#815638" Margin="7,13,4,10" FontWeight="SemiBold"/>
+                                    <ScrollViewer x:Name="WishScroll" ScrollChanged="WishScrolled" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="WishList"/></ScrollViewer>
+                                </DockPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="White" CornerRadius="20" Padding="22">
+                                <Grid>
+                                    <StackPanel x:Name="TravelEmpty" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <TextBlock Text="&#xE709;" FontFamily="Segoe MDL2 Assets" FontSize="38" Foreground="#DF8722" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="TravelEmptyTitle" Text="下一站，想去哪里？" HorizontalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="0,18,0,8"/>
+                                        <TextBlock x:Name="TravelEmptyNote" Text="在壁纸详情里点「想去」，也可以直接记录到访。" TextWrapping="Wrap" Foreground="#846D57" TextAlignment="Center"/>
+                                        <Button x:Name="TravelEmptyAction" Content="去挑选壁纸" Click="BrowseTrips" Style="{StaticResource PrimaryButtonStyle}" Width="144" Margin="0,22,0,0"/>
+                                    </StackPanel>
+                                    <DockPanel><WrapPanel x:Name="TripActions" DockPanel.Dock="Bottom" Margin="0,14,0,0">
+                                                <Button x:Name="VisitEdit" Click="CheckIn" Background="#FFE2B2" Foreground="#7F410A" Style="{StaticResource FilterPillStyle}"/>
+                                                <Button x:Name="ViewWallpaper" Content="查看壁纸" Click="BrowseTrips" Style="{StaticResource FilterPillStyle}"/>
+                                                <Button x:Name="TripMap" Click="ShowTripMap" Content="在地图查看" Style="{StaticResource FilterPillStyle}"/>
+<Button x:Name="RemoveTrip" Click="RemoveTravel" Foreground="#A45439" Style="{StaticResource FilterPillStyle}"/>
+                                            </WrapPanel><ScrollViewer x:Name="TripScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <StackPanel Margin="0,0,6,4">
+                                            <Border x:Name="TripBadge" HorizontalAlignment="Left" Padding="11,5" CornerRadius="12"><TextBlock x:Name="TripKicker" Foreground="#91602F" FontSize="13" FontWeight="SemiBold"/></Border>
+                                            <TextBlock x:Name="TripTitle" TextWrapping="Wrap" FontSize="22" FontWeight="Bold" Margin="0,7,0,5"/>
+                                            <TextBlock x:Name="TripPlace" TextWrapping="Wrap" Foreground="#89684D" Margin="0,0,0,17"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition x:Name="PhotoColumn" Width="0"/></Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <Border x:Name="WishCover" Height="186" Tag="13" SizeChanged="RoundClip" Cursor="Hand" MouseLeftButtonUp="TripPreview"><Image x:Name="ThenPhoto" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+                                                    <TextBlock x:Name="ThenCaption" Margin="0,8,0,0" Foreground="#886E56"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                                    <Border x:Name="VisitCover" Height="186" Tag="13" SizeChanged="RoundClip" Cursor="Hand" MouseLeftButtonUp="TripPreview"><Image x:Name="NowPhoto" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+                                                    <TextBlock x:Name="NowCaption" Margin="0,8,0,0" Foreground="#886E56"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <WrapPanel x:Name="TripAlbum" Margin="0,12,0,0"/>
+                                            <Border Background="#FBF6EF" Padding="16" CornerRadius="12" Margin="0,6,0,12">
+                                                <StackPanel>
+                                                    <TextBlock x:Name="TripMilestone" TextWrapping="Wrap" FontSize="15" FontWeight="SemiBold" Foreground="#864617"/>
+                                                    <TextBlock x:Name="TripMemo" TextWrapping="Wrap" FontSize="14" LineHeight="25" Foreground="#604B3A" Margin="0,6,0,0"/>
+                                                </StackPanel>
+                                            </Border>
+                                            
+                                        </StackPanel>
+                                    </ScrollViewer></DockPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                    <Grid IsVisibleChanged="FadePage" x:Name="MapPage" Grid.Row="1" Margin="30,4,30,22" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,18">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <ComboBox x:Name="MapState" Style="{StaticResource WarmCombo}" Width="125" Margin="0,0,10,0" SelectionChanged="MapStateChanged">
+                                <ComboBoxItem Content="全部地点" IsSelected="True"/>
+                                <ComboBoxItem Content="想去" Foreground="#AD590B"/>
+                                <ComboBoxItem Content="已打卡" Foreground="#20785C"/>
+                            </ComboBox>
+                            <ComboBox x:Name="MapCountry" Style="{StaticResource WarmCombo}" SelectionChanged="MapFilterChanged" Margin="0,0,14,0"/>
+                            <CheckBox x:Name="MapPhotos" IsChecked="True" Click="DrawMapEvent" Cursor="Hand">
+                                <CheckBox.Template><ControlTemplate TargetType="CheckBox">
+                                    <Border x:Name="Chip" CornerRadius="11" Background="#F0E8DE" Padding="13,7">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="PhotoIcon" Text="&#xEB9F;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                            <TextBlock Text="显示照片"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="Chip" Property="Background" Value="#422E21"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter TargetName="PhotoIcon" Property="Text" Value="&#xE73E;"/>
+                                    </Trigger></ControlTemplate.Triggers>
+                                </ControlTemplate></CheckBox.Template>
+                            </CheckBox>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="足迹地图" FontSize="30" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                            <TextBlock x:Name="MapSummary" Foreground="#786049" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <Grid Grid.Row="1" ClipToBounds="True">
+                        <Border Background="#FBF5E6" CornerRadius="20" BorderBrush="#EADAC1" BorderThickness="1" Padding="1">
+                        <Canvas x:Name="MapSurface" Tag="19" ClipToBounds="True" Background="Transparent" SizeChanged="MapResized"
+                                MouseWheel="MapWheel" MouseLeftButtonDown="MapDown" MouseLeftButtonUp="MapUp" MouseMove="MapMove">
+                            <Image x:Name="World" RenderOptions.BitmapScalingMode="HighQuality" Source="Map.png" Stretch="Fill" IsHitTestVisible="False"/>
+                            <Canvas x:Name="Markers"/>
+                        </Canvas>
+                        </Border>
+                        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14" Padding="13,8" Background="#F5FFFEFA" CornerRadius="14" IsHitTestVisible="False">
+<StackPanel Orientation="Horizontal"><Ellipse Width="9" Height="9" Fill="#FF8C00" Margin="0,0,5,0"/><TextBlock Text="想去" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#2E8B57" Margin="12,0,5,0"/><TextBlock Text="已打卡" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#708090" Margin="12,0,5,0"/><TextBlock Text="未标记" Foreground="#544637" FontSize="11"/><Ellipse Width="9" Height="9" Fill="#A9491D" Margin="12,0,5,0"/><TextBlock Text="多种状态" Foreground="#544637" FontSize="11"/></StackPanel></Border>
+<Border x:Name="ZoomTools" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="#FDFFFDF9" CornerRadius="15" Padding="3" Margin="16" Effect="{StaticResource SoftShadow}">
+                            <StackPanel>
+                                <Button Content="&#xE710;" Tag="1.333333" Click="MapZoom" ToolTip="放大" Style="{StaticResource IconButtonStyle}"/>
+                                <TextBlock x:Name="MapScale" HorizontalAlignment="Center" FontSize="11" Foreground="#845832"/>
+<Button Content="&#xE738;" Tag="0.75" Click="MapZoom" ToolTip="缩小" Style="{StaticResource IconButtonStyle}"/>
+                                <Border Background="#EFDFCE" Height="1" Margin="6,1"/>
+                                <Button Content="&#xE774;" Tag="0" Click="MapZoom" ToolTip="回到全球视野，保留筛选 (0)" Style="{StaticResource IconButtonStyle}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="MapDrawer" HorizontalAlignment="Right" Width="302" Margin="12" Padding="16" Background="#FFFFFCF7" CornerRadius="18" Visibility="Collapsed" BorderThickness="1" BorderBrush="#E9DCCB">
+                            <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                            <DockPanel>
+                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                                    <Button DockPanel.Dock="Right" Content="&#xE711;" Click="CloseDrawer" ToolTip="关闭" Style="{StaticResource IconButtonStyle}" Height="30" Width="30"/>
+                                    <TextBlock Text="壁纸详情" FontWeight="Bold" FontSize="17" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" Margin="0,12,0,0">
+                                    <Button Content="全屏预览" Click="MapPreview" Width="125" Background="#FFE1B0" Foreground="#77400F" Style="{StaticResource FilterPillStyle}"/>
+                                    <Button Content="查看详情  ↗" Click="MapDetails" Width="125" Background="#F2E9DF" Style="{StaticResource FilterPillStyle}"/>
+                                </StackPanel>
+                                <ScrollViewer x:Name="DrawerScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/></ScrollViewer.Resources>
+                                    <StackPanel Margin="0,0,6,0">
+                                        <Image x:Name="DrawerImage" MouseLeftButtonUp="DrawerPreview" Cursor="Hand" ToolTip="全屏预览" Height="140" Stretch="UniformToFill" SizeChanged="RoundClip" Tag="12" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        <TextBlock x:Name="DrawerTitle" TextWrapping="Wrap" FontWeight="Bold" FontSize="17" Margin="0,14,0,6"/>
+                                        <TextBlock x:Name="DrawerLocation" TextWrapping="Wrap" Foreground="#99531C"/>
+                                        <TextBlock x:Name="DrawerDate" Foreground="#927862" Margin="0,5,0,14"/>
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <Button x:Name="MapWish" Click="ToggleWish" Style="{StaticResource FilterPillStyle}" Background="#FBE6BF"/>
+                                            <Button x:Name="MapCheck" Click="CheckIn" Style="{StaticResource FilterPillStyle}" Background="#E0F0E5" Foreground="#246950"/>
+                                        </WrapPanel>
+                                        <StackPanel x:Name="NearbyList"/>
+                                        <TextBlock Text="图片故事" FontWeight="SemiBold" Margin="0,8"/>
+                                        <TextBlock x:Name="DrawerStory" TextWrapping="Wrap" Foreground="#685342" LineHeight="23" FontSize="13"/>
+                                        <TextBlock x:Name="DrawerCredit" TextWrapping="Wrap" Margin="0,10" Foreground="#947F6A" FontSize="11"/>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                    <DockPanel Grid.Row="2" Margin="0,12,0,0">
+<StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" Margin="2,0,15,0">
+<TextBlock x:Name="MapHint" Foreground="#60452F" FontWeight="SemiBold" FontSize="14"/>
+<TextBlock Text="Natural Earth" Foreground="#826B50" FontSize="10" Margin="0,4,0,0"/></StackPanel>
+<Button DockPanel.Dock="Right" x:Name="MapForward" Click="ScrollPlaces" Content="&#xE76C;" Tag="1" Style="{StaticResource IconButtonStyle}" ToolTip="下一组地点"/>
+<Button DockPanel.Dock="Left" x:Name="MapBack" Click="ScrollPlaces" Content="&#xE76B;" Tag="-1" Style="{StaticResource IconButtonStyle}" ToolTip="上一组地点"/>
+<ScrollViewer x:Name="PlaceStrip" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="PlaceWheel" ScrollChanged="StripChanged">
+<StackPanel x:Name="MapList" Orientation="Horizontal"/>
+</ScrollViewer></DockPanel></Grid>
+                <Grid IsVisibleChanged="FadePage" x:Name="GalleryPage" SizeChanged="GalleryResize" AllowDrop="True" PreviewDragOver="GalleryDrag" PreviewDrop="GalleryDrop" Grid.Row="1" Margin="30,4,30,22">
+                    <Grid.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScroll}"/>
+                    </Grid.Resources>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" MinHeight="17" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="20" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Page title -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="我的壁纸"
+                                       Foreground="{StaticResource InkBrush}"
+                                       FontSize="30"
+                                       FontWeight="Bold" />
+                            <TextBlock x:Name="GreetingText"
+                                       Text="愿今天的每一束光，都落在你喜欢的地方。"
+                                       Foreground="{StaticResource MutedBrush}"
+                                       FontSize="13"
+                                       Margin="0,7,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <Border x:Name="SearchFrame" BorderThickness="1" BorderBrush="Transparent" Width="260"
+                                    Height="44"
+                                    Background="#FFF0DE"
+                                    CornerRadius="12"
+                                    Margin="0,0,12,0">
+                                <Grid Margin="14,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="24" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="&#xE721;"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="14"
+                                               Foreground="#A58C76"
+                                               VerticalAlignment="Center" />
+                                    <TextBox x:Name="SearchTextBox" Margin="0,0,25,0" ToolTip="搜索 (Ctrl+F) · Esc 清空"
+                                             Grid.Column="1"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="{StaticResource InkBrush}"
+                                             FontSize="12"
+                                             VerticalContentAlignment="Center"
+                                             TextChanged="SearchTextBox_TextChanged"
+                                             GotKeyboardFocus="SearchTextBox_GotKeyboardFocus"
+                                             LostKeyboardFocus="SearchTextBox_LostKeyboardFocus" />
+                                    <Button x:Name="ClearQuery" Click="ClearSearch" Visibility="Collapsed" Grid.Column="1" HorizontalAlignment="Right" Content="&#xE711;" Style="{StaticResource IconButtonStyle}" Width="24" Height="24" ToolTip="清空搜索"/>
+                                    <TextBlock x:Name="SearchPlaceholder"
+                                               Grid.Column="1"
+                                               Text="搜索标题、地点或故事"
+                                               Foreground="#A58C76"
+                                               FontSize="12"
+                                               VerticalAlignment="Center"
+                                               IsHitTestVisible="False" />
+                                </Grid>
+                            </Border>
+                            <Border Height="46" CornerRadius="13" Background="{StaticResource AccentBrush}" Effect="{StaticResource SoftShadow}">
+                                <Border.Resources>
+                                    <Style TargetType="Button" x:Key="RecordSegment">
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Template"><Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="Surface" Background="Transparent" CornerRadius="{Binding Tag,RelativeSource={RelativeSource TemplatedParent}}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#20000000"/></Trigger>
+                                                    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Background" Value="#38000000"/></Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value></Setter>
+                                    </Style>
+                                </Border.Resources>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="CaptureDesktop" Content="＋  记录当前壁纸" Width="144" Tag="13,0,0,13" Style="{StaticResource RecordSegment}" Click="RecordButton_Click"/>
+                                    <Border Width="1" Height="21" Background="#92FFFFFF"/>
+                                    <Button x:Name="ImportMenu" Width="38" Tag="0,13,13,0" Style="{StaticResource RecordSegment}" Click="MoreClick" ToolTip="导入壁纸">
+                                        <Path Data="M 0,0 L 5,5 L 10,0" Stroke="White" StrokeThickness="1.8"/>
+                                        <Button.ContextMenu>
+                                            <ContextMenu Style="{StaticResource WallpaperMenu}" Placement="Bottom" HorizontalOffset="-155">
+                                                <MenuItem Header="从本地导入图片" Tag="&#xEB9F;" Click="PickWallpaperFiles"/>
+                                                <MenuItem Header="从必应链接导入" Tag="&#xE71B;" Click="ImportBingLink"/>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border x:Name="SpotlightNotice" Grid.Row="1" Visibility="Collapsed" CornerRadius="14"
+                            Margin="0,13,0,12" Background="#FFF0D7" Padding="16,10,8,10">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Text="&#xE706;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                                       Foreground="#BA650E" VerticalAlignment="Center" Margin="0,0,13,0"/>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IconButtonStyle}" Width="32" Height="32"
+                                    Content="&#xE711;" ToolTip="本次不再显示" Click="DismissSpotlight"/>
+                            <Button DockPanel.Dock="Right" Content="不再提醒" Click="DisableSpotlightNotice"
+                                    Style="{StaticResource FilterPillStyle}" Margin="3,0" Foreground="#795737"/>
+                            <Button DockPanel.Dock="Right" Content="前往开启 Windows 聚焦" Click="OpenBackground"
+                                    Style="{StaticResource FilterPillStyle}" Margin="8,0,0,0" Background="#FFDB9C" Foreground="#733A10"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="让每天的桌面都有新的风景" FontSize="14" FontWeight="SemiBold" Foreground="#59361B"/>
+                                <TextBlock Text="在桌面背景中选择「Windows 聚焦」，记录时可获取匹配的故事和地点。"
+                                           FontSize="12" Foreground="#7C5937" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <!-- Welcome / current wallpaper card -->
+                    <Border Grid.Row="2"
+                            MouseLeftButtonDown="HeroDoubleClick" x:Name="HeroFrame" Height="198"
+                            CornerRadius="20"
+                            ClipToBounds="True"
+                            Effect="{StaticResource SoftShadow}">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#633B28" Offset="0" />
+                                <GradientStop Color="#AF5822" Offset="0.58" />
+                                <GradientStop Color="#EC9B46" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid SizeChanged="RoundClip" Tag="20">
+                            <Border x:Name="HeroPhoto" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality">
+                                <Border.Background>
+                                    <ImageBrush x:Name="HeroWallpaperImage" Stretch="UniformToFill" AlignmentY="Center" Viewbox="0,0.12,1,0.88"/>
+                                </Border.Background>
+                            </Border>
+                            <Border x:Name="HeroImageShade"
+                                    Visibility="Collapsed">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#D114100D" Offset="0"/>
+                                        <GradientStop Color="#91161112" Offset="0.35"/>
+                                        <GradientStop Color="#10101010" Offset="0.68"/>
+                                        <GradientStop Color="#31100D08" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Viewbox x:Name="HeroDecor" Stretch="Fill" IsHitTestVisible="False">
+                            <Canvas Width="760" Height="198"
+                                    IsHitTestVisible="False">
+                                <Ellipse Canvas.Right="-50"
+                                         Canvas.Top="-92"
+                                         Width="310"
+                                         Height="310"
+                                         Fill="#22FFF8DA" />
+                                <Ellipse Canvas.Right="52"
+                                         Canvas.Top="24"
+                                         Width="118"
+                                         Height="118"
+                                         Fill="#28FFFFFF" />
+                                <Path Data="M0,146 C120,106 242,129 375,98 C505,70 638,96 760,55 L760,215 L0,215 Z"
+                                      Fill="#240F0804" />
+                                <Path Data="M0,168 C143,130 238,159 363,132 C522,96 636,133 760,105 L760,215 L0,215 Z"
+                                      Fill="#180F0804" />
+                                <Path Data="M618,31 C628,14 648,4 671,4 C697,4 718,17 728,37 C704,31 680,33 657,41 C643,45 629,45 618,41 Z"
+                                      Fill="#D64E0A"
+                                      Opacity="0.32" />
+                            </Canvas></Viewbox>
+
+                            <Button x:Name="PreviewAction" Panel.ZIndex="5" Click="PreviewPhoto"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,12,0"
+                                    Width="44" Height="44" Cursor="Hand" Visibility="Collapsed" FocusVisualStyle="{x:Null}"
+                                    AutomationProperties.Name="全屏预览" ToolTip="全屏预览" ToolTipService.InitialShowDelay="320">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Grid Background="Transparent">
+                                            <Border x:Name="Plate" Margin="4" CornerRadius="12" IsHitTestVisible="False"
+                                                    Background="#6642291B">
+                                                <TextBlock Text="&#xE740;" FontFamily="Segoe MDL2 Assets" FontSize="15"
+                                                           Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Plate" Property="Background" Value="#AA674126"/>
+                                            </Trigger>
+                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <Setter TargetName="Plate" Property="Background" Value="#B25E3921"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="Plate" Property="Background" Value="#D03C2316"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Grid Margin="30,16,18,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="152" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <Border Padding="12,0" MaxWidth="340"
+                                            Height="26"
+                                            Background="#2AFFFFFF"
+                                            CornerRadius="13"
+                                            HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE707;" FontFamily="Segoe MDL2 Assets" Foreground="White" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="HeroEyebrowText" TextTrimming="CharacterEllipsis" MaxWidth="288" VerticalAlignment="Center"
+                                                       Text="今天的桌面"
+                                                       Foreground="#FFF8EA"
+                                                       FontSize="12"
+                                                       Margin="7,0,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock x:Name="HeroTitleText" TextTrimming="CharacterEllipsis"
+                                               Text="还没有记录今天的风景"
+                                               Foreground="White"
+                                               FontSize="25"
+                                               FontWeight="Bold"
+                                               Margin="0,14,0,0" />
+                                    <TextBlock x:Name="HeroSubtitleText" MaxHeight="42" TextTrimming="CharacterEllipsis"
+                                               Text="遇到喜欢的壁纸时，点一次按钮。我们会把图片、标题和故事一起收好。"
+                                               Foreground="#FFF2DD"
+                                               FontSize="12.5"
+                                               LineHeight="21"
+                                               TextWrapping="Wrap"
+                                               HorizontalAlignment="Left"
+                                               Margin="0,8,0,0" />
+                                </StackPanel>
+
+                                <Border x:Name="HeroPager" Grid.Column="1" Background="#A0191614" CornerRadius="18"
+                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Visibility="Collapsed">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Style="{StaticResource ViewerButton}" Content="&#xE76B;" ToolTip="上一张 (←)" Click="StepHero" Tag="-1"/>
+                                        <TextBlock x:Name="HeroIndex" FontFamily="Segoe UI" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="4,0"/>
+                                        <Button Style="{StaticResource ViewerButton}" Content="&#xE76C;" ToolTip="下一张 (→)" Click="StepHero" Tag="1"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- Gallery and details -->
+                    <Grid Grid.Row="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition x:Name="DetailGap" Width="18" />
+                            <ColumnDefinition x:Name="DetailColumn" Width="312" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Background="#FFFFFE"
+                                CornerRadius="22"
+                                Padding="18,16">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="18" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock TextTrimming="CharacterEllipsis" Text="最近记录"
+                                                   Foreground="{StaticResource InkBrush}"
+                                                   FontSize="18"
+                                                   FontWeight="Bold" />
+                                        <TextBlock x:Name="RecentSummary" TextTrimming="CharacterEllipsis" Text="按记录时间排列"
+                                                   Foreground="#A18F80"
+                                                   FontSize="10.5"
+                                                   Margin="0,4,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1"
+                                                Orientation="Horizontal"
+                                                VerticalAlignment="Center">
+                                        <Button x:Name="AllRecordsButton" Padding="12,0"
+                                                Content="全部"
+                                                Style="{StaticResource FilterPillStyle}"
+                                                Click="AllRecordsButton_Click" />
+                                        <Button x:Name="CountryFilterButton" Padding="10,0"
+                                                Content="全部国家 ▾"
+                                                Style="{StaticResource FilterPillStyle}"
+                                                Click="CountryFilterButton_Click" />
+                                        <Button x:Name="BatchSelectButton" Padding="10,0" Margin="0"
+                                                Content="批量选择"
+                                                Style="{StaticResource FilterPillStyle}"
+                                                Click="BatchSelectButton_Click" />
+                                        <Button Padding="10,0" Margin="4,0,0,0" x:Name="DetailsToggle" Style="{StaticResource FilterPillStyle}" ToolTip="收起详情 (Ctrl+D)" Content="收起详情" Click="ToggleDetails"/>
+                                        <Button x:Name="DeleteSelectedButton"
+                                                Content="删除"
+                                                Style="{StaticResource FilterPillStyle}"
+                                                Background="#FADCD3"
+                                                Foreground="#B94D2A"
+                                                Visibility="Collapsed"
+                                                Click="DeleteSelectedButton_Click" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border x:Name="RecentEmptyState"
+                                        Grid.Row="2"
+                                        Background="#FFFBF5"
+                                        CornerRadius="18"
+                                        BorderBrush="#F5E6D4"
+                                        BorderThickness="1">
+                                    <StackPanel HorizontalAlignment="Center"
+                                                VerticalAlignment="Center">
+                                        <Grid Width="84" Height="84" Margin="0,0,0,17">
+                                            <Ellipse Fill="#FFEAC2" Margin="5" />
+                                            <Ellipse Width="38"
+                                                     Height="38"
+                                                     Fill="#FFF8E9" />
+                                            <Path Data="M9,21 C17,10 31,8 44,13 C45,14 45,15 44,16 C35,16 27,21 22,29 C18,35 14,38 9,39 C7,34 7,27 9,21 Z"
+                                                  Fill="#F6A51D"
+                                                  Width="44"
+                                                  Height="34"
+                                                  Stretch="Fill"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Margin="7,5,5,5" />
+                                        </Grid>
+                                        <TextBlock x:Name="EmptyHeading" Text="你的壁纸日记还是空白"
+                                                   Foreground="#4A3B30"
+                                                   FontSize="17"
+                                                   FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center" />
+                                        <TextBlock x:Name="EmptyCaption" Text="当桌面出现喜欢的风景时，点击右上角按钮记录它。"
+                                                   Foreground="#9B8877"
+                                                   FontSize="11.5"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,7,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Reserve the gutter so a change in card height cannot toggle the viewport width. -->
+                                <ScrollViewer x:Name="RecentItemsScroll" SizeChanged="ViewportChanged" Padding="0,0,2,0"
+                                              Grid.Row="2"
+                                              Visibility="Collapsed"
+                                              VerticalScrollBarVisibility="Visible"
+                                              HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsControl x:Name="RecentItemsControl" VerticalAlignment="Top" Margin="-5,0,-5,0">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3" SizeChanged="FitGallery"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="5,0,5,10" Height="{Binding Tag, RelativeSource={RelativeSource AncestorType=UniformGrid}, FallbackValue=148}" SizeChanged="RoundClip" Tag="14">
+                                                    <Button Tag="{Binding}" Click="RecordCard_Click" MouseDoubleClick="CardDoubleClick" Style="{StaticResource GalleryCardButtonStyle}" ToolTip="{Binding DisplayTitle}">
+                                                    <Grid>
+                                                        <Image Source="{Binding ImagePath, Converter={StaticResource ThumbSource}}" Stretch="UniformToFill" RenderTransformOrigin="0.5,0.5">
+                                                            <Image.RenderTransform><ScaleTransform x:Name="PhotoScale"/></Image.RenderTransform>
+                                                        </Image>
+                                                        <Border>
+                                                            <Border.Background>
+                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                    <GradientStop Offset="0.36" Color="#0014100D"/>
+                                                                    <GradientStop Offset="1" Color="#E6120E0C"/>
+                                                                </LinearGradientBrush>
+                                                            </Border.Background>
+                                                        </Border>
+                                                        <StackPanel VerticalAlignment="Bottom" Margin="12,0,12,11">
+                                                            <TextBlock Text="{Binding DisplayTitle}" FontSize="13" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding DisplayDate}" FontSize="10.5" Foreground="#FFF3DC" Margin="0,3,0,0"/>
+                                                        </StackPanel>
+                                                        
+                                                        <Border x:Name="TravelBadge" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="9" Padding="9,4" CornerRadius="10" Background="#E3237057" Visibility="Collapsed"><TextBlock Text="已打卡" Foreground="White" FontSize="11"/></Border>
+                                                        <Border x:Name="SelectionOutline"
+                                                                BorderBrush="#F59E0B"
+                                                                BorderThickness="2"
+                                                                CornerRadius="14"
+                                                                Visibility="Collapsed" />
+                                                        <Border x:Name="SelectionBadge"
+                                                                Width="28"
+                                                                Height="28"
+                                                                CornerRadius="14"
+                                                                Background="#D9FFFFFF"
+                                                                BorderBrush="#CCFFFFFF"
+                                                                BorderThickness="1"
+                                                                HorizontalAlignment="Left"
+                                                                VerticalAlignment="Top"
+                                                                Margin="10"
+                                                                Visibility="Collapsed">
+                                                            <TextBlock x:Name="SelectionMark"
+                                                                       Text=""
+                                                                       Foreground="#9A5D13"
+                                                                       FontSize="13"
+                                                                       FontWeight="Bold"
+                                                                       HorizontalAlignment="Center"
+                                                                       VerticalAlignment="Center" />
+                                                        </Border>
+                                                    </Grid>
+                                                </Button>
+                                                <Border x:Name="ZoomHint" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="9" CornerRadius="14" Background="#AA191513">
+                                                    <Button Style="{StaticResource ViewerButton}" Width="28" Height="28" Content="&#xE740;" Tag="{Binding}" Click="OpenCard" ToolTip="全屏预览"/>
+                                                </Border>
+                                                </Grid>
+                                                <DataTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ZoomHint" Property="Visibility" Value="Visible"/>
+                                                        <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="PhotoScale" Storyboard.TargetProperty="ScaleX" To="1.05" Duration="0:0:0.22"/>
+                                                            <DoubleAnimation Storyboard.TargetName="PhotoScale" Storyboard.TargetProperty="ScaleY" To="1.05" Duration="0:0:0.22"/>
+                                                        </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                                        <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetName="PhotoScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.18"/>
+                                                            <DoubleAnimation Storyboard.TargetName="PhotoScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.18"/>
+                                                        </Storyboard></BeginStoryboard></Trigger.ExitActions>
+                                                    </Trigger>
+                                                    <DataTrigger Binding="{Binding TravelState}" Value="已打卡"><Setter TargetName="TravelBadge" Property="Visibility" Value="Visible"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                        <Setter TargetName="SelectionOutline" Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=ItemsControl}, Path=Tag}" Value="True">
+                                                        <Setter TargetName="SelectionOutline" Property="Visibility" Value="Collapsed"/>
+                                                        <Setter TargetName="TravelBadge" Property="Visibility" Value="Collapsed"/><Setter TargetName="ZoomHint" Property="Visibility" Value="Collapsed"/>
+                                                        <Setter TargetName="SelectionBadge"
+                                                                Property="Visibility"
+                                                                Value="Visible" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsSelected}"
+                                                                 Value="True">
+                                                        <Setter TargetName="SelectionOutline" Property="Visibility" Value="Visible"/>
+                                                        <Setter TargetName="SelectionBadge"
+                                                                Property="Background"
+                                                                Value="#FFF1C2" />
+                                                        <Setter TargetName="SelectionBadge"
+                                                                Property="BorderBrush"
+                                                                Value="#F59E0B" />
+                                                        <Setter TargetName="SelectionMark"
+                                                                Property="Text"
+                                                                Value="✓" />
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+
+                                <Popup x:Name="CountryPopup" Opened="OpenCountries" Closed="ResetCountries"
+                                       PlacementTarget="{Binding ElementName=CountryFilterButton}"
+                                       Placement="Bottom"
+                                       AllowsTransparency="True"
+                                       StaysOpen="False"
+                                       PopupAnimation="Fade">
+                                    <Border Width="256"
+                                            Margin="10,6,10,14"
+                                            Padding="10"
+                                            Background="#FFFFFCF7"
+                                            BorderBrush="#F0D8BA"
+                                            BorderThickness="1"
+                                            CornerRadius="14">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="22"
+                                                              ShadowDepth="7"
+                                                              Direction="270"
+                                                              Opacity="0.2"
+                                                              Color="#4A2D13" />
+                                        </Border.Effect>
+                                        <StackPanel>
+                                            <Grid Margin="2,2,2,6">
+                                                    <TextBox x:Name="CountryQuery" Style="{StaticResource DialogField}" TextChanged="FilterCountries" PreviewKeyDown="CountryKey" ToolTip="输入国家名称，按 Enter 选择第一项"/>
+                                                    <TextBlock x:Name="CountryPlaceholder" Foreground="#997F65" Margin="12,0,0,0" VerticalAlignment="Center" Text="搜索国家或地区" IsHitTestVisible="False"/>
+                                                </Grid>
+                                                <TextBlock x:Name="CountryNone" Text="没有匹配的国家或地区" Margin="10,8" Foreground="#86532F" Visibility="Collapsed"/>
+                                                <Button Content="全部国家"
+                                                    Style="{StaticResource CountryMenuItemButtonStyle}"
+                                                    Click="AllCountriesButton_Click" />
+                                            <Border Height="1"
+                                                    Margin="8,5"
+                                                    Background="#F1E3D2" />
+                                            <ScrollViewer x:Name="CountryScroll" MaxHeight="248"
+                                                          VerticalScrollBarVisibility="Auto">
+                                                <ItemsControl x:Name="CountryItemsControl">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button Content="{Binding DisplayText}"
+                                                                    Tag="{Binding}"
+                                                                    Style="{StaticResource CountryMenuItemButtonStyle}"
+                                                                    Click="CountryItem_Click" />
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                x:Name="DetailPanel" Background="#FFFEFB" BorderBrush="#EDE3D6" BorderThickness="1"
+                                CornerRadius="20"
+                                Padding="18,14">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <TextBlock VerticalAlignment="Center" Text="壁纸详情"
+                                               Foreground="{StaticResource InkBrush}"
+                                               FontSize="18"
+                                               FontWeight="Bold" />
+                                    <StackPanel x:Name="DetailsActions" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="Collapsed">
+                                        <Button x:Name="EditInfo" Content="&#xE70F;" Style="{StaticResource IconButtonStyle}" Width="32" Height="32" ToolTip="编辑壁纸信息" Click="EditWallpaper"/>
+                                        <Button Content="&#xE712;" Style="{StaticResource IconButtonStyle}" Width="32" Height="32" ToolTip="更多" Click="MoreClick">
+                                            <Button.ContextMenu>
+                                                <ContextMenu Style="{StaticResource WallpaperMenu}" Placement="Bottom" HorizontalOffset="-161">
+                                                    <MenuItem Header="编辑壁纸信息" Tag="&#xE70F;" Click="EditWallpaper"/>
+                                                    <MenuItem Header="全屏预览" Tag="&#xE740;" Click="PreviewPhoto"/>
+                                                    <MenuItem x:Name="BingLinkButton" Header="更换必应来源" Tag="&#xE71B;" Click="BingLinkButton_Click"/>
+                                                </ContextMenu>
+                                            </Button.ContextMenu>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel x:Name="DetailsEmptyState"
+                                            Grid.Row="1"
+                                            VerticalAlignment="Center"
+                                            Margin="10,0,10,28">
+                                    <Border Width="92"
+                                            Height="92"
+                                            Background="#FFFDF9"
+                                            CornerRadius="28"
+                                            HorizontalAlignment="Center">
+                                        <TextBlock Text="&#xEB9F;"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="32"
+                                                   Foreground="#E7AF55"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock Text="选择一张壁纸"
+                                               Foreground="#5A4636"
+                                               FontSize="15"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,18,0,0" />
+                                    <TextBlock Text="这里会显示标题、地点、版权，以及来自必应的完整图片故事。"
+                                               Foreground="#9D8978"
+                                               FontSize="11"
+                                               LineHeight="19"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap"
+                                               Margin="0,8,0,0" />
+                                </StackPanel>
+
+                                <ScrollViewer x:Name="DetailsContentScroll"
+                                              Grid.Row="1"
+                                              Visibility="Collapsed"
+                                              VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel x:Name="DetailsContent" Margin="0,9,7,6">
+                                        <Border Height="1" Background="#EEE5DA"/>
+                                        <TextBlock x:Name="DetailsTitleText"
+                                                   Foreground="#3C2C20"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"
+                                                   TextWrapping="Wrap"
+                                                   Margin="1,16,1,0" />
+
+                                        <TextBlock x:Name="DetailsLocationText" Foreground="#955719" FontSize="12"
+                                                   TextWrapping="Wrap"
+                                                   Margin="1,7,1,0"
+                                                   Visibility="Collapsed" />
+
+                                        <StackPanel Orientation="Horizontal" Margin="1,8,1,0">
+                                            <TextBlock x:Name="DetailsDateText"
+                                                       Foreground="#9A8069"
+                                                       FontSize="10.5" />
+                                            <TextBlock Text="  ·  "
+                                                       Foreground="#BFA78F"
+                                                       FontSize="10.5" />
+                                            <TextBlock x:Name="DetailsResolutionText"
+                                                       Foreground="#9A8069"
+                                                       FontSize="10.5" />
+                                        </StackPanel>
+
+                                        
+
+                                        <WrapPanel Margin="0,12,0,0">
+                                            <Button x:Name="WishAction" Click="ToggleWish" Style="{StaticResource FilterPillStyle}" Background="#FBE6BF" Foreground="#874C18"/>
+                                            <Button x:Name="CheckAction" Click="CheckIn" Style="{StaticResource FilterPillStyle}" Background="#E0F0E5" Foreground="#246950"/>
+                                        </WrapPanel>
+                                        <Border Height="1"
+                                                Background="#EBD8C4"
+                                                Margin="0,12,0,16" />
+
+                                        <TextBlock Text="图片故事"
+                                                   Foreground="#6A4B2F"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold" />
+                                        <TextBlock x:Name="DetailsStoryText"
+                                                   Foreground="#594C41"
+                                                   FontSize="13"
+                                                   LineHeight="25"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailsSource" TextWrapping="Wrap" Foreground="#926C46" FontSize="12" Margin="0,12,0,0"/>
+                                        <TextBlock x:Name="DetailsCopyrightText"
+                                                   Foreground="#A28C78"
+                                                   FontSize="9.5"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,8,0,0"
+                                                   Visibility="Collapsed" />
+
+                                        <WrapPanel Margin="0,14,0,10">
+                                            <Button x:Name="LocateButton" Content="查看地图位置" Style="{StaticResource FilterPillStyle}" Padding="10,0" Background="#FFE1B0" Click="LocateClick"/>
+                                            <Button x:Name="OpenSourceButton" Content="打开必应页面 ↗" Style="{StaticResource FilterPillStyle}" Padding="8,0" Click="OpenSourceButton_Click"/>
+                                        </WrapPanel>
+                                        <Expander x:Name="FileInfoPanel" Header="本地文件信息" Foreground="#805A38" FontSize="12"><StackPanel>
+                                        <TextBlock x:Name="DetailsFileInfoText"
+                                                   Foreground="#8E7763"
+                                                   FontSize="10.5"
+                                                   LineHeight="18"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0,7,0,0" />
+                                        <TextBlock x:Name="DetailsHashText"
+                                                   Foreground="#A08A76"
+                                                   FontFamily="Consolas"
+                                                   FontSize="9.5"
+                                                   Margin="0,5,0,0" />
+                                        </StackPanel></Expander>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- Temporary status note, replaced by real record feedback in the next step. -->
+            <Border x:Name="StatusToast" Grid.Column="1" Panel.ZIndex="50" Visibility="Collapsed"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,32,32"
+                    Padding="16,10,9,10" Background="#F52C2119" CornerRadius="15" MaxWidth="490" Effect="{StaticResource SoftShadow}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource ViewerButton}" Content="&#xE711;" ToolTip="关闭提示" Width="28" Height="28" Margin="12,0,0,0" Click="DismissStatus"/>
+                    <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Foreground="#FFC04B" FontSize="16" Margin="0,0,11,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusText" Foreground="#FFF8ED" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center" MaxHeight="180"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
+
+
+

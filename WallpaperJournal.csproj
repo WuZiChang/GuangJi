@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2EF1E6FA-21D4-4B78-9D2A-75D74F2B0C4E}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>WallpaperJournal</RootNamespace>
+    <AssemblyName>WallpaperJournal</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <PlatformTarget>x64</PlatformTarget>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <ApplicationIcon>AppIcon.ico</ApplicationIcon>
+    <WarningLevel>4</WarningLevel>
+    <FrameworkPathOverride>$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319</FrameworkPathOverride>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="AppIcon.ico" />
+    <Resource Include="Map.png" />
+    <EmbeddedResource Include="CountryCenters.tsv">
+      <LogicalName>CountryCenters</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Cities.tsv">
+      <LogicalName>WorldCities</LogicalName>
+    </EmbeddedResource>
+    <Page Include="JournalPrompt.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="JournalPrompt.xaml.cs"><DependentUpon>JournalPrompt.xaml</DependentUpon></Compile>
+    <Compile Include="WallpaperMap.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="DesktopSpotlight.cs" />
+    <Compile Include="WallpaperImport.cs" />
+    <Page Include="InfoEditor.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Compile Include="Travel.cs" />
+    <Compile Include="Gallery.cs" />
+    <Compile Include="Services\JournalSettings.cs" />
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="BingLinkDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="VisitEditor.xaml"><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BingLinkDialog.xaml.cs">
+      <DependentUpon>BingLinkDialog.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Models\WallpaperRecord.cs" />
+    <Compile Include="Services\AppStorage.cs" />
+    <Compile Include="Services\BingSpotlightService.cs" />
+    <Compile Include="Services\CountryCatalog.cs" />
+    <Compile Include="Services\GreetingService.cs" />
+    <Compile Include="Services\WallpaperRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

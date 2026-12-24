@@ -1,0 +1,13 @@
+﻿光迹 · 壁纸日记 | 素材与数据来源
+
+城市数据来自 Natural Earth 1:10m Populated Places。源数据与项目留存的 cities.geojson 一致，7,342 行经纬度已逐行核对。
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_populated_places.geojson
+Natural Earth 将其地图数据置于公有领域。
+https://www.naturalearthdata.com/about/terms-of-use/
+
+地图底图采用 Natural Earth 地理数据。项目保留的 atlas.json 与 world-atlas 2.0.2 countries-50m.json 一致。105 个国家或地区的默认位置可由该文件的多边形质心复现。俄罗斯、越南、以色列改用 Natural Earth 1:50m 原始 GeoJSON 中面积最大的外环计算平面质心。默认点仅用于展示，不能代替精确地点。
+https://github.com/topojson/world-atlas
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson
+world-atlas 许可见 LICENSE-world-atlas.txt。
+
+应用图标与本项目 coast-only.py 对应的 coast-only.ico 逐字节一致。体验包不附带必应壁纸或故事，在线内容的权利归各自权利人所有。
