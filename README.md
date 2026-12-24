@@ -2,7 +2,7 @@
 
 A free, open-source Windows app for saving desktop wallpapers, writing a journal and mapping places you want to visit.
 
-[下载体验版 · Download](https://github.com/WuZiChang/GuangJi/releases/latest) · [MIT](LICENSE) · [Code signing policy](CODE_SIGNING.md)
+[下载体验版 · Download](https://github.com/WuZiChang/GuangJi/releases) · [MIT](LICENSE) · [Code signing policy](CODE_SIGNING.md)
 
 把 Windows 桌面上偶遇的风景收藏起来，记下故事，再把想去的地方放到地图上。
 
