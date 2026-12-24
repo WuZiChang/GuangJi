@@ -1,13 +1,11 @@
 <p align="center"><img src="docs/icon.png" width="88" alt="光迹"></p>
 <h1 align="center">光迹 · 壁纸日记</h1>
 <p align="center"><strong>收藏桌面上的风景，写下亲自到访的那一天。</strong><br>
-GuangJi Wallpaper Journal · A Windows journal for the places you discover on your desktop.</p>
+GuangJi Wallpaper Journal</p>
 <p align="center">简体中文　·　<a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.2.0-beta/GuangJi-v0.2.0-beta-Windows-x64-unsigned.zip"><strong>下载 Windows 免安装版 ↓</strong></a>　 ·　
-  <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta">v0.2.0 Beta 与校验值</a>　 ·　
-  <a href="LICENSE">MIT 开源</a>
+  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.2.0-beta/GuangJi-v0.2.0-beta-Windows-x64-unsigned.zip"><strong>下载 Windows 版 ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta">v0.2.0 Beta · 校验值</a>
 </p>
 
 ![我的壁纸：正在查看智利百内国家公园的晚霞，下方是来自六个国家的壁纸和图片故事](docs/gallery.png)

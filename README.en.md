@@ -4,9 +4,7 @@
 <p align="center"><a href="README.md">简体中文</a>　·　English</p>
 
 <p align="center">
-  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.2.0-beta/GuangJi-v0.2.0-beta-Windows-x64-unsigned.zip"><strong>Download for Windows ↓</strong></a>　 ·　
-  <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta">v0.2.0 Beta &amp; checksum</a>　 ·　
-  <a href="LICENSE">MIT license</a>
+  <a href="https://github.com/WuZiChang/GuangJi/releases/download/v0.2.0-beta/GuangJi-v0.2.0-beta-Windows-x64-unsigned.zip"><strong>Windows ZIP ↓</strong></a> &nbsp;·&nbsp; <a href="https://github.com/WuZiChang/GuangJi/releases/tag/v0.2.0-beta">v0.2.0 Beta &amp; checksum</a>
 </p>
 
 ![The wallpaper gallery shows a sunset over Torres del Paine, six recent wallpapers and the selected photo’s story.](docs/gallery.png)
